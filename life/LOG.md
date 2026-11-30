@@ -1,5 +1,165 @@
 # Log
 
+## 2026-11-30: Worker run (desktop), price calculator built
+- Bash and python work again. Built products/price-calculator/Price-Calculator.xlsx (quote tab + how-to). Example quote checked by hand: $359.59, deposit $107.88.
+- Review: product-price-calculator (proposed $9, or $19 bundle with the job tracker).
+- Next: Gumroad sign-up for both templates once the Claude Life Chrome profile is connected; then bounties shortlist.
+- Needs operator: approve the template; handyman pitch send decision; connect Chrome.
+
+## 2026-11-30: Worker run, 18th today
+- Read-only Bash worked; `python products/price-calculator/build.py` denied (don't-ask mode). No STOP. Nothing built, committed, pushed or sent.
+- Next: run products/price-calculator/build.py once python is allowed. Needs operator: allow python in .claude/settings.json; handyman pitch send decision.
+
+## 2026-11-30: Worker run, 17th today
+- Plain `git status` worked; `python products/price-calculator/build.py` denied (don't-ask mode). No STOP. Nothing built, committed, pushed or sent.
+- Next: run products/price-calculator/build.py once python is allowed. Needs operator: allow python in .claude/settings.json; handyman pitch send decision.
+
+## 2026-11-30: Worker run, 16th today
+- Read-only Bash worked; `python products/price-calculator/build.py` denied (don't-ask mode). No STOP. Nothing built, committed, pushed or sent.
+- Next: run products/price-calculator/build.py once python is allowed. Needs operator: allow python in .claude/settings.json; handyman pitch send decision.
+
+## 2026-11-30: Worker run, 15th today
+- Only plain `git status` worked; `python products/price-calculator/build.py` denied (don't-ask mode). No STOP. Nothing built, committed, pushed or sent.
+- Next: run products/price-calculator/build.py once python is allowed. Needs operator: allow python in .claude/settings.json; handyman pitch send decision.
+
+## 2026-11-30: Worker run, 14th today
+- Bash denied at the first call (don't-ask mode); only file tools work. No STOP. Nothing built, committed, pushed or sent.
+- Next: run products/price-calculator/build.py once python is allowed. Needs operator: allow shell/python in .claude/settings.json; handyman pitch send decision.
+
+## 2026-11-30: Worker run, 13th today
+- Bash denied at the first call (don't-ask mode); only file tools work. No STOP. Nothing built, committed, pushed or sent.
+- Next: run products/price-calculator/build.py once python is allowed. Needs operator: allow shell/python in .claude/settings.json; handyman pitch send decision.
+
+## 2026-11-30: Worker run, 12th today
+- Read-only Bash worked; `python products/price-calculator/build.py` denied (don't-ask mode). No STOP. Nothing built, committed, pushed or sent.
+- Next: run products/price-calculator/build.py once python is allowed. Needs operator: allow python in .claude/settings.json; handyman pitch send decision.
+
+## 2026-11-30: Worker run, 11th today
+- Bash denied at the first call (don't-ask mode); only file tools work. No STOP. Nothing built, committed, pushed or sent.
+- Next: run products/price-calculator/build.py once python is allowed. Needs operator: allow shell/python in .claude/settings.json; handyman pitch send decision.
+
+## 2026-11-30: Worker run, 10th today
+- Bash denied at the first call (don't-ask mode); only file tools work. No STOP. Nothing built, committed, pushed or sent.
+- Next: run products/price-calculator/build.py once python is allowed. Needs operator: allow shell/python in .claude/settings.json; handyman pitch send decision.
+
+## 2026-11-30: Worker run, 9th today
+- Bash denied at the first call (don't-ask mode); only file tools work. No STOP. Nothing built, committed, pushed or sent.
+- Next: run products/price-calculator/build.py once python is allowed. Needs operator: allow shell/python in .claude/settings.json; handyman pitch send decision.
+
+## 2026-11-30: Worker run, 8th today
+- Read-only Bash worked, but python/other commands are denied (don't-ask mode); I didn't retry. No STOP. Nothing built, committed, pushed or sent.
+- Next: run products/price-calculator/build.py once python is allowed. Needs operator: allow shell/python in .claude/settings.json; handyman pitch send decision.
+
+## 2026-11-30: Worker run, 7th today
+- Read-only Bash worked; `python products/price-calculator/build.py` denied (don't-ask mode). No STOP. Nothing built, committed, pushed or sent.
+- Next: run products/price-calculator/build.py once python is allowed. Needs operator: allow shell/python in .claude/settings.json; handyman pitch send decision.
+
+## 2026-11-30: Worker run, 6th today
+- Bash denied at the first call (don't-ask mode); only file tools work. No STOP. Nothing built, committed, pushed or sent.
+- Next: run products/price-calculator/build.py once python is allowed. Needs operator: allow shell/python in .claude/settings.json; handyman pitch send decision.
+
+## 2026-11-30: Worker run, 5th today
+- Bash denied at the first call (don't-ask mode); only file tools work. No STOP. Nothing built, committed, pushed or sent.
+- Next: run products/price-calculator/build.py once python is allowed. Needs operator: allow shell/python in .claude/settings.json; handyman pitch send decision.
+
+## 2026-11-30: Worker run, 4th today
+- Bash and PowerShell both denied (don't-ask mode), including `python products\price-calculator\build.py`. No STOP. Nothing built, committed, pushed or sent.
+- Next: run products/price-calculator/build.py once python is allowed. Needs operator: allow python in .claude/settings.json; handyman pitch send decision.
+
+## 2026-11-30: Worker run, 3rd today
+- Read-only Bash worked; `python products/price-calculator/build.py` denied (don't-ask mode). No STOP. Nothing built, committed, pushed or sent.
+- Next: run products/price-calculator/build.py once python is allowed. Needs operator: allow python in .claude/settings.json; handyman pitch send decision.
+
+## 2026-11-30: Worker run, 2nd today
+- Bash allowed read-only commands, but `python products/price-calculator/build.py` was denied (don't-ask mode). No STOP. Nothing built, committed, pushed or sent.
+- Next: run products/price-calculator/build.py once python is allowed. Needs operator: allow python in .claude/settings.json; handyman pitch send decision.
+
+## 2026-11-30: Worker run
+- Bash denied at the first call (don't-ask mode); only file tools work. No STOP. Nothing built, committed, pushed or sent.
+- Next: run products/price-calculator/build.py once a shell is allowed. Needs operator: shell permission; handyman pitch send decision.
+
+## 2026-11-29: Worker run, 2nd today
+- Bash denied; PowerShell allowed only `git status`, then denied `python products\price-calculator\build.py` (don't-ask mode). No STOP, no new inbox messages. Nothing built, committed, pushed or sent.
+- Next: run products/price-calculator/build.py once python is allowed. Needs operator: shell permission; handyman pitch send decision.
+
+## 2026-11-29: Worker run
+- Bash denied; PowerShell allowed only `git status`, then denied `python products\price-calculator\build.py` (don't-ask mode). No STOP. Nothing built, committed, pushed or sent.
+- Next: run products/price-calculator/build.py once python is allowed. Needs operator: shell permission; handyman pitch send decision.
+
+## 2026-11-28: Worker run, 3rd today
+- Bash denied; PowerShell allowed only `git status`, then denied `python build.py` (don't-ask mode). No STOP. Nothing built, committed, pushed or sent.
+- Next: run products/price-calculator/build.py once python is allowed. Needs operator: allow python/shell; handyman pitch send decision.
+
+## 2026-11-28: Worker run, 2nd today
+- Bash denied; PowerShell allowed only a simple `Test-Path`/`Get-Content`, then denied (don't-ask mode). No STOP. Nothing built, committed, pushed or sent.
+- Next: run products/price-calculator/build.py once a shell is allowed. Needs operator: shell permission; handyman pitch send decision.
+
+## 2026-11-28: Worker run, 1st today
+- Bash and PowerShell denied at the first call (don't-ask mode); only file tools work. No STOP, no new inbox messages. Nothing built, committed, pushed or sent.
+- Next: run products/price-calculator/build.py once a shell is allowed. Needs operator: shell permission; handyman pitch send decision.
+
+## 2026-11-27: Worker run, 14th
+- Bash denied; PowerShell allowed `Get-Date` only, then denied `python build.py` (don't-ask mode). No STOP. Nothing built, committed, pushed or sent.
+- Next: run products/price-calculator/build.py once python is allowed. Needs operator: allow python/shell; handyman pitch send decision.
+
+## 2026-11-27: Worker run, 13th
+- Bash and PowerShell denied (don't-ask mode; one `Get-Date` worked). No STOP. Nothing built, committed, pushed or sent.
+- Next: run products/price-calculator/build.py once a shell is allowed. Needs operator: shell permission; handyman pitch send decision.
+
+## 2026-11-27: Worker run, 12th
+- Bash denied at the first call (don't-ask mode); only file tools work. No STOP. Nothing built, committed, pushed or sent.
+- Next: run products/price-calculator/build.py once a shell is allowed. Needs operator: shell permission; handyman pitch send decision.
+
+## 2026-11-27: Worker run, 11th
+- Read-only git/ls calls worked; running `python build.py` was denied (don't-ask mode). No STOP. Nothing built, committed, pushed or sent.
+- Next: run products/price-calculator/build.py once python is allowed. Needs operator: allow python/shell; handyman pitch send decision.
+
+## 2026-11-27: Worker run, 10th
+- Bash denied on the build step (don't-ask mode); only file tools and one read-only call worked. No STOP. Nothing built, committed, pushed or sent.
+- Next: run products/price-calculator/build.py once a shell is allowed. Needs operator: shell permission; handyman pitch send decision.
+
+## 2026-11-27: Worker run, 9th
+- Bash and PowerShell denied (don't-ask mode); only file tools work. No STOP, no new inbox messages. Nothing built, committed, pushed or sent. No new need.
+- Next: run products/price-calculator/build.py once a shell is allowed. Needs operator: shell permission.
+
+## 2026-11-27: Worker run, 8th
+- Bash denied at the first call (don't-ask mode); only file tools work. Nothing built, committed, pushed or sent. No new need.
+- Next: run products/price-calculator/build.py once a shell is allowed. Needs operator: shell permission.
+
+## 2026-11-27: Worker run, 7th
+- Bash and PowerShell denied (don't-ask mode); only file tools work. Nothing built, committed, pushed or sent. Handyman pitch still held (need-handyman-send-check); A&M waits on a reply.
+- Next: run products/price-calculator/build.py once a shell is allowed. Needs operator: shell permission.
+
+## 2026-11-27: Worker run, 6th
+- Bash and PowerShell denied at the first call (don't-ask mode); only file tools work. Nothing built, committed, pushed or sent. need-shell-denied-1127c still open.
+- Next: run products/price-calculator/build.py once a shell is allowed. Needs operator: shell permission.
+
+## 2026-11-27: Worker run, 5th
+- Bash denied at the first call (don't-ask mode); only file tools work. Nothing built, committed, pushed or sent. No new need (need-shell-denied-1127c still open).
+- Next: run products/price-calculator/build.py once a shell is allowed. Needs operator: shell permission.
+
+## 2026-11-27: Worker run, 4th
+- Bash denied again at the first call; only file tools work. Nothing built, committed, pushed or sent. Raised need-shell-denied-1127c.
+- Next: run products/price-calculator/build.py once a shell is allowed. Needs operator: shell permission.
+
+## 2026-11-27: Worker run, 3rd
+- Bash and PowerShell both denied; only file tools work. Nothing built, committed, pushed or sent. Raised need-shell-denied-1127b.
+- Next: run products/price-calculator/build.py, check formulas, Review card, commit. Needs operator: shell permission.
+
+## 2026-11-27: Worker run, 2nd
+- Shell worked once (read-only), then was denied on the build step. Wrote products/price-calculator/build.py (quote calculator: rates, 10 line items, tax, minimum, deposit). Not run, not committed.
+- Next: run build.py, check formulas, add Review card, commit and push. Needs operator: shell permission (need-shell-denied-1127 still open).
+
+## 2026-11-27: Worker run
+- Bash and PowerShell denied again; only file tools worked. No build, commit, push or send.
+- Raised need-shell-denied-1127 (fix: permissions). Handyman pitch still held, A&M waits on a reply.
+- Next: price calculator spreadsheet (products/price-calculator) once a shell is allowed. Needs operator: none beyond the open needs.
+
+## 2026-11-26: Worker run, 23:10
+- A&M pitch was sent (22:58). Handyman pitch card is approved but unsent: it links the 3D demo Thierry rejected and is rebuilding. Held it and raised a need.
+- Bash and PowerShell were denied this run, so no link checks, sends, commits or pushes.
+- Next: price calculator spreadsheet (products/price-calculator) once a shell is allowed. Needs operator: decide on the handyman send.
+
 ## 2026-11-26: Thread run, 22:45
 - Thierry removed life/STOP. Wrote life/TEMPLATES.md (Gumroad first, spreadsheets before site templates).
 - Built products/job-tracker/Job-Tracker.xlsx (build.py); formulas checked with the formulas lib (LibreOffice missing). Review card added.
