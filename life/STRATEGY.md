@@ -9,7 +9,9 @@ Review every bet each session against its kill rule. Kill fast, double down on w
 
 ## ACTIVE
 
-### 1. Demo-first websites for small businesses
+### 1. Demo-first websites for small businesses (PAUSED, Thierry 2026-11-30)
+- **Paused:** no new sites or demos, and no 3D anywhere (pitches link the existing 2D demos only).
+  Only answer replies to pitches already sent or approved. Spend the time on bets 2 and 3 and new non-site hustles.
 - Find businesses with no site or a bad one → build a personalised demo from a niche template →
   operator approves the demo and the exact email → email the live link, priced from $50 per page.
 - Includes "redesign" pitches for businesses whose site is outdated or broken on phones.

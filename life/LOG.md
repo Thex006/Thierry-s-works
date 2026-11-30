@@ -1,5 +1,9 @@
 # Log
 
+## 2026-11-30: Sites paused, no 3D
+- Thierry: "no 3d, do more other hustles no more building sites". Website bet paused in STRATEGY.md and state.json; handyman pitch pricing line now $50 per page only (still pending in Review).
+- Next: other hustles (templates, bounties, new non-site ideas).
+
 ## 2026-11-30: Handyman pitch fixed
 - Thierry: "fix the other review problem". Removed the rejected 3D demo link from email-handyman-columbus-1 (now 2D only, same wording as the sent A&M pitch). Back in Review as pending; not sent.
 - Needs operator: approve the pitch; connect Chrome (need-chrome).

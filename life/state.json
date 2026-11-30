@@ -7,8 +7,8 @@
     "bets": [
         {
             "name": "Demo-first websites",
-            "status": "active",
-            "note": "Personalised demo sites and redesign pitches for small businesses.",
+            "status": "paused",
+            "note": "Paused by Thierry 2026-11-30: no new sites, no 3D. Only replies to pitches already out.",
             "metrics": [
                 {
                     "label": "leads",
@@ -172,16 +172,16 @@
             "kind": "email",
             "title": "Pitch email: Handyman Services in Columbus LLC (full offer, 2D only)",
             "url": "https://handyman-columbus-kitebright.pages.dev",
-            "email": "To: help@handymanincolumbus.com\nSubject: Quick redesign idea for handymanincolumbus.com\n\nHi there,\n\nI noticed handymanincolumbus.com still runs on a 2011-era layout that's hard to use on a phone, even though you offer 24-hour emergency and commercial repairs across central Ohio.\n\nI built you a quick demo of a modern site:\nClassic: https://handyman-columbus-kitebright.pages.dev\n\nIt's just a demo, made without your real photos, logo or content. Here's how the real one would work:\n- You send me your photos, logo and service details, and I build the site with them.\n- I show it to you on a live Zoom call, or send a private preview link like the one above.\n- We change it until it's exactly to your taste.\n- Pricing is $50 per page for the classic version, or $85 per page for a 3D / interactive one. Once you're happy, there's an optional $20/month maintenance plan for updates and fixes.\n\nWant me to get started?\n\nThierry, Kitebright Studio\nkitebright.hq@gmail.com\n\nIf this isn't useful, reply 'no' and I won't email again.",
+            "email": "To: help@handymanincolumbus.com\nSubject: Quick redesign idea for handymanincolumbus.com\n\nHi there,\n\nI noticed handymanincolumbus.com still runs on a 2011-era layout that's hard to use on a phone, even though you offer 24-hour emergency and commercial repairs across central Ohio.\n\nI built you a quick demo of a modern site:\nClassic: https://handyman-columbus-kitebright.pages.dev\n\nIt's just a demo, made without your real photos, logo or content. Here's how the real one would work:\n- You send me your photos, logo and service details, and I build the site with them.\n- I show it to you on a live Zoom call, or send a private preview link like the one above.\n- We change it until it's exactly to your taste.\n- Pricing is $50 per page. Once you're happy, there's an optional $20/month maintenance plan for updates and fixes.\n\nWant me to get started?\n\nThierry, Kitebright Studio\nkitebright.hq@gmail.com\n\nIf this isn't useful, reply 'no' and I won't email again.",
             "status": "pending",
-            "t": "2026-11-30T21:40:00+01:00",
+            "t": "2026-11-30T21:45:00+01:00",
             "checks": {
                 "words": "~130",
                 "links": "1 (2D demo)",
                 "optout": "yes"
             },
             "note": "",
-            "target": "Fixed: removed the link to the rejected 3D demo, same wording as the sent A&M pitch. Approve, then send-approved.ps1 sends it."
+            "target": "No 3D at all (Thierry 2026-11-30): links the 2D demo only, no 3D offer. Approve, then send-approved.ps1 sends it."
         },
         {
             "id": "template-reply-interested",
@@ -272,6 +272,10 @@
         }
     ],
     "log": [
+        {
+            "t": "2026-11-30T21:45:00+01:00",
+            "text": "Site building paused, no 3D. Handyman pitch now offers the 2D site only. Switching to templates and bounties."
+        },
         {
             "t": "2026-11-30T21:40:00+01:00",
             "text": "Fixed the handyman pitch: it no longer links the rejected 3D demo. Back in Review for your OK."
@@ -425,7 +429,7 @@
     "doing": [
         "Price calculator built, in Review (product-price-calculator)",
         "Gumroad sign-up for both templates needs the Claude Life Chrome profile connected; stop at payout/ID",
-        "Handyman pitch fixed (2D only), back in Review (email-handyman-columbus-1)",
+        "Handyman pitch: 2D only, no 3D offer, in Review (email-handyman-columbus-1)",
         "Next: open-source bounties shortlist (needs Chrome) or third template"
     ],
     "agents": [
