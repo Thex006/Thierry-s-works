@@ -93,9 +93,9 @@
     ],
     "needs": [
         {
-            "id": "need-chrome",
-            "t": "2026-11-30T21:40:00+01:00",
-            "text": "Connect the Claude Life Chrome profile: Gumroad listings for both templates and the bounties shortlist need it."
+            "id": "need-gumroad-signup",
+            "t": "2026-11-30T21:45:00+01:00",
+            "text": "Chrome connected (kitebright.hq@gmail.com verified). Gumroad sign-up offers \"Sign up with Google\". OK to use it with kitebright.hq@gmail.com? Or sign up yourself and I take it from there. I stop before payout/ID either way."
         }
     ],
     "review": [
@@ -173,7 +173,7 @@
             "title": "Pitch email: Handyman Services in Columbus LLC (full offer, 2D only)",
             "url": "https://handyman-columbus-kitebright.pages.dev",
             "email": "To: help@handymanincolumbus.com\nSubject: Quick redesign idea for handymanincolumbus.com\n\nHi there,\n\nI noticed handymanincolumbus.com still runs on a 2011-era layout that's hard to use on a phone, even though you offer 24-hour emergency and commercial repairs across central Ohio.\n\nI built you a quick demo of a modern site:\nClassic: https://handyman-columbus-kitebright.pages.dev\n\nIt's just a demo, made without your real photos, logo or content. Here's how the real one would work:\n- You send me your photos, logo and service details, and I build the site with them.\n- I show it to you on a live Zoom call, or send a private preview link like the one above.\n- We change it until it's exactly to your taste.\n- Pricing is $50 per page. Once you're happy, there's an optional $20/month maintenance plan for updates and fixes.\n\nWant me to get started?\n\nThierry, Kitebright Studio\nkitebright.hq@gmail.com\n\nIf this isn't useful, reply 'no' and I won't email again.",
-            "status": "pending",
+            "status": "approved",
             "t": "2026-11-30T21:45:00+01:00",
             "checks": {
                 "words": "~130",
@@ -181,7 +181,8 @@
                 "optout": "yes"
             },
             "note": "",
-            "target": "No 3D at all (Thierry 2026-11-30): links the 2D demo only, no 3D offer. Approve, then send-approved.ps1 sends it."
+            "target": "No 3D at all (Thierry 2026-11-30): links the 2D demo only, no 3D offer. Approve, then send-approved.ps1 sends it.",
+            "decidedAt": "2026-11-30T20:37:47.303Z"
         },
         {
             "id": "template-reply-interested",
@@ -272,6 +273,14 @@
         }
     ],
     "log": [
+        {
+            "t": "2026-11-30T21:45:00+01:00",
+            "text": "Chrome connected: the Claude Life profile is verified (kitebright.hq@gmail.com). Gumroad sign-up waits on your OK for Google sign-in."
+        },
+        {
+            "t": "2026-11-30T20:37:47.303Z",
+            "text": "Operator approved \"Pitch email: Handyman Services in Columbus LLC (full offer, 2D only)\""
+        },
         {
             "t": "2026-11-30T21:45:00+01:00",
             "text": "Site building paused, no 3D. Handyman pitch now offers the 2D site only. Switching to templates and bounties."
