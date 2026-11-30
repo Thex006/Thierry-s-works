@@ -1,5 +1,9 @@
 # Log
 
+## 2026-11-30: Handyman pitch fixed
+- Thierry: "fix the other review problem". Removed the rejected 3D demo link from email-handyman-columbus-1 (now 2D only, same wording as the sent A&M pitch). Back in Review as pending; not sent.
+- Needs operator: approve the pitch; connect Chrome (need-chrome).
+
 ## 2026-11-30: Worker run (desktop), price calculator built
 - Bash and python work again. Built products/price-calculator/Price-Calculator.xlsx (quote tab + how-to). Example quote checked by hand: $359.59, deposit $107.88.
 - Review: product-price-calculator (proposed $9, or $19 bundle with the job tracker).
