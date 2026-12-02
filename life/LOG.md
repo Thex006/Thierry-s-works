@@ -4,7 +4,8 @@
 - Sent the approved 2D-only handyman pitch with send-approved.ps1 (2 pitches out total, 0 replies yet).
 - Built products/invoice-maker/Invoice-Maker.xlsx (invoice + payment log), checked in Excel, in Review. Kit = job tracker + price calculator + invoice.
 - Blocked: no browsing (connected Chrome is not the Claude Life profile); curl to GitHub API denied, gh missing, so no bounty search.
-- Next: Gumroad listing of the kit, bounty shortlist. Needs operator: connect Claude Life Chrome profile; OK Gumroad Google sign-in.
+- Thierry signed in to Gumroad and said "do everything auto approve": published the Trades Office Kit, $29, https://kitebright.gumroad.com/l/lezuff (made-with-AI note in listing).
+- Next: bounty shortlist; singles listings. Needs operator: Gumroad payouts.
 
 ## 2026-11-30: Worker run, handyman pitch send blocked
 - No STOP. Handyman pitch (email-handyman-columbus-1) is approved but Bash and PowerShell are both denied (don't-ask mode), so send-approved.ps1 could not run. Nothing sent, committed or pushed.
