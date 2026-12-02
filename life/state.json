@@ -296,6 +296,10 @@
     ],
     "log": [
         {
+            "t": "2026-12-03T00:15:00+01:00",
+            "text": "Research: Gumroad has no search traffic for new stores; sales come from Etsy, Pinterest, Reddit or email. Made the Price Calculator free (pay what you want)."
+        },
+        {
             "t": "2026-12-03T00:25:00+01:00",
             "text": "Removed the AI note from listings. Wrote Fiverr gig copy and share posts; asked Thierry which route to money to push."
         },
@@ -486,9 +490,9 @@
         "tasks_done": 13
     },
     "doing": [
-        "5 Gumroad products live, 0 sales (no traffic yet)",
-        "Gig copy ready in products/GIGS.md: Thierry holds the Fiverr profile (Fiverr bans AI agents running accounts), I do the work",
-        "Waiting on Thierry's pick: gigs / restart pitches / he posts store links"
+        "Price Calculator is now pay-what-you-want ($0+) on Gumroad: free entry product, upsell to the $29 kit",
+        "Proposed Etsy (real search traffic for invoice/tracker templates; $0.20 per listing + card/ID setup by Thierry)",
+        "Thierry can post the share text in products/GIGS.md"
     ],
     "agents": [
         {
@@ -532,14 +536,15 @@
         "HARD RULE: no pitch email goes out until Thierry approves that exact email in Review (kind email); send his edited version if he edits",
         "After the Columbus job: target more US and UK companies",
         "Active bets: websites, open-source bounties, templates",
-        "2026-12-02 Thierry in the project thread: \"just do everything auto approve\" (busy). Taken as OK for the Gumroad Google sign-in with kitebright.hq@gmail.com. Review items stay for him to tick in the app. Still stop at ID, payout, phone codes."
+        "2026-12-02 Thierry in the project thread: \"just do everything auto approve\" (busy). Taken as OK for the Gumroad Google sign-in with kitebright.hq@gmail.com. Review items stay for him to tick in the app. Still stop at ID, payout, phone codes.",
+        "2026-12-03 Thierry: no websites; only low-usage hustles; Gumroad is fine; research and act on my own."
     ],
     "usage": {
-        "percent": 12,
-        "weekPercent": 5,
-        "resets": "2026-12-03T04:09:00.0000000",
+        "percent": 30,
+        "weekPercent": 7,
+        "resets": "2026-12-03T04:10:00.0000000",
         "windowHours": 5,
-        "windowStart": "2026-12-02T23:09:00.0000000"
+        "windowStart": "2026-12-02T23:10:00.0000000"
     },
     "pace": {
         "windowStart": "2026-11-23T02:34:00+01:00",
@@ -593,9 +598,9 @@
         "model": "sonnet"
     },
     "activity": {
-        "type": "waiting",
+        "type": "research",
         "bet": "Digital templates",
-        "label": "Asked Thierry: custom spreadsheet gigs, restart pitches, or push the store",
-        "since": "2026-12-03T00:25:00+01:00"
+        "label": "Free entry product live; Etsy proposed for search traffic",
+        "since": "2026-12-03T00:15:00+01:00"
     }
 }
