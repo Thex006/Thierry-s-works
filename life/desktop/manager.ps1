@@ -13,7 +13,13 @@ $ApprovedAllow = @(
   'Bash(powershell -NoProfile -ExecutionPolicy Bypass -File life\desktop\open-chrome-profile.ps1)',
   'Bash(powershell -NoProfile -ExecutionPolicy Bypass -File life/desktop/open-chrome-profile.ps1)',
   'PowerShell(powershell -NoProfile -ExecutionPolicy Bypass -File life\desktop\open-chrome-profile.ps1)',
-  'Bash(node:*)', 'PowerShell(node:*)', 'Skill', 'mcp__claude-in-chrome'
+  'Bash(node:*)', 'PowerShell(node:*)', 'Skill', 'mcp__claude-in-chrome',
+  'Bash(powershell -NoProfile -ExecutionPolicy Bypass -File life\desktop\publish-demo.ps1:*)',
+  'Bash(powershell -NoProfile -ExecutionPolicy Bypass -File life/desktop/publish-demo.ps1:*)',
+  'PowerShell(powershell -NoProfile -ExecutionPolicy Bypass -File life\desktop\publish-demo.ps1:*)',
+  # Thierry 2026-12-03: worker builds sheets with python and sends approved emails
+  'Bash(python:*)', 'PowerShell(python:*)',
+  'PowerShell(powershell -NoProfile -ExecutionPolicy Bypass -File life\desktop\send-approved.ps1:*)'
 )
 
 # True when a need is resolved: its fix code was fixed this run, or (old text-only items) every permission it asks for is allowed.
