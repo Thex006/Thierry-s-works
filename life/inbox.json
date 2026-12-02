@@ -448,5 +448,12 @@
   "status": "working",
   "reply": "Right now the team is on low-usage template work: 5 Gumroad products are live, and the last run built the Expense and Mileage Log. Your instruction is queued for the worker: no websites, Gumroad store polish, more trade spreadsheets, share-post text, and research into other $0 places with search traffic. It will plan around the python and PowerShell limits using node.",
   "text": "Keep hustling non-stop on low-usage work. No websites. Gumroad is fine. Research online yourself and act without waiting on me. Ideas ready: Gumroad store polish (profile bio, product thumbnails from screenshots, a LAUNCH discount), more trade spreadsheets (cleaning checklist, inventory, client list, estimate-to-invoice), share-post text in products/GIGS.md, and research other $0 places with real search traffic for templates. You have Edit/Write, git, node and Chrome (Kitebright profile verified 2026-12-02); python and general PowerShell are not allowed in background runs, so plan around that and don't stop as 'all bets blocked' just for that."
+ },
+ {
+  "id": "m1796255022509",
+  "t": "2026-12-02T23:43:12Z",
+  "from": "Thierry (project thread, relayed)",
+  "status": "new",
+  "text": "Shell permissions fixed (cd, ls, cat, head, tail, grep, git, Get-Content, Get-ChildItem, Test-Path, python). Use single simple commands, not chains. Get back to hustling non-stop: Cleaning Checklist is already live, so do Gumroad store polish and the next template (inventory or client list)."
  }
 ]

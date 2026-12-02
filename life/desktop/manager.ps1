@@ -1,4 +1,4 @@
-# Claude Life manager check. worker.ps1 runs it at the start of every 15-min run (before the lock check), so it runs
+﻿# Claude Life manager check. worker.ps1 runs it at the start of every 15-min run (before the lock check), so it runs
 # even while a worker is busy. It is a plain script, not a Claude session: it fixes only the known, safe problems below,
 # clears the "Claude needs you" items those fixes resolve, and leaves everything else for Thierry. See CLAUDE.md "Manager check".
 # Self-test: powershell -NoProfile -File life\desktop\manager.ps1 -Test
@@ -19,7 +19,8 @@ $ApprovedAllow = @(
   'PowerShell(powershell -NoProfile -ExecutionPolicy Bypass -File life\desktop\publish-demo.ps1:*)',
   # Thierry 2026-12-03: worker builds sheets with python and sends approved emails
   'Bash(python:*)', 'PowerShell(python:*)',
-  'PowerShell(powershell -NoProfile -ExecutionPolicy Bypass -File life\desktop\send-approved.ps1:*)'
+  'PowerShell(powershell -NoProfile -ExecutionPolicy Bypass -File life\desktop\send-approved.ps1:*)',
+  'Bash(cd:*)', 'Bash(ls:*)', 'Bash(cat:*)', 'Bash(head:*)', 'Bash(tail:*)', 'Bash(grep:*)', 'PowerShell(git:*)', 'PowerShell(cd:*)', 'PowerShell(Get-Content:*)', 'PowerShell(Get-ChildItem:*)', 'PowerShell(Test-Path:*)'
 )
 
 # True when a need is resolved: its fix code was fixed this run, or (old text-only items) every permission it asks for is allowed.
@@ -105,3 +106,4 @@ if ($Test) {
   'manager self-test passed'; exit 0
 }
 if ($MyInvocation.InvocationName -ne '.') { try { Invoke-Manager } catch { Write-Log "manager: error $_" } }
+
