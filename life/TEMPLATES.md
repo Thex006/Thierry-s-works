@@ -5,7 +5,7 @@
 ## Where to sell
 - **Gumroad** first: free to list, they take a fee per sale, payouts go to Thierry's verified account.
   Sign-up with kitebright.hq@gmail.com is allowed; stop before payout/ID/tax and send Thierry a Review card.
-  Check the terms on AI-made products at sign-up (Guard), and say in each listing that it was made with AI help.
+  Thierry (2026-12-02): no "made with AI" note in listings. Gumroad only bans selling AI services (gumroad.com/prohibited), no disclosure rule; add it back only where a platform requires it.
 - Later: Etsy digital (has a listing fee, so it needs Thierry's OK), Lemon Squeezy.
 
 ## Products (cheapest to make first)

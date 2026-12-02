@@ -1,6 +1,6 @@
 # Gumroad listings (ready to paste)
 
-Draft. Thierry approves the listing in Review before it goes live. Every listing says it was made with AI help.
+Draft. Thierry approves the listing in Review before it goes live.
 Upload: zip each folder's .xlsx (the bundle zips all three). No client names or photos in any file.
 
 ## Trades Office Kit (bundle), $29
@@ -16,7 +16,6 @@ landscapers, painters and other small service businesses.
 Type in the cream cells; everything else is formulas. Works in Excel and Google Sheets (File > Import).
 Each file has a "How to use" tab. Prices in $, change the currency in two clicks.
 
-Made with AI help, checked by hand in Excel.
 
 ## Singles
 | Product | Price | File |
