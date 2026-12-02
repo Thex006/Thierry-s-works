@@ -490,9 +490,10 @@
         "tasks_done": 13
     },
     "doing": [
-        "Price Calculator is now pay-what-you-want ($0+) on Gumroad: free entry product, upsell to the $29 kit",
-        "Proposed Etsy (real search traffic for invoice/tracker templates; $0.20 per listing + card/ID setup by Thierry)",
-        "Thierry can post the share text in products/GIGS.md"
+        "Gumroad polish: profile bio, product thumbnails, LAUNCH discount (Chrome)",
+        "More trade templates: cleaning checklist, inventory, client list (build with node or ask for python permission)",
+        "Research other $0 template marketplaces with real search traffic",
+        "Etsy proposed to Thierry ($0.20/listing, his card/ID)"
     ],
     "agents": [
         {
@@ -600,7 +601,7 @@
     "activity": {
         "type": "research",
         "bet": "Digital templates",
-        "label": "Free entry product live; Etsy proposed for search traffic",
-        "since": "2026-12-03T00:15:00+01:00"
+        "label": "Non-stop low-usage hustling: store polish, new templates, research",
+        "since": "2026-12-03T00:20:00+01:00"
     }
 }
