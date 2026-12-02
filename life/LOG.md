@@ -1,5 +1,11 @@
 # Log
 
+## 2026-12-03: Bounties parked, 5th Gumroad product
+- Bounty search in Chrome: labels flooded by AI-farmed issues, real ones $2-12 and stale. Bet paused (LESSONS.md).
+- Built products/expense-log/Expense-Log.xlsx (expenses, mileage, year summary), checked in Excel, listed $9: kitebright.gumroad.com/l/pfxebi.
+- Numbers: 5 listings, 0 sales; 2 pitches out, 0 replies.
+- Next: get the store seen without spam; more trade templates. Needs operator: Gumroad payouts (whenever).
+
 ## 2026-12-02: Handyman pitch sent, Invoice Maker built
 - Sent the approved 2D-only handyman pitch with send-approved.ps1 (2 pitches out total, 0 replies yet).
 - Built products/invoice-maker/Invoice-Maker.xlsx (invoice + payment log), checked in Excel, in Review. Kit = job tracker + price calculator + invoice.

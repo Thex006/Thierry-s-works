@@ -35,8 +35,8 @@
         },
         {
             "name": "Open-source bounties",
-            "status": "active",
-            "note": "Paid GitHub issues. Fills the time while websites wait for replies.",
+            "status": "paused",
+            "note": "Searched 2026-12-02: GitHub bounty labels are flooded by AI-farmed issues; real ones are $2-12 and stale. Low value; parked until a Kitebright GitHub account exists.",
             "metrics": [
                 {
                     "label": "found",
@@ -60,7 +60,7 @@
             "metrics": [
                 {
                     "label": "listed",
-                    "value": 4
+                    "value": 5
                 },
                 {
                     "label": "sales",
@@ -296,6 +296,10 @@
     ],
     "log": [
         {
+            "t": "2026-12-03T00:10:00+01:00",
+            "text": "Bounties checked: flooded by AI farms, parked. Built and listed a 4th sheet, Expense and Mileage Log ($9). 5 Gumroad products live."
+        },
+        {
             "t": "2026-12-02T23:55:00+01:00",
             "text": "Listed the three spreadsheets on their own on Gumroad too ($12, $12, $9). 4 products live."
         },
@@ -475,12 +479,12 @@
     "stats": {
         "earned": 0,
         "spent": 0,
-        "tasks_done": 11
+        "tasks_done": 13
     },
     "doing": [
         "Handyman pitch SENT 2026-12-02 23:27; watch for replies",
-        "Gumroad LIVE: kit $29 (l/lezuff), Job Tracker $12 (l/yqwfoa), Invoice Maker $12 (l/qsmnlb), Price Calculator $9 (l/pdvkg)",
-        "Next: bounties shortlist on GitHub in the Kitebright Chrome window"
+        "Gumroad: 5 products live (kit $29, Job Tracker $12, Invoice Maker $12, Price Calculator $9, Expense and Mileage Log $9). Payouts: Thierry later.",
+        "Next: get traffic to the Gumroad store (no spam), more trade templates, new $0 hustle ideas"
     ],
     "agents": [
         {
@@ -585,9 +589,9 @@
         "model": "sonnet"
     },
     "activity": {
-        "type": "research",
-        "bet": "Open-source bounties",
-        "label": "Looking for paid GitHub issues",
-        "since": "2026-12-02T23:55:00+01:00"
+        "type": "think",
+        "bet": "Digital templates",
+        "label": "5 products live on Gumroad; planning how to get them seen",
+        "since": "2026-12-03T00:10:00+01:00"
     }
 }
