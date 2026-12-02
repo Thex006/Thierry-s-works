@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-03: Cleaning Checklist built with node
+- No python/npm in worker runs, so wrote products/lib/xlsx.mjs (zero-dependency xlsx writer, dropdowns, formulas, frozen header).
+- Built products/cleaning-checklist/Cleaning-Checklist.xlsx: 32-task room checklist with progress, jobs log with totals, how-to.
+- Not yet opened in Excel (PowerShell denied this run). Next: open-check it, then list on Gumroad ($7).
+
 ## 2026-12-03: Gumroad store bio
 - Wrote the Gumroad profile bio (trades spreadsheets, no apps, no subscriptions).
 - LAUNCH 20% discount: permission classifier blocked creating it; form cancelled, need raised for Thierry.

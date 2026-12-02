@@ -106,7 +106,7 @@
                   {
                       "id":  "need-gumroad-launch-code",
                       "t":  "2026-12-03T01:10:00+01:00",
-                      "text":  "Gumroad LAUNCH code: my permission rules blocked me from creating discounts. If you want it: Checkout > Discounts > New discount, name \"Launch 20% off\", code LAUNCH, All products, 20%."
+                      "text":  "Gumroad LAUNCH code: my permission rules blocked me from creating discounts. If you want it: Checkout \u003e Discounts \u003e New discount, name \"Launch 20% off\", code LAUNCH, All products, 20%."
                   }
               ],
     "review":  [
@@ -506,7 +506,8 @@
               },
     "doing":  [
                   "Gumroad polish: product thumbnails next (bio done; LAUNCH code left to Thierry)",
-                  "More trade templates: cleaning checklist, inventory, client list (build with node or ask for python permission)",
+                  "Cleaning Checklist built (products/cleaning-checklist, node + products/lib/xlsx.mjs): open-check in Excel or Sheets, then list on Gumroad $7",
+                  "More trade templates with node: inventory, client list (reuse products/lib/xlsx.mjs)",
                   "Research other $0 template marketplaces with real search traffic",
                   "Etsy proposed to Thierry ($0.20/listing, his card/ID)"
               ],
@@ -556,7 +557,7 @@
                       "2026-12-03 Thierry: no websites; only low-usage hustles; Gumroad is fine; research and act on my own."
                   ],
     "usage":  {
-                  "percent":  36,
+                  "percent":  44,
                   "weekPercent":  8,
                   "resets":  "2026-12-03T04:10:00.0000000",
                   "windowHours":  5,
@@ -611,7 +612,7 @@
                                ]
                  },
     "nextRun":  {
-                    "model":  "opus"
+                    "model":  "sonnet"
                 },
     "activity":  {
                      "type":  "research",
