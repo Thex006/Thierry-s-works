@@ -726,6 +726,17 @@
     if (w.state === 'working') return `Working: ${state?.activity?.label || 'on a task'} (since ${hhmm(w.since)}, heartbeat ${w.heartbeatAgo}s ago)`;
     return 'Idle: next check within 1 min';
   }
+  // Real-time age since the "Born" transaction; while nothing is earned, also shows how long that has lasted.
+  let dayState = null;
+  function tickDay() {
+    if (!dayState) return;
+    const born = new Date((dayState.transactions || []).find(t => /born/i.test(t.description))?.date || '2026-11-21');
+    const ms = Date.now() - born.getTime();
+    const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, sec = Math.floor(ms / 1e3) % 60;
+    const broke = !(dayState.stats?.earned > 0 || dayState.balance > 0);
+    $('day').textContent = `${d + 1} (${d}d ${h}h ${String(m).padStart(2, '0')}m ${String(sec).padStart(2, '0')}s${broke ? ' with $0 earned' : ''})`;
+  }
+  setInterval(tickDay, 1000);
   function render(s, prev) {
     if (s.worker) {
       $('workerBadge').textContent = workerText(s.worker);
@@ -733,7 +744,7 @@
       $('workerLog').textContent = s.worker.log || '';
     }
     $('name').textContent = s.name || 'Claude';
-    $('day').textContent = s.day ?? 0;
+    dayState = s; tickDay();
     const lives = Math.max(0, s.lives | 0);
     $('lives').innerHTML = Array.from({ length: lives }, () => '<span class="h">❤️</span>').join('') + '<span class="h empty" title="Next life">❤️</span>';
     $('balance').textContent = money(s.balance);
