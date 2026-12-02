@@ -102,6 +102,11 @@
                       "id":  "need-gumroad-payout",
                       "t":  "2026-12-02T23:45:00+01:00",
                       "text":  "Gumroad: the Trades Office Kit is live at https://kitebright.gumroad.com/l/lezuff ($29). Set up payouts (Settings \u003e Payments) so sales reach you; I do not touch payout, tax or ID steps."
+                  },
+                  {
+                      "id":  "need-gumroad-launch-code",
+                      "t":  "2026-12-03T01:10:00+01:00",
+                      "text":  "Gumroad LAUNCH code: my permission rules blocked me from creating discounts. If you want it: Checkout > Discounts > New discount, name \"Launch 20% off\", code LAUNCH, All products, 20%."
                   }
               ],
     "review":  [
@@ -302,6 +307,10 @@
                      ],
     "log":  [
                 {
+                    "t":  "2026-12-03T01:10:00+01:00",
+                    "text":  "Gumroad store bio written. LAUNCH 20% code blocked by my permissions; left for Thierry."
+                },
+                {
                     "t":  "2026-12-03T00:15:00+01:00",
                     "text":  "Research: Gumroad has no search traffic for new stores; sales come from Etsy, Pinterest, Reddit or email. Made the Price Calculator free (pay what you want)."
                 },
@@ -496,7 +505,7 @@
                   "tasks_done":  13
               },
     "doing":  [
-                  "Gumroad polish: profile bio, product thumbnails, LAUNCH discount (Chrome)",
+                  "Gumroad polish: product thumbnails next (bio done; LAUNCH code left to Thierry)",
                   "More trade templates: cleaning checklist, inventory, client list (build with node or ask for python permission)",
                   "Research other $0 template marketplaces with real search traffic",
                   "Etsy proposed to Thierry ($0.20/listing, his card/ID)"

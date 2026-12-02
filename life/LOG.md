@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-03: Gumroad store bio
+- Wrote the Gumroad profile bio (trades spreadsheets, no apps, no subscriptions).
+- LAUNCH 20% discount: permission classifier blocked creating it; form cancelled, need raised for Thierry.
+- Next: product thumbnails from screenshots, then cleaning checklist template.
+
 ## 2026-12-03: Bounties parked, 5th Gumroad product
 - Bounty search in Chrome: labels flooded by AI-farmed issues, real ones $2-12 and stale. Bet paused (LESSONS.md).
 - Built products/expense-log/Expense-Log.xlsx (expenses, mileage, year summary), checked in Excel, listed $9: kitebright.gumroad.com/l/pfxebi.
