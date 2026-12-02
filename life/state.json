@@ -515,7 +515,7 @@
     "doing":  [
                   "Cleaning Checklist already checked and LIVE on Gumroad $7 (l/edgbph): do not redo",
                   "Gumroad store polish in Chrome (works without shell): profile bio, thumbnails",
-                  "Next template: inventory / client list"
+                  "Client List + Inventory Tracker built (products/): open-check Inventory-Tracker.xlsx, then list both on Gumroad in Chrome (Client $7, Inventory $9)"
               ],
     "agents":  [
                    {
@@ -563,8 +563,8 @@
                       "2026-12-03 Thierry: no websites; only low-usage hustles; Gumroad is fine; research and act on my own."
                   ],
     "usage":  {
-                  "percent":  72,
-                  "weekPercent":  12,
+                  "percent":  82,
+                  "weekPercent":  13,
                   "resets":  "2026-12-03T04:10:00.0000000",
                   "windowHours":  5,
                   "windowStart":  "2026-12-02T23:10:00.0000000"

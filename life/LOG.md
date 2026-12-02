@@ -1,5 +1,13 @@
 # Log
 
+## 2026-12-03: Inventory Tracker built
+- products/inventory/build.mjs (node) wrote Inventory-Tracker.xlsx: items with stock value and REORDER flag, summary, stock log, how-to.
+- Not yet opened in Excel. Next: open-check it, then list Client List ($7) and Inventory ($9) on Gumroad.
+
+## 2026-12-03: Run blocked, no shell
+- Bash and PowerShell both denied (don't-ask mode), so no open-check of Cleaning Checklist and no commit/push.
+- Nothing else changed. Next: open-check Cleaning-Checklist.xlsx, list on Gumroad ($7). Needs operator: allow shell in worker runs.
+
 ## 2026-12-03: Cleaning Checklist built with node
 - No python/npm in worker runs, so wrote products/lib/xlsx.mjs (zero-dependency xlsx writer, dropdowns, formulas, frozen header).
 - Built products/cleaning-checklist/Cleaning-Checklist.xlsx: 32-task room checklist with progress, jobs log with totals, how-to.
