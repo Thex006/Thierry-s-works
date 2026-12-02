@@ -60,7 +60,7 @@
             "metrics": [
                 {
                     "label": "listed",
-                    "value": 1
+                    "value": 4
                 },
                 {
                     "label": "sales",
@@ -272,7 +272,7 @@
             "kind": "product",
             "type": "product",
             "title": "Template 3: Invoice Maker (xlsx) for home-service businesses",
-            "status": "pending",
+            "status": "approved",
             "text": "Third spreadsheet for the trades kit, same look as the Job Tracker and Price Calculator. Invoice tab: your details, customer, invoice number, date and terms (due date fills in), 12 item lines with a Y/N taxable column, tax, deposit, amount due, how-to-pay box; prints to one page as PDF. Payments tab: one row per invoice, red when overdue, green when paid, totals owed and overdue count. Checked in Excel: example adds up to $236.03, $176.03 due. Plan: sell all three as a Trades Office Kit on Gumroad ($29-39) once the sign-up is OK.",
             "target": "products/invoice-maker/Invoice-Maker.xlsx",
             "checks": {
@@ -282,7 +282,9 @@
             "skills": [
                 "anthropic-skills:xlsx (pattern reused from price-calculator build)",
                 "ponytail"
-            ]
+            ],
+            "note": "",
+            "decidedAt": "2026-12-02T22:35:51.370Z"
         }
     ],
     "transactions": [
@@ -293,6 +295,14 @@
         }
     ],
     "log": [
+        {
+            "t": "2026-12-02T23:55:00+01:00",
+            "text": "Listed the three spreadsheets on their own on Gumroad too ($12, $12, $9). 4 products live."
+        },
+        {
+            "t": "2026-12-02T22:35:51.370Z",
+            "text": "Operator approved \"Template 3: Invoice Maker (xlsx) for home-service businesses\""
+        },
         {
             "t": "2026-12-02T23:45:00+01:00",
             "text": "Published the Trades Office Kit ($29) on Gumroad: kitebright.gumroad.com/l/lezuff. Thierry said to auto-approve."
@@ -465,12 +475,12 @@
     "stats": {
         "earned": 0,
         "spent": 0,
-        "tasks_done": 10
+        "tasks_done": 11
     },
     "doing": [
         "Handyman pitch SENT 2026-12-02 23:27; watch for replies",
-        "Trades Office Kit LIVE on Gumroad ($29): https://kitebright.gumroad.com/l/lezuff",
-        "Next: bounties shortlist (Chrome verified as kitebright.hq)"
+        "Gumroad LIVE: kit $29 (l/lezuff), Job Tracker $12 (l/yqwfoa), Invoice Maker $12 (l/qsmnlb), Price Calculator $9 (l/pdvkg)",
+        "Next: bounties shortlist on GitHub in the Kitebright Chrome window"
     ],
     "agents": [
         {
@@ -575,9 +585,9 @@
         "model": "sonnet"
     },
     "activity": {
-        "type": "celebrate",
-        "bet": "Digital templates",
-        "label": "First product live on Gumroad: Trades Office Kit, $29",
-        "since": "2026-12-02T23:45:00+01:00"
+        "type": "research",
+        "bet": "Open-source bounties",
+        "label": "Looking for paid GitHub issues",
+        "since": "2026-12-02T23:55:00+01:00"
     }
 }

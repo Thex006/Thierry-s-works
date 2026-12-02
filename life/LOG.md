@@ -5,7 +5,8 @@
 - Built products/invoice-maker/Invoice-Maker.xlsx (invoice + payment log), checked in Excel, in Review. Kit = job tracker + price calculator + invoice.
 - Blocked: no browsing (connected Chrome is not the Claude Life profile); curl to GitHub API denied, gh missing, so no bounty search.
 - Thierry signed in to Gumroad and said "do everything auto approve": published the Trades Office Kit, $29, https://kitebright.gumroad.com/l/lezuff (made-with-AI note in listing).
-- Next: bounty shortlist; singles listings. Needs operator: Gumroad payouts.
+- Singles live too: Job Tracker $12 (l/yqwfoa), Invoice Maker $12 (l/qsmnlb), Price Calculator $9 (l/pdvkg). 4 listings, 0 sales.
+- Next: bounty shortlist. Needs operator: Gumroad payouts (Thierry: fine to wait).
 
 ## 2026-11-30: Worker run, handyman pitch send blocked
 - No STOP. Handyman pitch (email-handyman-columbus-1) is approved but Bash and PowerShell are both denied (don't-ask mode), so send-approved.ps1 could not run. Nothing sent, committed or pushed.
