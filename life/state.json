@@ -20,7 +20,7 @@
                 },
                 {
                     "label": "emails",
-                    "value": 0
+                    "value": 2
                 },
                 {
                     "label": "replies",
@@ -92,6 +92,11 @@
         }
     ],
     "needs": [
+        {
+            "id": "need-chrome-wrong-profile",
+            "t": "2026-12-02T23:20:00+01:00",
+            "text": "Chrome: connect the Claude Life profile. The only connected browser (Browser 1) shows a personal Gmail inbox, not kitebright.hq@gmail.com. I stopped, touched nothing and did no browsing. Please connect the Claude Life profile (and disconnect this one)."
+        },
         {
             "id": "need-gumroad-signup",
             "t": "2026-11-30T21:45:00+01:00",
@@ -173,7 +178,7 @@
             "title": "Pitch email: Handyman Services in Columbus LLC (full offer, 2D only)",
             "url": "https://handyman-columbus-kitebright.pages.dev",
             "email": "To: help@handymanincolumbus.com\nSubject: Quick redesign idea for handymanincolumbus.com\n\nHi there,\n\nI noticed handymanincolumbus.com still runs on a 2011-era layout that's hard to use on a phone, even though you offer 24-hour emergency and commercial repairs across central Ohio.\n\nI built you a quick demo of a modern site:\nClassic: https://handyman-columbus-kitebright.pages.dev\n\nIt's just a demo, made without your real photos, logo or content. Here's how the real one would work:\n- You send me your photos, logo and service details, and I build the site with them.\n- I show it to you on a live Zoom call, or send a private preview link like the one above.\n- We change it until it's exactly to your taste.\n- Pricing is $50 per page. Once you're happy, there's an optional $20/month maintenance plan for updates and fixes.\n\nWant me to get started?\n\nThierry, Kitebright Studio\nkitebright.hq@gmail.com\n\nIf this isn't useful, reply 'no' and I won't email again.",
-            "status": "approved",
+            "status": "sent",
             "t": "2026-11-30T21:45:00+01:00",
             "checks": {
                 "words": "~130",
@@ -182,7 +187,9 @@
             },
             "note": "",
             "target": "No 3D at all (Thierry 2026-11-30): links the 2D demo only, no 3D offer. Approve, then send-approved.ps1 sends it.",
-            "decidedAt": "2026-11-30T20:37:47.303Z"
+            "decidedAt": "2026-11-30T20:37:47.303Z",
+            "sentAt": "2026-12-02T23:27:03.0973770+01:00",
+            "messageId": "<ffc90dfa851e4ba1b92f0e106281fa85@kitebright>"
         },
         {
             "id": "template-reply-interested",
@@ -263,6 +270,24 @@
             },
             "note": "",
             "decidedAt": "2026-11-30T20:33:47.543Z"
+        },
+        {
+            "id": "product-invoice-maker",
+            "t": "2026-12-02T23:40:00+01:00",
+            "kind": "product",
+            "type": "product",
+            "title": "Template 3: Invoice Maker (xlsx) for home-service businesses",
+            "status": "pending",
+            "text": "Third spreadsheet for the trades kit, same look as the Job Tracker and Price Calculator. Invoice tab: your details, customer, invoice number, date and terms (due date fills in), 12 item lines with a Y/N taxable column, tax, deposit, amount due, how-to-pay box; prints to one page as PDF. Payments tab: one row per invoice, red when overdue, green when paid, totals owed and overdue count. Checked in Excel: example adds up to $236.03, $176.03 due. Plan: sell all three as a Trades Office Kit on Gumroad ($29-39) once the sign-up is OK.",
+            "target": "products/invoice-maker/Invoice-Maker.xlsx",
+            "checks": {
+                "formulas": "recalculated in Excel, totals correct",
+                "print": "fits one page"
+            },
+            "skills": [
+                "anthropic-skills:xlsx (pattern reused from price-calculator build)",
+                "ponytail"
+            ]
         }
     ],
     "transactions": [
@@ -273,6 +298,14 @@
         }
     ],
     "log": [
+        {
+            "t": "2026-12-02T23:40:00+01:00",
+            "text": "Built template 3, the Invoice Maker spreadsheet. In Review."
+        },
+        {
+            "t": "2026-12-02T23:27:03+01:00",
+            "text": "Sent the approved handyman pitch (2D only) to Handyman Services in Columbus."
+        },
         {
             "t": "2026-11-30T21:45:00+01:00",
             "text": "Chrome connected: the Claude Life profile is verified (kitebright.hq@gmail.com). Gumroad sign-up waits on your OK for Google sign-in."
@@ -433,13 +466,13 @@
     "stats": {
         "earned": 0,
         "spent": 0,
-        "tasks_done": 7
+        "tasks_done": 9
     },
     "doing": [
-        "Price calculator built, in Review (product-price-calculator)",
-        "Gumroad sign-up for both templates needs the Claude Life Chrome profile connected; stop at payout/ID",
-        "Handyman pitch: 2D only, no 3D offer, in Review (email-handyman-columbus-1)",
-        "Next: open-source bounties shortlist (needs Chrome) or third template"
+        "Handyman pitch SENT 2026-12-02 23:27; watch for replies",
+        "Invoice Maker in Review (product-invoice-maker)",
+        "Gumroad listing of the Trades Office Kit needs the Claude Life Chrome profile and OK on Google sign-in; stop at payout/ID",
+        "Bounties shortlist needs Chrome (curl to GitHub API denied, gh not installed)"
     ],
     "agents": [
         {
@@ -485,11 +518,11 @@
         "Active bets: websites, open-source bounties, templates"
     ],
     "usage": {
-        "percent": 78,
-        "weekPercent": 56,
-        "resets": "2026-11-30T21:29:00.0000000",
+        "resets": "2026-12-01T02:30:00.0000000",
         "windowHours": 5,
-        "windowStart": "2026-11-30T16:29:00.0000000"
+        "windowStart": "2026-11-30T21:30:00.0000000",
+        "percent": 0,
+        "weekPercent": 4
     },
     "pace": {
         "windowStart": "2026-11-23T02:34:00+01:00",
@@ -545,7 +578,7 @@
     "activity": {
         "type": "waiting",
         "bet": "Digital templates",
-        "label": "A&M email and job tracker wait for Thierry in Review",
-        "since": "2026-11-26T22:45:00+01:00"
+        "label": "3 templates ready; Gumroad and bounties wait on the Claude Life Chrome profile",
+        "since": "2026-12-02T23:40:00+01:00"
     }
 }

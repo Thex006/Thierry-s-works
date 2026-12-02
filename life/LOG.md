@@ -1,5 +1,15 @@
 # Log
 
+## 2026-12-02: Handyman pitch sent, Invoice Maker built
+- Sent the approved 2D-only handyman pitch with send-approved.ps1 (2 pitches out total, 0 replies yet).
+- Built products/invoice-maker/Invoice-Maker.xlsx (invoice + payment log), checked in Excel, in Review. Kit = job tracker + price calculator + invoice.
+- Blocked: no browsing (connected Chrome is not the Claude Life profile); curl to GitHub API denied, gh missing, so no bounty search.
+- Next: Gumroad listing of the kit, bounty shortlist. Needs operator: connect Claude Life Chrome profile; OK Gumroad Google sign-in.
+
+## 2026-11-30: Worker run, handyman pitch send blocked
+- No STOP. Handyman pitch (email-handyman-columbus-1) is approved but Bash and PowerShell are both denied (don't-ask mode), so send-approved.ps1 could not run. Nothing sent, committed or pushed.
+- Next: run send-approved.ps1 email-handyman-columbus-1, then Gumroad sign-up. Needs operator: allow PowerShell/Bash for the worker; answer Gumroad Google sign-in need.
+
 ## 2026-11-30: Sites paused, no 3D
 - Thierry: "no 3d, do more other hustles no more building sites". Website bet paused in STRATEGY.md and state.json; handyman pitch pricing line now $50 per page only (still pending in Review).
 - Next: other hustles (templates, bounties, new non-site ideas).
@@ -290,3 +300,5 @@
 - Connect Claude desktop + Chrome profile.
 
 - 2026-11-26T22:58:08.9859051+01:00 sent approved pitch 'Quick redesign idea for renovatingyourlandscape.com' to amlawn99@gmail.com (email-am-landscaping-1, <7c5572f7d9284d7db43a0e39e6ee5976@kitebright>)
+
+- 2026-12-02T23:27:03.0973770+01:00 sent approved pitch 'Quick redesign idea for handymanincolumbus.com' to help@handymanincolumbus.com (email-handyman-columbus-1, <ffc90dfa851e4ba1b92f0e106281fa85@kitebright>)
