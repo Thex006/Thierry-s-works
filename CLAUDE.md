@@ -199,7 +199,10 @@ Keep the list of installed skills in `life/SKILLS.md` and update it when new one
 - Reuse niche templates for demos. Never rebuild from scratch.
 
 ## Rules
-**HARD RULE: no pitch or outreach email goes to a prospect until Thierry approves that exact email.**
+**Emails (Thierry, 2026-12-03): no per-email approval.** The worker writes the email as a Review item with
+`status: "auto"` (kind "email", full To/Subject/body), sends it with send-approved.ps1, and the item then shows as
+sent in the app so Thierry sees all work done. Still: honest outreach only, one business email per prospect (no spam,
+no bulk lists), an opt-out line, max 5 a day, and never send if he says stop. The older approval rules below are replaced by this.
 Exception (Thierry, 2026-11-22): the approved Handyman Columbus pitch goes out right away, not on Monday, once he
 confirms in Chat that both demo sites work for him (see life/OUTREACH.md).
 **First email:** always the full-offer template in life/OUTREACH.md (both demos as named links, a subject naming

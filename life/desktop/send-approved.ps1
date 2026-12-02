@@ -1,6 +1,6 @@
 # Sends ONE approved pitch email from kitebright.hq@gmail.com over Gmail SMTP, exactly as approved in Review.
 # Usage: powershell -NoProfile -ExecutionPolicy Bypass -File life\desktop\send-approved.ps1 <review-item-id>
-# Refuses unless the Review item has status "approved" and no sentAt; records sentAt + messageId; max 5 sends a day.
+# Refuses unless the Review item has status "approved" or "auto" and no sentAt; records sentAt + messageId; max 5 sends a day.
 # The app password lives in life/private/gmail-app-password.txt (gitignored; Thierry writes it himself; never printed or logged).
 param([Parameter(Mandatory)][string]$Id)
 $ErrorActionPreference = 'Stop'
@@ -15,7 +15,8 @@ $s = [IO.File]::ReadAllText($statePath) | ConvertFrom-Json
 $item = $s.review | Where-Object { $_.id -eq $Id }
 if (-not $item) { throw "No Review item '$Id'." }
 if ($item.kind -ne 'email') { throw "Review item '$Id' is not an email." }
-if ($item.status -ne 'approved') { throw "Not approved by Thierry (status: $($item.status)). Nothing sent." }
+# Thierry 2026-12-03: no per-email approval needed; 'auto' items (written by the worker) send too and show in the app as sent.
+if (@('approved','auto') -notcontains $item.status) { throw "Status must be approved or auto (is: $($item.status)). Nothing sent." }
 if ($item.sentAt) { throw "Already sent at $($item.sentAt). Nothing sent again." }
 $today = (Get-Date).ToString('yyyy-MM-dd')
 $sentToday = @($s.review | Where-Object { $_.sentAt -and ([datetime]$_.sentAt).ToString('yyyy-MM-dd') -eq $today }).Count
