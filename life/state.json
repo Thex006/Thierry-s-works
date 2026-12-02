@@ -96,11 +96,6 @@
             "id": "need-chrome-wrong-profile",
             "t": "2026-12-02T23:20:00+01:00",
             "text": "Chrome: connect the Claude Life profile. The only connected browser (Browser 1) shows a personal Gmail inbox, not kitebright.hq@gmail.com. I stopped, touched nothing and did no browsing. Please connect the Claude Life profile (and disconnect this one)."
-        },
-        {
-            "id": "need-gumroad-signup",
-            "t": "2026-11-30T21:45:00+01:00",
-            "text": "Chrome connected (kitebright.hq@gmail.com verified). Gumroad sign-up offers \"Sign up with Google\". OK to use it with kitebright.hq@gmail.com? Or sign up yourself and I take it from there. I stop before payout/ID either way."
         }
     ],
     "review": [
@@ -471,8 +466,8 @@
     "doing": [
         "Handyman pitch SENT 2026-12-02 23:27; watch for replies",
         "Invoice Maker in Review (product-invoice-maker)",
-        "Gumroad listing of the Trades Office Kit needs the Claude Life Chrome profile and OK on Google sign-in; stop at payout/ID",
-        "Bounties shortlist needs Chrome (curl to GitHub API denied, gh not installed)"
+        "Gumroad: sign up with Google (kitebright.hq@gmail.com) and draft the kit listing from products/LISTINGS.md once the Claude Life Chrome profile is connected; stop at payout/ID",
+        "Bounties shortlist needs Chrome"
     ],
     "agents": [
         {
@@ -515,7 +510,8 @@
         "Every pitch says the demo was built without their real materials; their photos, logo and content will make it noticeably better",
         "HARD RULE: no pitch email goes out until Thierry approves that exact email in Review (kind email); send his edited version if he edits",
         "After the Columbus job: target more US and UK companies",
-        "Active bets: websites, open-source bounties, templates"
+        "Active bets: websites, open-source bounties, templates",
+        "2026-12-02 Thierry in the project thread: \"just do everything auto approve\" (busy). Taken as OK for the Gumroad Google sign-in with kitebright.hq@gmail.com. Review items stay for him to tick in the app. Still stop at ID, payout, phone codes."
     ],
     "usage": {
         "resets": "2026-12-01T02:30:00.0000000",
@@ -578,7 +574,7 @@
     "activity": {
         "type": "waiting",
         "bet": "Digital templates",
-        "label": "3 templates ready; Gumroad and bounties wait on the Claude Life Chrome profile",
-        "since": "2026-12-02T23:40:00+01:00"
+        "label": "Kit listing copy ready; waiting for the Claude Life Chrome profile",
+        "since": "2026-12-02T23:35:00+01:00"
     }
 }
