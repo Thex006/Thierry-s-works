@@ -27,12 +27,13 @@ Only ONE worker session runs at a time, so two sessions never edit the same file
   final line `Task done; next: <task>`. The 1-minute check starts a fresh, small run for the next task right away,
   so the context never grows huge. Also end on low usage, "All bets blocked" or STOP.
 - **Model per run:** at each checkpoint set `state.json` → `nextRun: {model: "opus" | "sonnet"}` for the NEXT task.
-  Use "opus" only for website build/design steps; everything else (research, email drafts, bounties, admin) is "sonnet".
+  Thierry 2026-12-03: Opus at low effort is the default (planning, research, building templates); set "sonnet"
+  for basic tasks (state/log updates, simple edits, listing copy, admin).
 - **Never idle while something waits:** when a task waits (on Thierry, a reply, a review or a check), switch to the
   next task in another active bet (websites, open-source bounties, templates) and keep going.
   If you end because every bet is blocked, say "All bets blocked" in your final message (the scheduler backs off 15 minutes).
 - **The machinery:** the worker is `life/desktop/worker.ps1`, run by the `ClaudeLife-Worker` task every minute
-  (Sonnet 5.5 by default, Opus 5.5 when `nextRun.model` is "opus"; medium effort). Skips are cheap (no Claude call). It logs to `life/private/worker.log`. After a usage limit
+  (Opus 5.5 at low effort by default, Sonnet 5.5 at medium effort when `nextRun.model` is "sonnet"). Skips are cheap (no Claude call). It logs to `life/private/worker.log`. After a usage limit
   it writes `life/private/sleep-until.txt`, and runs skip until the reset. After an "All bets blocked" run it waits
   15 minutes, unless a new Chat message arrives.
 

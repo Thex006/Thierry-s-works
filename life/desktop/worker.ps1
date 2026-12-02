@@ -25,7 +25,7 @@ function Test-NewMessage {
 # Model for the next run, from state.json nextRun.model (set by the worker at checkpoint). Opus only for site builds.
 function Get-RunModel([string]$path) {
   try { $m = ([IO.File]::ReadAllText($path) | ConvertFrom-Json).nextRun.model } catch { $m = $null }
-  if ($m -eq 'opus') { return 'claude-opus-5-5' } else { return 'claude-sonnet-5-5' }
+  if ($m -eq 'sonnet') { return 'claude-sonnet-5-5' } else { return 'claude-opus-5-5' }  # Thierry 2026-12-03: Opus (low effort) by default, Sonnet for basic tasks
 }
 function Test-IdleRun([string]$text, [int]$code, [double]$minutes) {
   if ($code -eq 0 -and $text -match 'Task done; next:') { return $false }  # short-run handoff: start the next run right away
@@ -153,9 +153,10 @@ function Invoke-Worker {
     } catch { Write-Log "usage: error $_" }
 
     $model = Get-RunModel $statePath
-    Write-Log "start: claude -p 'Wake up and continue.' --model $model --effort medium --permission-mode dontAsk --chrome"
+    $effort = if ($model -like '*opus*') { 'low' } else { 'medium' }
+    Write-Log "start: claude -p 'Wake up and continue.' --model $model --effort $effort --permission-mode dontAsk --chrome"
     # Permissions come from .claude/settings.json (allow/deny); dontAsk refuses everything else.
-    $p = Start-Process claude -ArgumentList '-p', '"Wake up and continue. You are the worker: worker.ps1 holds life/private/worker.lock for you (its pid is this run), so do not act as manager."', '--model', $model, '--effort', 'medium', '--permission-mode', 'dontAsk', '--permission-prompts', 'none', '--chrome', '--disallowedTools', '"Edit(.claude/**)"', '"Edit(life/desktop/**)"' `
+    $p = Start-Process claude -ArgumentList '-p', '"Wake up and continue. You are the worker: worker.ps1 holds life/private/worker.lock for you (its pid is this run), so do not act as manager."', '--model', $model, '--effort', $effort, '--permission-mode', 'dontAsk', '--permission-prompts', 'none', '--chrome', '--disallowedTools', '"Edit(.claude/**)"', '"Edit(life/desktop/**)"' `
          -WorkingDirectory $repo -WindowStyle Hidden -RedirectStandardOutput $out -RedirectStandardError $err -PassThru
     $null = $p.Handle  # cache the handle now, or ExitCode stays empty after the process ends
     Write-Lock $p.Id $started
