@@ -8,10 +8,10 @@ items.push(['Paint roller 9in', 'PR-09', 'Van shelf 1', 4, 5, 3.5, ...row(2), 'H
 for (let r = 3; r <= N + 1; r++) items.push(['', '', '', '', '', '', ...row(r), '', '']);
 
 const summary = [['Summary', ''],
-  ['Items tracked', { f: `COUNTA(A2:A${N + 1})` }],
-  ['Total units in stock', { f: `SUM(D2:D${N + 1})` }],
-  ['Total stock value', { f: `SUM(G2:G${N + 1})` }],
-  ['Items to reorder', { f: `COUNTIF(H2:H${N + 1},"REORDER")` }]];
+  ['Items tracked', { f: `COUNTA(Items!A2:A${N + 1})` }],
+  ['Total units in stock', { f: `SUM(Items!D2:D${N + 1})` }],
+  ['Total stock value', { f: `SUM(Items!G2:G${N + 1})` }],
+  ['Items to reorder', { f: `COUNTIF(Items!H2:H${N + 1},"REORDER")` }]];
 
 const log = [['Date', 'Item', 'Change (+ in / - out)', 'Reason / job']];
 for (let r = 2; r <= 201; r++) log.push(['', '', '', '']);

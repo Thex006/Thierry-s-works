@@ -7,3 +7,4 @@
 - 2026-12-02: GitHub bounty search is flooded by AI-farmed issues (e.g. 600+ '[wildcard]' bounties in one repo, duplicate 'claim' issues); real ones left are $2-$12 and stale. Low value; check Algora/IssueHunt project pages only if we get a GitHub account for Kitebright.
 - 2026-12-02: Fiverr ToS section 11: automated/AI-agent access only via Fiverr-authorized connections, so Thierry must run the seller account himself; Claude does the work offline.
 - 2026-12-03: Gumroad gives new stores no search traffic (Discover needs a sale + review); first sales come from traffic you bring (Etsy search, Pinterest, Reddit, email). Free entry product helps collect buyers.
+- Cross-sheet formulas in products/lib/xlsx.mjs builds need the sheet name ('Clients'!A2), or they count their own tab.

@@ -26,3 +26,19 @@ Each file has a "How to use" tab. Prices in $, change the currency in two clicks
 
 Single descriptions: use the matching bullet above, plus the last three paragraphs of the bundle text.
 Tags: invoice template, job tracker, quote calculator, handyman, small business, excel template.
+
+## Localised (translation bet), built 2026-12-03, not listed yet
+Same formulas as the English Client List; tabs, labels, dropdowns and how-to translated.
+Price in the buyer's market: EUR on Gumroad (Gumroad shows local currency anyway).
+
+**Lista de Clientes para pequeños negocios (Excel / Google Sheets), €6**
+file: client-list/Lista-de-Clientes.xlsx. Tags: plantilla excel, lista de clientes, autónomos, pequeño negocio
+Todos sus clientes en una hoja: teléfono, servicio, último trabajo y cada cuántos días se repite.
+La próxima visita se calcula sola y el Resumen muestra los seguimientos atrasados y los de esta semana.
+Escriba en las celdas; las fórmulas hacen el resto. Funciona en Excel, Google Sheets y LibreOffice. Sin macros.
+
+**Kundenliste für Selbstständige und kleine Betriebe (Excel / Google Sheets), €6**
+file: client-list/Kundenliste.xlsx. Tags: excel vorlage, kundenliste, selbstständig, handwerker
+Alle Kunden in einer Tabelle: Telefon, Leistung, letzter Auftrag und Abstand in Tagen.
+Der nächste Termin rechnet sich selbst, die Übersicht zeigt überfällige Termine und die dieser Woche.
+Funktioniert in Excel, Google Sheets und LibreOffice. Keine Makros.

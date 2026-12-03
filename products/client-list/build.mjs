@@ -9,12 +9,12 @@ for (let r = 3; r <= N + 1; r++) clients.push(['', '', '', '', '', '', '', { f: 
 
 const today = { f: 'TODAY()' };
 const summary = [['Summary', ''],
-  ['Clients (total)', { f: `COUNTA(A2:A${N + 1})` }],
-  ['Active', { f: `COUNTIF(I2:I${N + 1},"Active")` }],
-  ['Leads', { f: `COUNTIF(I2:I${N + 1},"Lead")` }],
-  ['Inactive', { f: `COUNTIF(I2:I${N + 1},"Inactive")` }],
-  ['Follow-ups overdue', { f: `COUNTIFS(H2:H${N + 1},"<"&TODAY(),I2:I${N + 1},"Active")` }],
-  ['Due in next 7 days', { f: `COUNTIFS(H2:H${N + 1},">="&TODAY(),H2:H${N + 1},"<="&TODAY()+7,I2:I${N + 1},"Active")` }],
+  ['Clients (total)', { f: `COUNTA(Clients!A2:A${N + 1})` }],
+  ['Active', { f: `COUNTIF(Clients!I2:I${N + 1},"Active")` }],
+  ['Leads', { f: `COUNTIF(Clients!I2:I${N + 1},"Lead")` }],
+  ['Inactive', { f: `COUNTIF(Clients!I2:I${N + 1},"Inactive")` }],
+  ['Follow-ups overdue', { f: `COUNTIFS(Clients!H2:H${N + 1},"<"&TODAY(),Clients!I2:I${N + 1},"Active")` }],
+  ['Due in next 7 days', { f: `COUNTIFS(Clients!H2:H${N + 1},">="&TODAY(),Clients!H2:H${N + 1},"<="&TODAY()+7,Clients!I2:I${N + 1},"Active")` }],
   ['Today', today]];
 
 const howTo = [['How to use'],

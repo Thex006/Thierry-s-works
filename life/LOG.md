@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-03 17:15: Bug fix + translation bet started
+- Live Client List and Inventory summaries counted their own tab (no sheet prefix). Fixed, Excel-checked, re-uploaded on Gumroad (0 sales, nobody affected).
+- Translation bet active: Lista-de-Clientes.xlsx and Kundenliste.xlsx built (build-i18n.mjs), Excel-checked. Copy in LISTINGS.md.
+- Next: list both at EUR 6; translate Job Tracker and Invoice Maker. Thierry says Gumroad payouts work now.
+
 ## 2026-12-03 16:40: Worker down, hustles staged
 - Worker failed every run since 01:23: "Ambiguous model claude-opus-5-5". Fix (Thierry): use opus/sonnet aliases in worker.ps1 lines 28 and 95.
 - Payhip signup prefilled in Chrome (password is Thierry's). Fiverr gig + 4 group posts ready in products/GIGS.md. No pitch replies.
