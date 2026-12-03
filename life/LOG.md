@@ -1,4 +1,8 @@
 # Log
+## 2026-12-04 wake-up: Gumroad DE listing
+- Listed Rechnungsvorlage (Rechnung-und-Zahlungen, EUR 10) live: kitebright.gumroad.com/l/xfgiua. Profile check OK.
+- Next: Gastos-y-Kilometraje, then 3 more files, one per run. Needs operator: none new.
+
 ## 2026-12-04 wake-up: Gumroad ES listing
 - Listed Factura y Cobros (EUR 10) live: kitebright.gumroad.com/l/zhngs. Profile check OK.
 - Next: Rechnung-und-Zahlungen, then 4 more files, one per run. Needs operator: none new.
