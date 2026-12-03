@@ -42,3 +42,52 @@ JOB_FR = dict(file='job-tracker/Suivi-des-Travaux.xlsx', date='dd/mm/yyyy',
   'Other currency? Select the money columns, right click > Format Cells > Currency.':
     'Autre devise ? Sélectionnez les colonnes d\'argent, clic droit > Format de cellule > Monétaire.',
  })
+
+# French Invoice Maker dict for build-i18n.py (same keys as the Spanish one).
+INV_FR = dict(file='invoice-maker/Facture-et-Paiements.xlsx', date='dd/mm/yyyy', vat=0.20,
+ sheets={'Invoice': 'Facture', 'Payments': 'Paiements', 'How to use': 'Mode d\'emploi'},
+ tokens=[('"Y"', '"O"'), ('"Y,N"', '"O,N"')], fmt={},
+ text={
+  'INVOICE': 'FACTURE', 'Type in the cream cells. Totals add themselves up. The example rows are there to type over.':
+    'Saisissez dans les cellules crème. Les totaux se calculent seuls. Les lignes d\'exemple sont à remplacer.',
+  'From': 'De', 'Bill to': 'Facturer à', 'Your Business Name': 'Nom de votre entreprise', 'Customer name (example)': 'Nom du client (exemple)',
+  'Street address': 'Adresse', 'City, State ZIP': 'Code postal, ville', 'Phone / email': 'Téléphone / e-mail',
+  'Invoice #': 'Facture n°', 'Invoice date': 'Date de facture', 'Payment terms (days)': 'Délai de paiement (jours)', 'Due date': 'Échéance',
+  'Job / site': 'Travaux / chantier', 'Fence repair': 'Réparation de clôture', 'Sales tax %': 'TVA %', 'Already paid (deposit)': 'Déjà payé (acompte)',
+  'One row per item. Qty x Unit price = Amount. Tick Taxable with Y for items that carry sales tax.':
+    'Une ligne par article. Qté x Prix unitaire = Montant. Mettez O dans Avec TVA pour les articles soumis à la TVA.',
+  'Description': 'Désignation', 'Qty': 'Qté', 'Unit price': 'Prix unitaire', 'Taxable (Y/N)': 'Avec TVA (O/N)', 'Amount': 'Montant',
+  'Labor: replace 6 fence boards': 'Main-d\'œuvre : remplacer 6 lames de clôture', 'Cedar boards': 'Lames de cèdre',
+  'Stain and sealer': 'Lasure et vernis', 'Haul-away': 'Évacuation des déchets', 'Y': 'O',
+  'Subtotal': 'Total HT', 'Sales tax': 'TVA', 'INVOICE TOTAL': 'TOTAL TTC', 'Already paid': 'Déjà payé', 'AMOUNT DUE': 'RESTE À PAYER',
+  'How to pay': 'Moyen de paiement', 'Bank transfer / Zelle / check to: (your details)': 'Virement / chèque à : (vos coordonnées, IBAN)',
+  'Please put the invoice number in the payment note.': 'Merci d\'indiquer le numéro de facture dans le libellé du paiement.',
+  'Thank you for your business!': 'Merci de votre confiance !',
+  'Payment log': 'Suivi des paiements', 'One row per invoice. Rows turn red when the due date passes and money is still owed.':
+    'Une ligne par facture. Elle devient rouge si l\'échéance est passée et qu\'une somme reste due.',
+  'Customer': 'Client', 'Total': 'Total', 'Paid so far': 'Déjà réglé', 'Still owed': 'Reste dû',
+  'R. Lopez (example)': 'R. Dubois (exemple)', 'Total still owed': 'Total restant dû', 'Overdue invoices': 'Factures en retard',
+  'How to use the Invoice Maker': 'Comment utiliser le modèle de facture',
+  'For handymen, cleaners, landscapers, painters and other service businesses.':
+    'Pour bricoleurs, nettoyage, jardiniers, peintres et autres entreprises de services.',
+  '1. Invoice tab: type your business details once (From), then the customer (Bill to).':
+    '1. Onglet Facture : saisissez une fois vos coordonnées (De, avec votre SIRET), puis celles du client (Facturer à).',
+  '2. Set the invoice number, date and payment terms. The due date fills itself in.':
+    '2. Indiquez le numéro, la date et le délai de paiement. L\'échéance se calcule seule.',
+  '3. One row per item: description, quantity, unit price. Put Y in Taxable for items that carry sales tax.':
+    '3. Une ligne par article : désignation, quantité, prix unitaire. Mettez O dans Avec TVA si l\'article est soumis à la TVA.',
+  '4. Type any deposit already paid. The amount due appears at the bottom right.':
+    '4. Saisissez l\'acompte éventuel. Le reste à payer s\'affiche en bas à droite.',
+  '5. Fill in How to pay, then File > Print > Save as PDF and send it to your customer.':
+    '5. Remplissez Moyen de paiement, puis Fichier > Imprimer > Enregistrer au format PDF et envoyez-la au client.',
+  '6. Payments tab: add one row per invoice you send. Type what has been paid as it comes in.':
+    '6. Onglet Paiements : une ligne par facture envoyée. Saisissez les règlements au fur et à mesure.',
+  '   Rows turn red when the due date passes and money is still owed, green once fully paid.':
+    '   La ligne devient rouge si l\'échéance est passée avec un solde dû, verte une fois tout réglé.',
+  'New invoice? Right click the Invoice tab > Move or Copy > Create a copy, then raise the invoice number by one.':
+    'Nouvelle facture ? Clic droit sur l\'onglet Facture > Déplacer ou copier > Créer une copie, puis augmentez le numéro de un.',
+  'Delete the example rows when you start: select the cream cells, press Delete.':
+    'Supprimez les exemples au démarrage : sélectionnez les cellules crème, appuyez sur Suppr.',
+  'Other currency? Select the money cells, right click > Format Cells > Currency.':
+    'Autre devise ? Sélectionnez les cellules d\'argent, clic droit > Format de cellule > Monétaire.',
+ })

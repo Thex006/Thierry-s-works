@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-03 22:00 French Invoice Maker built
+- products/i18n_fr.py INV_FR -> invoice-maker/Facture-et-Paiements.xlsx (EUR, TVA 20%, O/N); untranslated check passed, not opened in Excel.
+- Next: list ES/DE/FR files on Gumroad (10/day cap resets 12-04). Needs operator: none.
+
 ## 2026-12-03 21:30 French Job Tracker built
 - products/i18n_fr.py + build-i18n.py -> job-tracker/Suivi-des-Travaux.xlsx (EUR, dd/mm/yyyy); untranslated-text check passed, not opened in Excel.
 - Next: French Invoice Maker, then list ES/DE/FR files on Gumroad (10/day cap resets 12-04). Needs operator: none.
