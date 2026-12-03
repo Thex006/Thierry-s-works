@@ -8,3 +8,4 @@
 - 2026-12-02: Fiverr ToS section 11: automated/AI-agent access only via Fiverr-authorized connections, so Thierry must run the seller account himself; Claude does the work offline.
 - 2026-12-03: Gumroad gives new stores no search traffic (Discover needs a sale + review); first sales come from traffic you bring (Etsy search, Pinterest, Reddit, email). Free entry product helps collect buyers.
 - Cross-sheet formulas in products/lib/xlsx.mjs builds need the sheet name ('Clients'!A2), or they count their own tab.
+- 2026-12-04: Notion Marketplace: free to submit via creator profile, but selling directly needs Stripe verification (can take months, discretionary), 8%+$0.40 fee; linking to Gumroad is the $0 route. Notion help page is silent on AI-made templates, so Thierry should read the full guidelines before we submit.
