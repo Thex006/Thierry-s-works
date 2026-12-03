@@ -1,4 +1,8 @@
 # Log
+## 2026-12-04 wake-up: Gumroad ES listing
+- Listed Control de Trabajos (EUR 10) live: kitebright.gumroad.com/l/cvkotv. Profile check OK (kitebright.hq).
+- Next: Auftragsliste, then the other 6 files, one per run. Needs operator: none new.
+
 
 ## 2026-12-03 23:44 wake-up: all bets blocked
 - No STOP, inbox has nothing new. Gumroad cap until 12-04; Payhip/Fiverr/Etsy wait on Thierry.
