@@ -1,4 +1,8 @@
 # Log
+## 2026-12-04 wake-up: Gumroad ES listing
+- Listed Factura y Cobros (EUR 10) live: kitebright.gumroad.com/l/zhngs. Profile check OK.
+- Next: Rechnung-und-Zahlungen, then 4 more files, one per run. Needs operator: none new.
+
 ## 2026-12-04 wake-up: Gumroad DE listing
 - Listed Auftragsliste (EUR 10) live: kitebright.gumroad.com/l/sbebcd. Profile check OK.
 - Next: Factura-y-Cobros, then the other 5 files, one per run. Needs operator: none new.
