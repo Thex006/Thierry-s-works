@@ -27,7 +27,7 @@ Each file has a "How to use" tab. Prices in $, change the currency in two clicks
 Single descriptions: use the matching bullet above, plus the last three paragraphs of the bundle text.
 Tags: invoice template, job tracker, quote calculator, handyman, small business, excel template.
 
-## Localised (translation bet), built 2026-12-03, not listed yet
+## Localised (translation bet), built 2026-12-03, not listed yet (6 files)
 Same formulas as the English Client List; tabs, labels, dropdowns and how-to translated.
 Price in the buyer's market: EUR on Gumroad (Gumroad shows local currency anyway).
 
@@ -42,3 +42,27 @@ file: client-list/Kundenliste.xlsx. Tags: excel vorlage, kundenliste, selbststä
 Alle Kunden in einer Tabelle: Telefon, Leistung, letzter Auftrag und Abstand in Tagen.
 Der nächste Termin rechnet sich selbst, die Übersicht zeigt überfällige Termine und die dieser Woche.
 Funktioniert in Excel, Google Sheets und LibreOffice. Keine Makros.
+
+**Control de Trabajos y Presupuestos para autónomos (Excel / Google Sheets), €10**
+file: job-tracker/Control-de-Trabajos.xlsx. Tags: plantilla excel, presupuestos, control de trabajos, autónomos
+Cada presupuesto y trabajo en una lista: Presupuesto enviado, Reservado, Terminado, Cobrado o Perdido, con colores.
+El beneficio y los días de cobro se calculan solos; una fila se pone roja si un trabajo terminado sigue sin cobrar tras 14 días.
+El Resumen muestra lo pendiente, lo que le deben, el porcentaje de presupuestos ganados y los ingresos de cada mes. Sin macros.
+
+**Auftrags- und Angebotsliste für Handwerker (Excel / Google Sheets), €10**
+file: job-tracker/Auftragsliste.xlsx. Tags: excel vorlage, auftragsliste, angebote, handwerker, selbstständig
+Jedes Angebot und jeder Auftrag in einer Liste: Angebot raus, Gebucht, Erledigt, Bezahlt oder Verloren, farbig markiert.
+Gewinn und Zahlungsdauer rechnen sich selbst; rot, wenn ein erledigter Auftrag nach 14 Tagen nicht bezahlt ist.
+Die Übersicht zeigt offene Angebote, offene Forderungen, die Abschlussquote und die Einnahmen pro Monat. Keine Makros.
+
+**Plantilla de Factura y Registro de Cobros (Excel / Google Sheets), €10**
+file: invoice-maker/Factura-y-Cobros.xlsx. Tags: plantilla factura excel, factura autónomo, IVA, registro de cobros
+Factura de una página con IVA (21% por defecto, se cambia en una celda), anticipo e importe a pagar; se guarda como PDF.
+La pestaña Cobros lleva una fila por factura y se pone roja cuando vence con dinero pendiente.
+Revise con su gestoría los datos obligatorios de su factura (NIF, numeración). Sin macros.
+
+**Rechnungsvorlage mit Zahlungsübersicht (Excel / Google Sheets), €10**
+file: invoice-maker/Rechnung-und-Zahlungen.xlsx. Tags: rechnungsvorlage excel, rechnung handwerker, mwst, zahlungen
+Einseitige Rechnung mit MwSt. (19% voreingestellt, in einer Zelle änderbar), Anzahlung und offenem Betrag; als PDF speichern.
+Der Tab Zahlungen führt eine Zeile pro Rechnung und wird rot, wenn sie fällig und noch offen ist.
+Pflichtangaben (Steuernummer, Leistungsdatum) bitte mit Ihrem Steuerberater prüfen. Keine Makros.
