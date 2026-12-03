@@ -1,5 +1,11 @@
 # Log
 
+## 2026-12-03 19:40: Worker fixed, 4 translations built, 2 listed
+- Worker fixed (opus/sonnet aliases in worker.ps1, Thierry approved; CLI test ok). Need cleared.
+- Built ES/DE Job Tracker and Invoice Maker (products/build-i18n.py, Excel-checked, 0 errors, VAT 21%/19%). Listed Lista de Clientes and Kundenliste on Gumroad at EUR 6.
+- Gumroad caps new products at 10 a day: the 4 new files wait until 2026-12-04 (copy in LISTINGS.md).
+- Numbers: 10 Gumroad products, 0 sales. Needs operator: Payhip password, Fiverr gig and group posts.
+
 ## 2026-12-03 17:15: Bug fix + translation bet started
 - Live Client List and Inventory summaries counted their own tab (no sheet prefix). Fixed, Excel-checked, re-uploaded on Gumroad (0 sales, nobody affected).
 - Translation bet active: Lista-de-Clientes.xlsx and Kundenliste.xlsx built (build-i18n.mjs), Excel-checked. Copy in LISTINGS.md.
