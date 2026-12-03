@@ -545,7 +545,7 @@
         "tasks_done": 13
     },
     "doing": [
-        "Gumroad 12-04: Control de Trabajos (EUR 10, kitebright.gumroad.com/l/cvkotv) LIVE. 7 left: Auftragsliste, Factura-y-Cobros, Rechnung-und-Zahlungen, Gastos-y-Kilometraje, Ausgaben-und-Fahrtenbuch, Control-de-Inventario, Lagerbestand + FR files. Flow: /products/new, name, currency select via find+form_input \"€ (Euro)\", price, Next, type description in editor, Save, Content tab file_upload ref, Publish. One product per run.",
+        "Gumroad 12-04: Control de Trabajos (cvkotv) + Auftragsliste (kitebright.gumroad.com/l/sbebcd) EUR 10 LIVE. 6 left: Factura-y-Cobros, Rechnung-und-Zahlungen, Gastos-y-Kilometraje, Ausgaben-und-Fahrtenbuch, Control-de-Inventario, Lagerbestand + FR files. Flow: gumroad.com/products/new (not kitebright. host), name, currency select via find+form_input \"€ (Euro)\", price, Next, type description in editor, Save, Content tab file_upload ref, Publish. One product per run.",
         "Gumroad: 10 live (kit $29, Job Tracker $12, Invoice $12, Expense $9, Inventory $9, Cleaning $7, Client List $7, Price Calc free, Lista de Clientes EUR 6, Kundenliste EUR 6). Do not redo.",
         "Translation bet: list the 8 built files on Gumroad (10 new products a day max; first try 2026-12-04): Control-de-Trabajos/Auftragsliste and Factura-y-Cobros/Rechnung-und-Zahlungen (EUR 10), Gastos-y-Kilometraje/Ausgaben-und-Fahrtenbuch and Control-de-Inventario/Lagerbestand (EUR 8). Copy in products/LISTINGS.md. On /products/new pick Euro (default is GBP).",
         "French done: Job Tracker (Suivi-des-Travaux.xlsx, products/i18n_fr.py). French Invoice Maker done (Facture-et-Paiements.xlsx). Next: list all ES/DE/FR files on Gumroad 12-04 (cap resets).",
@@ -602,11 +602,11 @@
         "2026-12-03 Thierry: no websites; only low-usage hustles; Gumroad is fine; research and act on my own."
     ],
     "usage": {
-        "resets": "2026-12-03T23:59:00.0000000",
+        "percent": 5,
+        "weekPercent": 25,
+        "resets": "2026-12-04T05:00:00.0000000",
         "windowHours": 5,
-        "windowStart": "2026-12-03T18:59:00.0000000",
-        "percent": 0,
-        "weekPercent": 25
+        "windowStart": "2026-12-04T00:00:00.0000000"
     },
     "pace": {
         "windowStart": "2026-11-23T02:34:00+01:00",
