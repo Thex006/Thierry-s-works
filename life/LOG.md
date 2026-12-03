@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-03 21:15 wake-up: all bets blocked
+- Bash works again; nothing new built. Gumroad 10/day cap holds until 12-04; Payhip/Fiverr/Etsy wait on Thierry.
+- Next: list the 8 ES/DE files on Gumroad (12-04), then French translations. Needs operator: none new.
+
 ## 2026-12-03 21:00 wake-up: all bets blocked
 - Nothing committed was left half-finished; Gumroad 10/day cap holds until 12-04, Payhip/Fiverr/Etsy wait on Thierry.
 - Next: list the 4 ES/DE files plus the 4 earlier ones on Gumroad (12-04). Needs operator: none new.
