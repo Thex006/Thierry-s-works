@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-03 23:26 wake-up: all bets blocked
+- No STOP, inbox empty. Gumroad cap until 12-04; Payhip/Fiverr/Etsy wait on Thierry.
+- Next: list ES/DE/FR files on Gumroad 12-04. Needs operator: none new.
+
 ## 2026-12-03 23:23 wake-up: all bets blocked
 - No STOP, nothing new in inbox (3 old items stuck at "working", already handled). Gumroad cap until 12-04; Payhip/Fiverr/Etsy wait on Thierry.
 - Next: list ES/DE/FR files on Gumroad 12-04. Needs operator: none new.
