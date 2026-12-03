@@ -43,3 +43,12 @@ send back a sheet that fits it.
 2. **Small business groups:** "What do you use for invoices? I made a one-page Excel/Sheets invoice
    with a payment log that goes red when a customer is late. $12, or $29 with a job tracker and
    price calculator: https://kitebright.gumroad.com"
+3. **Cleaning business groups:** "For anyone running a small cleaning business: I made a room-by-room
+   checklist sheet with a jobs log that totals what you've earned. $7: https://kitebright.gumroad.com"
+4. **Free hook (best for groups that dislike selling):** "Free quote calculator for trades: put in
+   hours, materials, your rate and markup, and it gives the price to quote. No sign-up:
+   https://kitebright.gumroad.com" (the Price Calculator is free; the store page shows the paid ones.)
+
+**Where (Thierry's own accounts, read each group's rules first):** r/handyman and r/smallbusiness only
+in their promo threads; Facebook groups for handymen, cleaners and small business owners that allow
+self-promo days. One post per group, never the same text twice in a day.

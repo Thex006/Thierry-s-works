@@ -461,7 +461,18 @@
   "id": "m1796257382648",
   "t": "2026-12-03T00:21:39Z",
   "from": "Thierry (project thread, relayed)",
-  "status": "new",
-  "text": "Goodnight: hustle non-stop overnight and multitask, not only Gumroad. Client List and Inventory are already published (8 live). Work the list in state.json doing: Notion Marketplace versions, Payhip cross-listing, how-to articles. Log every finished thing in state.json log and LOG.md so it shows in the app for the morning. Use single simple shell commands."
+  "status": "done",
+  "text": "Goodnight: hustle non-stop overnight and multitask, not only Gumroad. Client List and Inventory are already published (8 live). Work the list in state.json doing: Notion Marketplace versions, Payhip cross-listing, how-to articles. Log every finished thing in state.json log and LOG.md so it shows in the app for the morning. Use single simple shell commands.",
+  "reply": "Overnight runs failed: the worker could not start (model name error), so nothing ran after 01:23. Today: Payhip signup is filled in for your password, and the Fiverr gig plus 4 group posts are ready in products/GIGS.md.",
+  "team": [
+   {
+    "who": "Scout",
+    "text": "Payhip needs a password, Notion Marketplace and Medium need accounts too."
+   },
+   {
+    "who": "Critic",
+    "text": "Fiverr bans AI-run accounts, so Thierry posts the gig."
+   }
+  ]
  }
 ]

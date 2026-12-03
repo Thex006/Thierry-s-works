@@ -1,5 +1,11 @@
 # Log
 
+## 2026-12-03 16:40: Worker down, hustles staged
+- Worker failed every run since 01:23: "Ambiguous model claude-opus-5-5". Fix (Thierry): use opus/sonnet aliases in worker.ps1 lines 28 and 95.
+- Payhip signup prefilled in Chrome (password is Thierry's). Fiverr gig + 4 group posts ready in products/GIGS.md. No pitch replies.
+- Numbers: 8 Gumroad products, 0 sales; 2 pitches, 0 replies.
+- Needs operator: worker fix, Payhip password, post Fiverr gig and group posts.
+
 ## 2026-12-03 01:25: Store at 8, overnight plan
 - Published the worker's Client List ($7) and Inventory Tracker ($9); fixed Client List currency (was GBP).
 - Numbers: 8 Gumroad products, 0 sales; 2 pitches out, 0 replies.
