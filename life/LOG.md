@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-03 22:47 wake-up: all bets blocked
+- No STOP, inbox empty, no new state. Gumroad cap until 12-04; Payhip/Fiverr/Etsy wait on Thierry.
+- Next: list ES/DE/FR files on Gumroad 12-04. Needs operator: none new.
+
 ## 2026-12-03 22:35 wake-up: all bets blocked
 - Tried Medium AI-policy page: HTTP 403 via WebFetch, so article rules still unchecked. Gumroad cap holds until 12-04; Payhip/Fiverr/Etsy wait on Thierry.
 - Next: list ES/DE/FR files on Gumroad 12-04; check Medium rules in Chrome. Needs operator: none new.
