@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-03 21:00 wake-up: all bets blocked
+- Nothing committed was left half-finished; Gumroad 10/day cap holds until 12-04, Payhip/Fiverr/Etsy wait on Thierry.
+- Next: list the 4 ES/DE files plus the 4 earlier ones on Gumroad (12-04). Needs operator: none new.
+
 ## 2026-12-03 late: ES/DE Cleaning Checklist and Price Calculator built
 - Bash worked this run. Built Lista-de-Limpieza, Reinigungs-Checkliste, Calculadora-de-Presupuestos, Angebotsrechner (products/i18n_more2.py, build-i18n.py). Formulas/validation/conditional rules checked by script; VAT 21%/19%. Not opened in Excel.
 - Next: list the 4 new ES/DE files plus the 4 earlier ones on Gumroad (10/day cap resets 12-04). Needs operator: none.
