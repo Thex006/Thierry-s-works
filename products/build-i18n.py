@@ -5,7 +5,7 @@ from pathlib import Path
 from openpyxl import load_workbook
 
 HERE = Path(__file__).parent
-EUR = {'$#,##0;($#,##0);"-"': '#,##0 €;-#,##0 €;"-"', '$#,##0.00': '#,##0.00 €'}
+EUR = {'$0.000': '0.00 €', '$#,##0;($#,##0);"-"': '#,##0 €;-#,##0 €;"-"', '$#,##0.00': '#,##0.00 €'}
 
 JOB = {
  'src': 'job-tracker/Job-Tracker.xlsx',
@@ -196,6 +196,9 @@ INV = {
 }
 
 
+from i18n_more import EXP, STOCK  # Expense Log and Inventory dicts
+
+
 def sub(s, tokens):
     for a, b in tokens:
         s = s.replace(a, b)
@@ -226,6 +229,8 @@ def build(prod, lang):
         for cf in ws.conditional_formatting:
             for rule in cf.rules:
                 rule.formula = [sub(x, t['tokens']) for x in rule.formula]
+    for (sh, ref), v in t.get('set', {}).items():
+        wb[sh][ref] = v
     for ws in wb.worksheets:
         ws.title = t['sheets'].get(ws.title, ws.title)
     assert not left, f"{t['file']}: untranslated {left}"
@@ -233,6 +238,6 @@ def build(prod, lang):
     print('wrote', t['file'])
 
 
-for p in (JOB, INV):
+for p in (JOB, INV, EXP, STOCK):
     for lang in ('es', 'de'):
         build(p, lang)

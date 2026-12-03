@@ -66,3 +66,23 @@ file: invoice-maker/Rechnung-und-Zahlungen.xlsx. Tags: rechnungsvorlage excel, r
 Einseitige Rechnung mit MwSt. (19% voreingestellt, in einer Zelle änderbar), Anzahlung und offenem Betrag; als PDF speichern.
 Der Tab Zahlungen führt eine Zeile pro Rechnung und wird rot, wenn sie fällig und noch offen ist.
 Pflichtangaben (Steuernummer, Leistungsdatum) bitte mit Ihrem Steuerberater prüfen. Keine Makros.
+
+**Registro de Gastos y Kilometraje para autónomos (Excel / Google Sheets), €8**
+file: expense-log/Gastos-y-Kilometraje.xlsx. Tags: plantilla excel, gastos autónomo, kilometraje, gestoría
+Una fila por ticket con categoría, y un registro de kilómetros con el precio por km en una celda (0,26 € por defecto).
+El Resumen da los totales por categoría del año, los km y los tickets que faltan, listos para su gestoría. Sin macros. No es asesoramiento fiscal.
+
+**Ausgabenbuch und Fahrtenbuch für Selbstständige (Excel / Google Sheets), €8**
+file: expense-log/Ausgaben-und-Fahrtenbuch.xlsx. Tags: excel vorlage, ausgaben, fahrtenbuch, kilometerpauschale, handwerker
+Eine Zeile pro Beleg mit Kategorie, dazu ein Fahrtenbuch mit km-Satz in einer Zelle (0,30 € voreingestellt).
+Die Übersicht zeigt Summen je Kategorie, geschäftliche km und fehlende Belege, fertig für den Steuerberater. Keine Makros. Keine Steuerberatung.
+
+**Control de Inventario y Stock (Excel / Google Sheets), €8**
+file: inventory/Control-de-Inventario.xlsx. Tags: plantilla inventario excel, control de stock, almacén, autónomos
+Una fila por artículo: stock, nivel de pedido y coste. El valor del stock se calcula solo y sale PEDIR cuando toca reponer.
+El Resumen muestra el valor total y cuántos artículos hay que pedir. Sin macros.
+
+**Lagerbestand und Nachbestellliste (Excel / Google Sheets), €8**
+file: inventory/Lagerbestand.xlsx. Tags: excel vorlage lager, lagerbestand, inventur, handwerker
+Eine Zeile pro Artikel: Bestand, Mindestbestand und Stückpreis. Der Lagerwert rechnet sich selbst, NACHBESTELLEN erscheint rechtzeitig.
+Die Übersicht zeigt den Lagerwert und wie viele Artikel nachzubestellen sind. Keine Makros.
