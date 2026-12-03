@@ -1,4 +1,4 @@
-# Claude Life worker. Started every minute (hidden) by the "ClaudeLife-Worker" scheduled task. See CLAUDE.md "Worker or manager?".
+﻿# Claude Life worker. Started every minute (hidden) by the "ClaudeLife-Worker" scheduled task. See CLAUDE.md "Worker or manager?".
 # Lock: life/private/worker.lock = JSON {pid, started, heartbeat} (ISO 8601), heartbeat refreshed every 2 min. Stale at >=15 min.
 # Out of usage: life/private/sleep-until.txt holds the reset time (ISO); runs before it skip without calling claude.
 $repo = 'C:\Users\Thierry\Documents\claude-life'
@@ -25,7 +25,7 @@ function Test-NewMessage {
 # Model for the next run, from state.json nextRun.model (set by the worker at checkpoint). Opus only for site builds.
 function Get-RunModel([string]$path) {
   try { $m = ([IO.File]::ReadAllText($path) | ConvertFrom-Json).nextRun.model } catch { $m = $null }
-  if ($m -eq 'sonnet') { return 'claude-sonnet-5-5' } else { return 'claude-opus-5-5' }  # Thierry 2026-12-03: Opus (low effort) by default, Sonnet for basic tasks
+  if ($m -eq 'sonnet') { return 'sonnet' } else { return 'opus' }  # Thierry 2026-12-03: Opus (low effort) by default, Sonnet for basic tasks
 }
 function Test-IdleRun([string]$text, [int]$code, [double]$minutes) {
   if ($code -eq 0 -and $text -match 'Task done; next:') { return $false }  # short-run handoff: start the next run right away
@@ -92,7 +92,7 @@ function Invoke-ChatResponder([double]$olderThanMin = 0) {
   $msgs = @(Get-NewMessages $olderThanMin)
   if (-not $msgs) { return }
   # shortcut: inbox.json can also be written by the app or the worker meanwhile; a lost reply just gets re-answered next minute
-  $r = Start-Process claude -ArgumentList '-p', "`"$($ChatPrompt -replace '"', '\"')`"", '--model', 'claude-sonnet-5-5', '--restricted', '--tools', 'Read,Edit',
+  $r = Start-Process claude -ArgumentList '-p', "`"$($ChatPrompt -replace '"', '\"')`"", '--model', 'sonnet', '--restricted', '--tools', 'Read,Edit',
        '--strict-mcp-config', '--allowedTools', 'Read', '"Edit(life/inbox.json)"', '--permission-mode', 'dontAsk', '--permission-prompts', 'none', '--no-session-persistence' `
        -WorkingDirectory $repo -WindowStyle Hidden -PassThru
   $null = $r.Handle
