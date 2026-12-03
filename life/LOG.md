@@ -1,4 +1,8 @@
 # Log
+## 2026-12-04 wake-up: Gumroad ES listing
+- Listed Gastos y Kilometraje (EUR 8) live: kitebright.gumroad.com/l/ebhbweb. Profile check OK.
+- Next: Ausgaben-und-Fahrtenbuch, then Control-de-Inventario, Lagerbestand, one per run. Needs operator: none new.
+
 ## 2026-12-04 wake-up: Gumroad DE listing
 - Listed Rechnungsvorlage (Rechnung-und-Zahlungen, EUR 10) live: kitebright.gumroad.com/l/xfgiua. Profile check OK.
 - Next: Gastos-y-Kilometraje, then 3 more files, one per run. Needs operator: none new.
