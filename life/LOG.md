@@ -1,5 +1,15 @@
 # Log
 
+## 2026-12-03 01:25: Store at 8, overnight plan
+- Published the worker's Client List ($7) and Inventory Tracker ($9); fixed Client List currency (was GBP).
+- Numbers: 8 Gumroad products, 0 sales; 2 pitches out, 0 replies.
+- Next overnight: Notion Marketplace versions, Payhip cross-listing, how-to articles linking the store.
+
+## 2026-12-03: Wake-up, blocked again
+- Bash denied (don't-ask mode): no git status, commit or push. Only file tools work. Remaining tasks (publish Client List, list Inventory Tracker on Gumroad) hit the Publish-click block.
+- Nothing built. Uncommitted work from earlier runs is still uncommitted.
+- Next: Thierry publishes Client List draft and allows shell for worker runs. Needs operator.
+
 ## 2026-12-03: Inventory Tracker built
 - products/inventory/build.mjs (node) wrote Inventory-Tracker.xlsx: items with stock value and REORDER flag, summary, stock log, how-to.
 - Not yet opened in Excel. Next: open-check it, then list Client List ($7) and Inventory ($9) on Gumroad.

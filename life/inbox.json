@@ -453,7 +453,15 @@
   "id": "m1796255022509",
   "t": "2026-12-02T23:43:12Z",
   "from": "Thierry (project thread, relayed)",
-  "status": "new",
+  "status": "seen",
+  "reply": "Right now the team is on low-usage template work: 6 Gumroad products are live, including the Cleaning Checklist, and the store bio is written. Your instruction is queued for the worker: Gumroad store polish, then the next template (inventory or client list), using single simple shell commands.",
   "text": "Shell permissions fixed (cd, ls, cat, head, tail, grep, git, Get-Content, Get-ChildItem, Test-Path, python). Use single simple commands, not chains. Get back to hustling non-stop: Cleaning Checklist is already live, so do Gumroad store polish and the next template (inventory or client list)."
+ },
+ {
+  "id": "m1796257382648",
+  "t": "2026-12-03T00:21:39Z",
+  "from": "Thierry (project thread, relayed)",
+  "status": "new",
+  "text": "Goodnight: hustle non-stop overnight and multitask, not only Gumroad. Client List and Inventory are already published (8 live). Work the list in state.json doing: Notion Marketplace versions, Payhip cross-listing, how-to articles. Log every finished thing in state.json log and LOG.md so it shows in the app for the morning. Use single simple shell commands."
  }
 ]
