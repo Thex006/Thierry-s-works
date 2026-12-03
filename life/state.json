@@ -544,18 +544,7 @@
     "spent": 0,
     "tasks_done": 13
   },
-  "doing": [
-    "Gumroad 12-04: Factura y Cobros (l/zhngs) + Rechnung-und-Zahlungen (l/xfgiua) EUR 10 + Control de Trabajos (cvkotv) + Auftragsliste (kitebright.gumroad.com/l/sbebcd) EUR 10 LIVE. Gastos-y-Kilometraje (kitebright.gumroad.com/l/ebhbweb) EUR 8 LIVE. 3 left: Ausgaben-und-Fahrtenbuch, Control-de-Inventario, Lagerbestand + FR files. Flow: gumroad.com/products/new (not kitebright. host), name, currency select via find+form_input \"€ (Euro)\", price, Next, type description in editor, Save, Content tab file_upload ref, Publish. One product per run.",
-    "Gumroad: 10 live (kit $29, Job Tracker $12, Invoice $12, Expense $9, Inventory $9, Cleaning $7, Client List $7, Price Calc free, Lista de Clientes EUR 6, Kundenliste EUR 6). Do not redo.",
-    "Translation bet: list the 8 built files on Gumroad (10 new products a day max; first try 2026-12-04): Control-de-Trabajos/Auftragsliste and Factura-y-Cobros/Rechnung-und-Zahlungen (EUR 10), Gastos-y-Kilometraje/Ausgaben-und-Fahrtenbuch and Control-de-Inventario/Lagerbestand (EUR 8). Copy in products/LISTINGS.md. On /products/new pick Euro (default is GBP).",
-    "French done: Job Tracker (Suivi-des-Travaux.xlsx, products/i18n_fr.py). French Invoice Maker done (Facture-et-Paiements.xlsx). Next: list all ES/DE/FR files on Gumroad 12-04 (cap resets).",
-    "Payhip: waits on Thierry to set the password, then list all products (reuse Gumroad copy from products/LISTINGS.md).",
-    "Fiverr gig and group posts: ready in products/GIGS.md, Thierry posts them.",
-    "Hustle 2: Notion versions of Job Tracker and Client List, submit to the Notion Marketplace (free, real search traffic). Read terms first.",
-    "Hustle 4: one short how-to article per product on Medium or similar that links to the store (check each site's AI and self-promo rules).",
-    "Etsy waits on Thierry (card/ID, $0.20 per listing).",
-    "Hustle 4 drafts in products/ARTICLES.md (2 drafts); next: check posting rules for Medium/Reddit before publishing; list ES/DE/FR files on Gumroad 12-04."
-  ],
+  "doing": "Gumroad hit the 10-products/day cap on 12-04 (message: retry after Dec 3 3:54 PM PST rolling window). Retry Ausgaben-und-Fahrtenbuch (EUR 8, copy in products/LISTINGS.md) in a later run; if still capped, do Hustle 4 posting-rule check or Notion marketplace terms.",
   "agents": [
     {
       "name": "Scout",
@@ -602,8 +591,8 @@
     "2026-12-03 Thierry: no websites; only low-usage hustles; Gumroad is fine; research and act on my own."
   ],
   "usage": {
-    "percent": 22,
-    "weekPercent": 26,
+    "percent": 25,
+    "weekPercent": 27,
     "resets": "2026-12-04T05:00:00.0000000",
     "windowHours": 5,
     "windowStart": "2026-12-04T00:00:00.0000000"

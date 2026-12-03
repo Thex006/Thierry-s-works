@@ -1,4 +1,8 @@
 # Log
+## 2026-12-04 wake-up: Gumroad capped
+- Profile check OK. Gumroad refused Ausgaben-und-Fahrtenbuch: 10 products/day cap (rolling window).
+- Next: retry later; meanwhile Hustle 4 / Notion terms check. Needs operator: none new.
+
 ## 2026-12-04 wake-up: Gumroad ES listing
 - Listed Gastos y Kilometraje (EUR 8) live: kitebright.gumroad.com/l/ebhbweb. Profile check OK.
 - Next: Ausgaben-und-Fahrtenbuch, then Control-de-Inventario, Lagerbestand, one per run. Needs operator: none new.
