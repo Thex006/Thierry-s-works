@@ -31,7 +31,7 @@ function snapshot() {
     activity: pick(s.activity, ['type', 'bet', 'label', 'since']),
     worker: { ...pick(w, ['state', 'since', 'heartbeat', 'until']), log: cut(w.log, 200) },
     bets: (s.bets || []).map((b) => pick(b, ['name', 'status', 'note', 'metrics', 'earned'])),
-    doing: (s.doing || []).map((d) => pick(d, ['bet', 'task', 'status'])),
+    doing: (s.doing || []).map((d) => (typeof d === 'string' ? cut(d, 300) : pick(d, ['bet', 'task', 'status']))),  // doing holds plain strings now
     progress: s.progress ? { title: s.progress.title, steps: (s.progress.steps || []).map((p) => pick(p, ['label', 'status'])), links: (s.progress.links || []).filter((l) => /^https:\/\//.test(l.url || '')).map((l) => pick(l, ['label', 'url'])) } : undefined, // public https links only
     needs: (s.needs || []).map((n) => (typeof n === 'string' ? { text: cut(n, 500) } : { t: n.t, text: cut(n.text, 500) })),
     review: (s.review || []).map((r) => ({ ...pick(r, ['id', 't', 'type', 'kind', 'target', 'title', 'status', 'decidedAt', 'checks', 'skills']), url: /^https:\/\//.test(r.url || '') ? r.url : undefined, text: cut(r.text, 600), details: cut(r.details, 3000), email: cut(r.email, 3000), note: cut(r.note, 300) })),
