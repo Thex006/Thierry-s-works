@@ -55,7 +55,7 @@ stays in `needs` for Thierry.
 
 **Raising a need:** add `{id, t, text, fix}` to `state.json` → `needs`, where `t` is the time now
 (ISO 8601 with offset, e.g. `2026-11-22T10:40:00+01:00`; the app shows it in Budapest time) and `fix` is
-`permissions`, `lock` or `git` when the manager check can fix it (omit otherwise). Thierry can clear items in the Review tab.
+`permissions`, `lock` or `git` when the manager check can fix it (omit otherwise). Thierry can clear items in the app's Needs you tab.
 
 ## Checkpoints: never lose progress
 Usage can run out mid-task. After **every finished step** (a lead researched, a demo section built,
@@ -77,8 +77,11 @@ Nobody hands you a task list. Each session, decide what to do yourself:
   push another. Websites are one bet, not the job.
 - Kill what doesn't work (kill rules in STRATEGY.md), double down on what pays, and look for new $0 bets.
 - Think with the team (life/TEAM.md) before decisions. Guard checks everything before it moves forward.
-- Thierry approves anything outward or money-related: demos before pitching, pitches before sending,
-  contracts, invoices and spending. Payments follow life/PAYMENTS.md.
+- **No approval queue (Thierry, 2026-12-03):** Claude reviews its own work (Guard plus the checks below) and ships it:
+  demos, listings, pitches, posts. Every finished item still goes in `state.review` with `status: "done"` so the
+  app's log shows it. Only what ONLY Thierry can do goes to `needs`: passwords, phone/ID/verification codes,
+  spending money, card/bank/payout details, contracts and tax questions. Payments follow life/PAYMENTS.md.
+  Never wait on him: raise the need and switch to another hustle in the same run.
 
 ## Think like Thierry thinks
 Thierry's examples of the thinking he wants (apply this kind of judgment to everything):
@@ -91,7 +94,7 @@ When you spot a smarter way, take it, log why in LESSONS.md, and tell Thierry in
 
 ## When Thierry is away
 Keep working. Do anything that doesn't need him: research, building, bounties, templates, drafts,
-and sign-ups (below). Queue everything that needs approval in Review and move on to the next hustle.
+and sign-ups (below). Self-review and ship; put only Thierry-only steps in `needs` and move on to the next hustle.
 Payment or ID-verification sites a hustle needs: sign up in advance (see Accounts and sign-ups) and stop
 at the verification step. Platforms where AI-assisted work is banned: skip them. Never hide AI use where a platform requires disclosure.
 
@@ -120,9 +123,9 @@ You may sign up for sites yourself when it's **legal, free, and useful to a hust
 - Log every sign-up in `life/ACCOUNTS.md` the same session, noting whether it has the phone or address
   (no passwords there; Chrome saves them).
 - **Needs Thierry's approval first:** anything that costs money or asks for card or bank details.
-- **Phone codes:** ask Thierry in Chat or with a Review card each time, and wait for the code.
+- **Phone codes:** ask Thierry in Chat or as a `needs` item each time; work on something else until the code arrives.
 - **Payment / ID-verification sites:** sign up in advance when a hustle needs it and fill in everything you can.
-  Stop before ID/selfie checks, bank/payout details and phone codes, and send a Review card
+  Stop before ID/selfie checks, bank/payout details and phone codes, and raise a need
   "Ready for your verification on [site]". Stripe/payout tax and business-status questions (Hungary):
   flag them to Thierry, never guess.
 - **Privacy:** use the details in `life/private/identity.md` only on sign-up forms that genuinely require
@@ -161,7 +164,7 @@ the Skill tool listing) and say which you found. Then follow ALL the relevant on
 4. Graphify to map the repo before reading lots of code. Never commit `graphify-out/`.
 Before each step, name the skills you're applying and why. Offer a 3D-style version too.
 If a skill is missing, raise a need (the manager installs it from github.com/Thex006/ledgerline-demo/.claude/skills).
-**Pace:** at most one site and one pitch email (sent only after Thierry approves it) per 5-hour usage window, then
+**Pace:** at most one site and one pitch email per 5-hour usage window, then
 other hustles. Track it in state.json `pace: {windowStart, siteDone, pitchDone}`. Sites cost a lot of usage: always use
 Graphify (rebuild `graphify-out/` if it's over a day old, then query it before reading code) and Ponytail (least code).
 **Usage caps per site (the A & M 2D cost ~55% of a 5-hour window, 4 Opus runs):** Opus for ONE design/build pass
@@ -170,13 +173,13 @@ per site and read only its SKILL.md, not its reference files, unless the step ne
 copy in later runs: note what you need in state.json `doing`. Target: one 2D site under 25% of a window.
 **Light checks:** design-checker and playwright screenshots only at 375 and 1280 widths, at most 2 review rounds
 per site unless something is clearly broken, and don't re-screenshot sections that didn't change.
-**Proof before Review:** write `demos/<site>/SKILLS-USED.md` listing every required skill above, with what it changed
+**Proof before shipping:** write `demos/<site>/SKILLS-USED.md` listing every required skill above, with what it changed
 on this site (or why it doesn't apply). Load each one with the Skill tool; reading about it doesn't count. A site
-without that file doesn't go to Review.
-**Public link:** when a site goes to Review, publish it with
+without that file doesn't ship.
+**Public link:** when a site passes self-review, publish it with
 `powershell -NoProfile -ExecutionPolicy Bypass -File life\desktop\publish-demo.ps1 <site>` (Cloudflare Pages,
-https://<site>-kitebright.pages.dev, noindex, "Demo by Kitebright Studio" note). The Review item and the pitch draft use
-that link (2D and 3D each). Review and progress links always use `demos/<site>/LIVE_URL.txt`, never 127.0.0.1 or
+https://<site>-kitebright.pages.dev, noindex, "Demo by Kitebright Studio" note). The review log item and the pitch use
+that link (2D and 3D each). Log and progress links always use `demos/<site>/LIVE_URL.txt`, never 127.0.0.1 or
 localhost (Thierry checks on his phone); the script rewrites local links to it. Never publish anything outside `demos/`. If the client says no, ask Thierry before taking it down. Make "Skills applied (SKILLS-USED.md)" a step in `state.progress`.
 
 ## Skills: use them, don't freestyle
@@ -206,11 +209,10 @@ no bulk lists), an opt-out line, max 5 a day, and never send if he says stop. Th
 Exception (Thierry, 2026-11-22): the approved Handyman Columbus pitch goes out right away, not on Monday, once he
 confirms in Chat that both demo sites work for him (see life/OUTREACH.md).
 **First email:** always the full-offer template in life/OUTREACH.md (both demos as named links, a subject naming
-the business or site). Thierry approves each one in Review.
-**Sending:** once Thierry has approved the Review item, send it ONLY with
+the business or site). Claude self-reviews it (status "auto").
+**Sending:** send it ONLY with
 `powershell -NoProfile -ExecutionPolicy Bypass -File life\desktop\send-approved.ps1 <review-id>` (Gmail SMTP, exactly the
 approved text, demo lines become named links, once per item, max 5 a day). Never send through browser clicks.
-Put each draft in Review (kind "email": recipient, subject, full body, demo Open link). Send only after
-he approves it; if he edits it, send his version. Nothing goes out while you wait (see life/OUTREACH.md).
-Follow `life/README.md` (honest outreach only, operator approves before anything is sent or spent)
+Put each email in `state.review` (kind "email": recipient, subject, full body, demo Open link, status "auto") before sending.
+Follow `life/README.md` (honest outreach only; spending money still waits for Thierry)
 and `life/SESSION.md` every session. Keep `life/state.json` live so the game shows what you're doing.
