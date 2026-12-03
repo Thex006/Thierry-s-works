@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-03 21:30 Article drafts written
+- products/ARTICLES.md: 2 how-to drafts (job/payment/mileage tracking, free quote calculator). Not posted; site rules unchecked.
+- Next: check Medium/Reddit rules, list ES/DE/FR files on Gumroad 12-04. Needs operator: none new.
+
 ## 2026-12-03 22:15 Notion Marketplace terms checked
 - Paid templates need Notion approval then Stripe onboarding (payout/tax = Thierry); no personal phone/email/address in listings; sales in USD. No AI ban found in the summary, full page not read.
 - Next: build Notion Job Tracker template (needs Notion account/browser), Gumroad ES/DE/FR listing 12-04. Needs operator: none new.
