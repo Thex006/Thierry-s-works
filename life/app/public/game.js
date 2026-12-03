@@ -60,7 +60,7 @@
     research: ['Ooh, this one pays.', 'Noting that down…', 'Interesting…', 'This could be a goldmine.'],
     email: ['Short. Honest. Personal. Send.', 'Fingers crossed for a reply.', 'One link, no spam words. ✓'],
     think: ['Fastest path to $50?', 'Which bet is actually working?', 'Numbers don\'t lie.'],
-    waiting: ['Need your OK on something!', 'Check the Review tab 👀', 'Boss? Got a sec?'],
+    waiting: ['Need your OK on something!', 'Check the Needs tab 👀', 'Boss? Got a sec?'],
     celebrate: ['WE GOT PAID!', 'Next life incoming!', 'Drinks are on me. Coffee, I mean.'],
     break: ['Coffee, then back to it.', 'Refuelling…'],
     idle: ['Stretch break.', 'What should I do next?'],
@@ -559,7 +559,7 @@
       const [l1, l2] = c.task.lines; c.lastLine = o.lastLine = null; say(c, l1, 3200); setTimeout(() => say(o, l2, 3200), 2600); talkT = 6.5; return;
     }
     // "Need your OK" lines only when something really waits in Review or needs
-    const asks = (state?.review || []).some((r) => (r.status || 'pending') === 'pending') || (state?.needs || []).length > 0;
+    const asks = (state?.needs || []).length > 0;  // Thierry 2026-12-03: no approval queue, only needs wait on him
     const myType = a.type === 'waiting' && !asks && !demo ? 'idle' : a.type;
     if (Math.random() < 0.4 && !me.walking) { say(me, pickNew(SAY_ME[myType] || SAY_ME.idle, me.lastLine)); return; }
     const c = pick(crew.filter((x) => !x.walking)); if (!c) return;
@@ -774,17 +774,16 @@
         ${(b.metrics || []).length ? `<div class="metrics">${b.metrics.map((m) => `<span><b>${esc(m.value)}</b> ${esc(m.label)}</span>`).join('')}</div>` : ''}
         ${b.earned ? `<p class="earned">💰 ${money(b.earned)} earned</p>` : ''}</div>`).join('') || '<div class="empty">No bets yet.</div>'}`;
 
-    const pending = (s.review || []).filter((r) => (r.status || 'pending') === 'pending');
-    $('reviewBadge').textContent = pending.length + (s.needs || []).length || '';
-    const sorted = [...(s.review || [])].sort((a, b) => ((a.status || 'pending') === 'pending' ? -1 : 0) - ((b.status || 'pending') === 'pending' ? -1 : 0));
+    $('reviewBadge').textContent = (s.needs || []).length || '';
+    const sorted = [...(s.review || [])].reverse();  // newest first: a log of self-reviewed work, nothing waits for approval
     // Thierry's local time, whatever timezone the browser is in.
     const bud = (t) => t ? new Date(t).toLocaleString('en-GB', { timeZone: 'Europe/Budapest', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
     const needText = (n) => (typeof n === 'string' ? n : n?.text || '');
     keepOpen($('tab-review'), `
       ${(s.needs || []).length ? `<div class="row"><h3>Claude needs you</h3><button class="btn" data-clear-all>Clear all</button></div>` + s.needs.map((n) => `<div class="need"><span>🙋</span><span class="need-text">${esc(needText(n))}${n?.t ? `<small>${esc(bud(n.t))}</small>` : ''}</span><button class="btn clear" data-clear="${esc(needText(n))}" title="Clear" aria-label="Clear this item">✕</button></div>`).join('') : ''}
-      <h3>Approval queue</h3>
+      <h3>Done by Claude (self-reviewed)</h3>
       ${sorted.map((r) => {
-        const st = r.status || 'pending';
+        const st = !r.status || r.status === 'pending' ? 'done' : r.status;
         return `<div class="card" data-id="${esc(r.id)}">
           <div class="row"><span class="title">${esc(r.title)}</span><span class="chip ${esc(st)}">${esc(st)}</span></div>
           <p>${esc(r.kind || 'item')}${r.target ? ' · ' + esc(r.target) : ''}${r.t ? ' · ' + esc(bud(r.t)) : ''}</p>
@@ -793,11 +792,9 @@
           ${r.url ? `<p><a href="${esc(r.url)}" target="_blank" rel="noopener">Open preview ↗</a></p>` : ''}
           ${r.email ? `<details><summary>Email draft</summary><pre>${esc(r.email)}</pre></details>` : ''}
           ${r.details ? `<details ${r.kind === 'proposal' ? 'open' : ''}><summary>Details</summary><pre>${esc(r.details)}</pre></details>` : ''}
-          ${st === 'pending' ? `<textarea placeholder="Note for Claude (optional)"></textarea>
-          <div class="review-actions"><button class="btn ok" data-d="approved">✓ Approve</button><button class="btn warn" data-d="changes">✎ Changes</button><button class="btn no" data-d="rejected">✕ Reject</button></div>`
-          : r.note ? `<p>Your note: ${esc(r.note)}</p>` : ''}
+          ${r.note ? `<p>Your note: ${esc(r.note)}</p>` : ''}
         </div>`;
-      }).join('') || '<div class="empty">Nothing to approve yet. Demos and emails show up here before they go out.</div>'}`);
+      }).join('') || '<div class="empty">Nothing yet. Finished work shows up here once Claude has checked it.</div>'}`);
 
     const inbox = s.inbox || [];
     $('msgBadge').textContent = inbox.filter((m) => m.status !== 'done').length || '';
@@ -827,7 +824,7 @@
       }
       if ((s.lives | 0) > (prev.lives | 0)) toast('❤️ New life unlocked!');
       if ((s.lives | 0) < (prev.lives | 0)) toast('💔 Lost a life');
-      if (pending.length > (prev.review || []).filter((r) => (r.status || 'pending') === 'pending').length) toast('📝 New item waiting for your review');
+      if ((s.needs || []).length > (prev.needs || []).length) toast('🙋 Claude needs you for something');
     }
   }
 
@@ -842,18 +839,6 @@
       apply(await res.json());
       toast(all ? 'Cleared all' : 'Cleared');
     } catch { toast('Could not clear that'); }
-  });
-
-  document.addEventListener('click', async (e) => {
-    const b = e.target.closest('[data-d]'); if (!b) return;
-    const card = b.closest('[data-id]');
-    if (!live) return toast('Offline: start the server to approve');
-    try {
-      const res = await fetch('/api/review', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: card.dataset.id, decision: b.dataset.d, note: card.querySelector('textarea')?.value || '' }) });
-      if (!res.ok) throw new Error();
-      apply(await res.json());
-      toast(b.dataset.d === 'approved' ? '✓ Approved' : b.dataset.d === 'changes' ? '✎ Sent back for changes' : '✕ Rejected');
-    } catch { toast('Could not save that decision'); }
   });
 
   $('msgForm').addEventListener('submit', async (e) => {
