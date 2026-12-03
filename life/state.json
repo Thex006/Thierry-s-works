@@ -102,6 +102,11 @@
     ],
     "needs": [
         {
+            "id": "worker-router",
+            "t": "2026-12-03T19:35:00+01:00",
+            "text": "Worker still fails: the Windows user variable ANTHROPIC_BASE_URL=http://localhost:20128 (OmniRoute) routes every worker run through a router with no Anthropic login (400 Ambiguous model, 401 with anthropic/ prefix). Fix: run [Environment]::SetEnvironmentVariable('ANTHROPIC_BASE_URL', $null, 'User'), or connect Anthropic in OmniRoute."
+        },
+        {
             "id": "payhip-password",
             "t": "2026-12-03T16:40:00+01:00",
             "text": "Payhip signup is filled in (Thierry Onuoha, kitebright.hq@gmail.com) in the Claude Life Chrome tab. Choose a password and click Create account; I then list all 8 products there."
@@ -600,11 +605,11 @@
         "2026-12-03 Thierry: no websites; only low-usage hustles; Gumroad is fine; research and act on my own."
     ],
     "usage": {
-        "resets": "2026-12-03T18:19:00.0000000",
+        "percent": 13,
+        "weekPercent": 20,
+        "resets": "2026-12-03T23:59:00.0000000",
         "windowHours": 5,
-        "windowStart": "2026-12-03T13:19:00.0000000",
-        "percent": 0,
-        "weekPercent": 18
+        "windowStart": "2026-12-03T18:59:00.0000000"
     },
     "pace": {
         "windowStart": "2026-11-23T02:34:00+01:00",
