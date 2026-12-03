@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-03 21:30 French Job Tracker built
+- products/i18n_fr.py + build-i18n.py -> job-tracker/Suivi-des-Travaux.xlsx (EUR, dd/mm/yyyy); untranslated-text check passed, not opened in Excel.
+- Next: French Invoice Maker, then list ES/DE/FR files on Gumroad (10/day cap resets 12-04). Needs operator: none.
+
 ## 2026-12-03 21:15 wake-up: all bets blocked
 - Bash works again; nothing new built. Gumroad 10/day cap holds until 12-04; Payhip/Fiverr/Etsy wait on Thierry.
 - Next: list the 8 ES/DE files on Gumroad (12-04), then French translations. Needs operator: none new.

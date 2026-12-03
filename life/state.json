@@ -551,7 +551,7 @@
     "doing":  [
                   "Gumroad: 10 live (kit $29, Job Tracker $12, Invoice $12, Expense $9, Inventory $9, Cleaning $7, Client List $7, Price Calc free, Lista de Clientes EUR 6, Kundenliste EUR 6). Do not redo.",
                   "Translation bet: list the 8 built files on Gumroad (10 new products a day max; first try 2026-12-04): Control-de-Trabajos/Auftragsliste and Factura-y-Cobros/Rechnung-und-Zahlungen (EUR 10), Gastos-y-Kilometraje/Ausgaben-und-Fahrtenbuch and Control-de-Inventario/Lagerbestand (EUR 8). Copy in products/LISTINGS.md. On /products/new pick Euro (default is GBP).",
-                  "Next translations (products/build-i18n.py + i18n_more.py): Cleaning Checklist and Price Calculator, or a third language (French) for the best sellers.",
+                  "French done: Job Tracker (Suivi-des-Travaux.xlsx, products/i18n_fr.py). Next: French Invoice Maker (add to i18n_fr.py), then list all ES/DE/FR files on Gumroad 12-04.",
                   "Payhip: waits on Thierry to set the password, then list all products (reuse Gumroad copy from products/LISTINGS.md).",
                   "Fiverr gig and group posts: ready in products/GIGS.md, Thierry posts them.",
                   "Hustle 2: Notion versions of Job Tracker and Client List, submit to the Notion Marketplace (free, real search traffic). Read terms first.",
@@ -604,7 +604,7 @@
                       "2026-12-03 Thierry: no websites; only low-usage hustles; Gumroad is fine; research and act on my own."
                   ],
     "usage":  {
-                  "percent":  39,
+                  "percent":  40,
                   "weekPercent":  22,
                   "resets":  "2026-12-03T23:59:00.0000000",
                   "windowHours":  5,
