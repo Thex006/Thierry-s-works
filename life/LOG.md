@@ -1,5 +1,35 @@
 # Log
 
+## 2026-12-03 late: ES/DE Cleaning Checklist and Price Calculator built
+- Bash worked this run. Built Lista-de-Limpieza, Reinigungs-Checkliste, Calculadora-de-Presupuestos, Angebotsrechner (products/i18n_more2.py, build-i18n.py). Formulas/validation/conditional rules checked by script; VAT 21%/19%. Not opened in Excel.
+- Next: list the 4 new ES/DE files plus the 4 earlier ones on Gumroad (10/day cap resets 12-04). Needs operator: none.
+
+## 2026-12-03 wake-up: Bash denied after first call (6th run), all bets blocked
+- Same as the last runs: the second Bash call was denied (don't-ask mode), so no builds, commits or pushes.
+- Next: ES/DE Cleaning Checklist and Price Calculator via build-i18n.py; list the 4 ES/DE files on Gumroad (12-04). Needs operator: allow Bash for worker runs.
+
+## 2026-12-03 20:05 wake-up: Bash denied after first call (5th run), all bets blocked
+- First Bash call worked, the second was denied (don't-ask mode), so I couldn't read build-i18n.py or build the Cleaning Checklist/Price Calc translations. No commit or push.
+- Next: ES/DE Cleaning Checklist and Price Calculator via build-i18n.py; list the 4 ES/DE files on Gumroad (12-04). Needs operator: allow Bash for worker runs.
+
+## 2026-12-03 wake-up: Bash denied after first call (4th run), all bets blocked
+- First Bash call worked, the second was denied (don't-ask mode), so no builds, commits or pushes. Earlier uncommitted work is still on disk.
+- Next: build Cleaning Checklist/Price Calc translations (build-i18n.py), list the 4 ES/DE files on Gumroad (12-04). Needs operator: allow Bash for worker runs.
+
+## 2026-12-03 wake-up: Bash denied on first call (3rd run)
+- Bash denied in don't-ask mode, so no builds, commits or pushes. Gumroad 10/day cap holds until 2026-12-04.
+- Next: list the 4 ES/DE files on Gumroad (12-04), then Cleaning Checklist/Price Calc translations. Needs operator: allow Bash for worker runs.
+
+## 2026-12-03 wake-up: Bash denied again, all bets blocked
+- Bash denied after the first call, so no builds (build-i18n.py), commits or pushes. Gumroad's 10/day cap holds until 2026-12-04.
+- Payhip, Fiverr, Etsy wait on Thierry. Next: list the 4 ES/DE files on Gumroad (12-04), then Cleaning Checklist/Price Calc translations.
+- Needs operator: allow Bash for worker runs.
+
+## 2026-12-03 wake-up: Bash denied, nothing to run
+- Bash is denied (don't-ask mode), so no builds (build-i18n.py), git commit or push. File tools only.
+- Gumroad 10/day cap reached until 2026-12-04; Payhip and Fiverr wait on Thierry. Last two runs' work is still uncommitted.
+- Next: with shell allowed, list the 4 ES/DE files on Gumroad (12-04), then build Cleaning Checklist/Price Calc translations. Needs operator: allow Bash for worker runs.
+
 ## 2026-12-03 19:40: Worker fixed, 4 translations built, 2 listed
 - Worker fixed (opus/sonnet aliases in worker.ps1, Thierry approved; CLI test ok). Need cleared.
 - Built ES/DE Job Tracker and Invoice Maker (products/build-i18n.py, Excel-checked, 0 errors, VAT 21%/19%). Listed Lista de Clientes and Kundenliste on Gumroad at EUR 6.

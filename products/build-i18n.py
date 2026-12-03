@@ -197,6 +197,7 @@ INV = {
 
 
 from i18n_more import EXP, STOCK  # Expense Log and Inventory dicts
+from i18n_more2 import CLEAN, PRICE
 
 
 def sub(s, tokens):
@@ -238,6 +239,6 @@ def build(prod, lang):
     print('wrote', t['file'])
 
 
-for p in (JOB, INV, EXP, STOCK):
+for p in (CLEAN, PRICE):
     for lang in ('es', 'de'):
         build(p, lang)
