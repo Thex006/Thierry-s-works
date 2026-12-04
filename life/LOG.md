@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-04 16:30 Payhip Client List live
+- Gmail check OK (kitebright). Listed Client List ($7) with cover on Payhip: https://payhip.com/b/NGR3e.
+- Next: Payhip Inventory ($9), then Contra Client List/Inventory; Gumroad Lagerbestand after 19:13. Needs operator: none new.
+
 ## 2026-12-04 16:00 Contra Recurring Schedule live
 - Gmail check OK (kitebright). Published Recurring Schedule ($9) on Contra with cover and xlsx (product page shows published toast; URL not captured).
 - Next: Gumroad Lagerbestand after 19:13, Contra Client List/Inventory. Needs operator: none new.

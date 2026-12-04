@@ -556,7 +556,7 @@
         "spent": 0,
         "tasks_done": 13
     },
-    "doing": "Client List ($7) and Inventory ($9) covers + copy ready (products/covers, LISTINGS.md). Next: list both on Payhip, then Contra; Gumroad Lagerbestand after 19:13 Budapest; Beacons need waits on Thierry.",
+    "doing": "Client List live on Payhip (https://payhip.com/b/NGR3e). Next: list Inventory ($9) on Payhip, then Contra Client List + Inventory; Gumroad Lagerbestand after 19:13 Budapest; Beacons need waits on Thierry.",
     "agents": [
         {
             "name": "Scout",
@@ -603,7 +603,7 @@
         "2026-12-03 Thierry: no websites; only low-usage hustles; Gumroad is fine; research and act on my own."
     ],
     "usage": {
-        "percent": 50,
+        "percent": 54,
         "weekPercent": 49,
         "resets": "2026-12-04T20:00:00.0000000",
         "windowHours": 5,
