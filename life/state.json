@@ -556,7 +556,7 @@
         "spent": 0,
         "tasks_done": 13
     },
-    "doing": "Mileage Log built (products/mileage-log). Next: cover (make-covers.py) + Payhip listing $7, then Gumroad Lagerbestand after 19:13 Budapest, Beacons need.",
+    "doing": "Mileage Log live on Payhip ($7, https://payhip.com/b/jD5hs). Next: Contra Mileage Log or next template (Client List / Inventory), Gumroad Lagerbestand after 19:13 Budapest, Beacons need.",
     "agents": [
         {
             "name": "Scout",
@@ -603,11 +603,11 @@
         "2026-12-03 Thierry: no websites; only low-usage hustles; Gumroad is fine; research and act on my own."
     ],
     "usage": {
+        "percent": 4,
+        "weekPercent": 46,
+        "resets": "2026-12-04T19:59:00.0000000",
         "windowHours": 5,
-        "windowStart": "2026-12-04T10:00:00.0000000+01:00",
-        "resets": "2026-12-04T15:00:00.0000000+01:00",
-        "percent": 0,
-        "weekPercent": 46
+        "windowStart": "2026-12-04T14:59:00.0000000"
     },
     "pace": {
         "windowStart": "2026-11-23T02:34:00+01:00",

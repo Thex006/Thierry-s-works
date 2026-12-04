@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-04 21:00 Payhip Mileage Log live
+- Gmail check OK. Listed Mileage Log ($7) with cover on Payhip: https://payhip.com/b/jD5hs. Cover added to make-covers.py.
+- Next: Gumroad Lagerbestand after 19:13, next template (Client List or Inventory). Needs operator: none new.
+
 ## 2026-12-04 20:00 Mileage Log template built
 - products/mileage-log/Mileage-Log.xlsx: Trips, Settings (rate, year), Summary by month, How to use. officecli validate passes; formulas not recalculated here.
 - Listing copy ($7) added to products/LISTINGS.md.

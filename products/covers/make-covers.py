@@ -42,3 +42,8 @@ card('material-estimate', 'Material Estimate + Quote\nfor contractors', 'List ma
      [['2x4 stud', '40', '10%', '44', '$3.80', '$167'],
       ['Drywall sheet', '18', '12%', '21', '$14.50', '$305'],
       ['Screws box', '3', '0%', '3', '$9.00', '$27']], [None, None, '#e4efe6'])
+card('mileage-log', 'Mileage Log\nfor the self-employed', 'Log each trip once. Deductible amount per month appears by itself.',
+     ['Date', 'From', 'To', 'Purpose', 'Miles', 'Deduction'],
+     [['Dec 1', 'Office', 'Client A', 'Quote visit', '18.4', '$12.88'],
+      ['Dec 2', 'Home', 'Supplier', 'Materials', '9.2', '$6.44'],
+      ['Dec 3', 'Client A', 'Site B', 'Job start', '24.0', '$16.80']], [None, None, '#e4efe6'])
