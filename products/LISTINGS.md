@@ -183,3 +183,27 @@ Log every business trip and see the miles and the deduction add up. Type date, f
 - How to use tab, example rows included. No macros.
 
 Works in Excel, Google Sheets and LibreOffice. File: products/mileage-log/Mileage-Log.xlsx
+
+## Client List (service businesses), $7 (Payhip/Contra copy, written 2026-12-04)
+
+**Client List and Follow-up Tracker for Small Service Businesses (Excel / Google Sheets), $7**
+
+Keep every client in one list: contact details, last job, job value and the date to follow up. Overdue follow-ups turn red, so repeat work stops slipping away.
+
+- Clients tab: name, phone, email, last job, value, next follow-up, status (dropdown)
+- Summary: active clients, overdue follow-ups, total value
+- How to use tab, example rows included. No macros.
+
+Works in Excel, Google Sheets and LibreOffice. File: products/client-list/Client-List.xlsx
+
+## Inventory Tracker (shops and crews), $9 (Payhip/Contra copy, written 2026-12-04)
+
+**Inventory Tracker for Small Shops and Work Crews (Excel / Google Sheets), $9**
+
+Know what you have and what to reorder. Type the stock and the minimum; low items turn red and the stock value adds up by itself.
+
+- Items tab: stock, minimum, unit cost, value, reorder flag
+- Summary: items, stock value, items to reorder
+- How to use tab, example rows included. No macros.
+
+Works in Excel, Google Sheets and LibreOffice. File: products/inventory/Inventory-Tracker.xlsx

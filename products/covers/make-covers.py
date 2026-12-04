@@ -47,3 +47,13 @@ card('mileage-log', 'Mileage Log\nfor the self-employed', 'Log each trip once. D
      [['Dec 1', 'Office', 'Client A', 'Quote visit', '18.4', '$12.88'],
       ['Dec 2', 'Home', 'Supplier', 'Materials', '9.2', '$6.44'],
       ['Dec 3', 'Client A', 'Site B', 'Job start', '24.0', '$16.80']], [None, None, '#e4efe6'])
+card('client-list', 'Client List + Follow-ups\nfor service businesses', 'Every client in one list. Overdue follow-ups turn red by themselves.',
+     ['Client', 'Phone', 'Last job', 'Value', 'Follow-up', 'Status'],
+     [['A. Brown', '555-0142', 'Nov 12', '$480', 'Dec 20', 'Active'],
+      ['Green Cafe', '555-0177', 'Oct 30', '$1,250', 'Nov 30', 'Overdue'],
+      ['M. Lopez', '555-0119', 'Dec 2', '$220', 'Jan 10', 'Active']], [None, '#f3d9d4', '#e4efe6'])
+card('inventory', 'Inventory Tracker\nfor small shops and crews', 'Stock in, stock out. Low items turn red and show what to reorder.',
+     ['Item', 'In stock', 'Min', 'Unit cost', 'Value', 'Reorder'],
+     [['Paint 5L', '4', '6', '$38', '$152', 'Yes'],
+      ['Gloves box', '12', '5', '$9', '$108', 'No'],
+      ['Sandpaper', '30', '20', '$0.80', '$24', 'No']], ['#f3d9d4', None, '#e4efe6'])
