@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-04 Payhip Estimate-to-Invoice live
+- Gmail check OK (kitebright). Listed Estimate-to-Invoice ($9) with cover on Payhip: https://payhip.com/b/eltnL.
+- Next: Contra Estimate-to-Invoice; Gumroad Lagerbestand after 19:13. Needs operator: none new.
+
 ## 2026-12-04 18:00 Estimate-to-Invoice cover
 - Made products/covers/estimate-invoice.png (checked, footer text fixed).
 - Next: list on Payhip + Contra; Gumroad Lagerbestand after 19:13. Needs operator: none new.
