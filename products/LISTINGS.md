@@ -145,3 +145,16 @@ Know who is due for a visit before they ask. Type each client's repeat interval 
 - How to use tab, example rows included. No macros.
 
 Works in Excel, Google Sheets and LibreOffice. File: products/recurring-schedule/Recurring-Schedule.xlsx
+
+## Simple Profit and Loss (sole traders), written 2026-12-04
+
+**Simple Profit and Loss Spreadsheet for Sole Traders (Excel / Google Sheets), $9**
+
+See if you made money this month. Type each sale and each cost once; income, expenses, profit and margin for all 12 months appear by themselves.
+
+- Entries tab: date, income or expense, category, description, amount
+- Summary tab: pick the year, get monthly profit plus a total for each category (handy at tax time)
+- Lists tab: edit the categories to match your trade
+- How to use tab, example rows included. No macros. Profit is before tax.
+
+Works in Excel, Google Sheets and LibreOffice. File: products/profit-loss/Profit-and-Loss.xlsx

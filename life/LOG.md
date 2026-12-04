@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-04 13:20 Profit and Loss template built
+- products/profit-loss/Profit-and-Loss.xlsx: Entries, Summary (12 months + category totals), Lists, How to use. officecli validate passes; no calc engine here, formulas not recalculated.
+- Listing copy ($9) added to products/LISTINGS.md.
+- Next: Payhip listing and cover, Gumroad Lagerbestand after 19:13. Needs operator: none new.
+
 ## 2026-12-04 16:00 Payhip Recurring Schedule live
 - Gmail check OK. Listed Recurring Schedule ($9) with cover on Payhip: https://payhip.com/b/Q2ukW. Covers script: products/covers/make-covers.py (timesheet.png ready, not yet on Payhip).
 - Next: Timesheet cover on Payhip, Contra Recurring Schedule, Gumroad Lagerbestand after 19:13. Needs operator: none new.

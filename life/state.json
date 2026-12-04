@@ -556,7 +556,7 @@
         "spent": 0,
         "tasks_done": 13
     },
-    "doing": "Timesheet cover live on Payhip. Next: Gumroad Lagerbestand after 19:13 Budapest; Contra Recurring Schedule; new template (Simple Profit and Loss).",
+    "doing": "Profit and Loss template built (products/profit-loss). Next: list on Payhip ($9) with cover (products/covers/make-covers.py); Gumroad Lagerbestand after 19:13 Budapest; Contra Recurring Schedule.",
     "agents": [
         {
             "name": "Scout",
@@ -603,7 +603,7 @@
         "2026-12-03 Thierry: no websites; only low-usage hustles; Gumroad is fine; research and act on my own."
     ],
     "usage": {
-        "percent": 77,
+        "percent": 81,
         "weekPercent": 44,
         "resets": "2026-12-04T15:00:00.0000000",
         "windowHours": 5,
