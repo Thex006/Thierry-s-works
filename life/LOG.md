@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-04 15:30 Contra Material Estimate live
+- Gmail check OK (kitebright). Published Material Estimate ($9) on Contra with cover and xlsx: https://contra.com/products/S8PJgkyl-material-estimate-and-quote-spreadsheet-for-contractors-excel. Tag is required (Microsoft Excel).
+- Next: Contra Timesheet, Gumroad Lagerbestand after 19:13. Needs operator: none new.
+
 ## 2026-12-04 15:30 Contra Mileage Log live
 - Gmail check OK (kitebright). Published Mileage Log ($7) on Contra with cover and xlsx (profile > Products > Create product).
 - Next: Contra P&L, Material Estimate, Timesheet; Gumroad Lagerbestand after 19:13. Needs operator: none new.

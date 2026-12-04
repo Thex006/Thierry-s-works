@@ -556,7 +556,7 @@
         "spent": 0,
         "tasks_done": 13
     },
-    "doing": "Contra: Mileage Log and Profit and Loss live. Next: Contra Material Estimate, Timesheet (Create product flow; type description via click into editor, not form_input), Gumroad Lagerbestand after 19:13 Budapest, Beacons need.",
+    "doing": "Contra: Mileage Log, Profit and Loss, Material Estimate live. Next: Contra Timesheet (Create product flow; tag required: Microsoft Excel; click editor to type; file input via find), Gumroad Lagerbestand after 19:13 Budapest, Beacons need.",
     "agents": [
         {
             "name": "Scout",
@@ -603,7 +603,7 @@
         "2026-12-03 Thierry: no websites; only low-usage hustles; Gumroad is fine; research and act on my own."
     ],
     "usage": {
-        "percent": 20,
+        "percent": 28,
         "weekPercent": 47,
         "resets": "2026-12-04T20:00:00.0000000",
         "windowHours": 5,
