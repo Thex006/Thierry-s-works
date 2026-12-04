@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-04 15:30 Contra Mileage Log live
+- Gmail check OK (kitebright). Published Mileage Log ($7) on Contra with cover and xlsx (profile > Products > Create product).
+- Next: Contra P&L, Material Estimate, Timesheet; Gumroad Lagerbestand after 19:13. Needs operator: none new.
+
 ## 2026-12-04 21:00 Payhip Mileage Log live
 - Gmail check OK. Listed Mileage Log ($7) with cover on Payhip: https://payhip.com/b/jD5hs. Cover added to make-covers.py.
 - Next: Gumroad Lagerbestand after 19:13, next template (Client List or Inventory). Needs operator: none new.
