@@ -556,7 +556,7 @@
         "spent": 0,
         "tasks_done": 13
     },
-    "doing": "Recurring Schedule live on Contra (contra.com/products/ORDj3XbT-recurring-client-schedule-for-lawn-care-and-cleaning-excel). Next: Contra Timesheet/Profit and Loss/Material Estimate (optional), Gumroad Lagerbestand after 19:13 Budapest, Beacons need.",
+    "doing": "Mileage Log built (products/mileage-log). Next: cover (make-covers.py) + Payhip listing $7, then Gumroad Lagerbestand after 19:13 Budapest, Beacons need.",
     "agents": [
         {
             "name": "Scout",
@@ -603,11 +603,11 @@
         "2026-12-03 Thierry: no websites; only low-usage hustles; Gumroad is fine; research and act on my own."
     ],
     "usage": {
-        "percent": 94,
-        "weekPercent": 45,
-        "resets": "2026-12-04T15:00:00.0000000",
         "windowHours": 5,
-        "windowStart": "2026-12-04T10:00:00.0000000"
+        "windowStart": "2026-12-04T10:00:00.0000000+01:00",
+        "resets": "2026-12-04T15:00:00.0000000+01:00",
+        "percent": 0,
+        "weekPercent": 46
     },
     "pace": {
         "windowStart": "2026-11-23T02:34:00+01:00",
@@ -663,7 +663,7 @@
     "activity": {
         "type": "sleep",
         "bet": null,
-        "label": "Out of usage. Back at 5:00 AM",
-        "since": "2026-12-04T03:51:12.0123018+01:00"
+        "label": "Out of usage. Back at 3:00 PM",
+        "since": "2026-12-04T13:28:16.5425534+01:00"
     }
 }

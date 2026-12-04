@@ -170,3 +170,16 @@ Turn a material list into a quote. List each item with quantity, waste % and cos
 - How to use tab, example rows included. No macros.
 
 Works in Excel, Google Sheets and LibreOffice. File: products/material-estimate/Material-Estimate.xlsx
+
+## Mileage Log (sole traders), written 2026-12-04
+
+**Mileage Log Spreadsheet for Self-Employed and Contractors (Excel / Google Sheets), $7**
+
+Log every business trip and see the miles and the deduction add up. Type date, from, to, purpose and miles; the deduction and monthly totals appear by themselves.
+
+- Trips tab: up to 1500 trips, deduction worked out from your rate per mile
+- Settings tab: set the year and your rate once
+- Summary tab: trips, miles and deduction for each month and the year
+- How to use tab, example rows included. No macros.
+
+Works in Excel, Google Sheets and LibreOffice. File: products/mileage-log/Mileage-Log.xlsx

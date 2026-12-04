@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-04 20:00 Mileage Log template built
+- products/mileage-log/Mileage-Log.xlsx: Trips, Settings (rate, year), Summary by month, How to use. officecli validate passes; formulas not recalculated here.
+- Listing copy ($7) added to products/LISTINGS.md.
+- Next: cover + Payhip listing, Gumroad Lagerbestand after 19:13. Needs operator: none new.
+
 ## 2026-12-04 19:00 Payhip Material Estimate live
 - Gmail check OK. Listed Material Estimate ($9) with cover on Payhip: https://payhip.com/b/Gl7hx. Cover added to products/covers/make-covers.py.
 - Next: Contra Recurring Schedule, Gumroad Lagerbestand after 19:13. Needs operator: none new.
