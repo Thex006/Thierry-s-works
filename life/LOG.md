@@ -1,4 +1,8 @@
-﻿# Log
+# Log
+
+## 2026-12-04 14:00 Contra Invoice Maker live
+- Gmail check OK. Published Invoice Maker ($12) on Contra with image and xlsx.
+- Next: Contra Price Calculator, then Payhip Timesheet. Needs operator: none new.
 
 ## 2026-12-04 13:30 Contra Job Tracker live
 - Gmail check OK. Published Job Tracker ($12) on Contra with image and xlsx.
