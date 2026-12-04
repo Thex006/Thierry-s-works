@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-04 17:40 Contra Client List live
+- Gmail check OK (kitebright). Published Client List ($7) on Contra with cover and xlsx: https://contra.com/products/QNFYNOFm-client-list-and-follow-up-tracker-excel
+- Next: Contra Inventory; Gumroad Lagerbestand after 19:13. Needs operator: none new.
+
 ## 2026-12-04 17:00 Payhip Inventory live
 - Gmail check OK (kitebright). Listed Inventory Tracker ($9) with cover on Payhip: https://payhip.com/b/9O4b3.
 - Next: Contra Client List + Inventory; Gumroad Lagerbestand after 19:13. Needs operator: none new.
