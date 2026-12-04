@@ -1,4 +1,8 @@
 # Log
+## 2026-12-04 wake-up: all bets blocked
+- Gumroad Lagerbestand waits for the 10/day cap (after 19:13 Budapest); Contra waits for Thierry to publish the Kit; Payhip DE/ES done.
+- Next: Gumroad Lagerbestand after 19:13. Needs operator: none new.
+
 ## 2026-12-04 wake-up: Payhip DE cleaning
 - Listed Reinigungs-Checkliste ($7) on Payhip: payhip.com/b/d87Ju. Profile check OK.
 - Next: Calculadora-de-Presupuestos, then Angebotsrechner. Needs operator: none new.
