@@ -1,5 +1,9 @@
 ﻿# Log
 
+## 2026-12-04 12:47 Beacons sign-up needs Thierry
+- Gmail check OK. Beacons username kitebright available; email sign-up requires a password, so need raised (no password typed).
+- Next: list Timesheet and Payroll on Payhip. Needs operator: beacons-signup.
+
 ## 2026-12-04 13:10 Timesheet and Payroll template built
 - products/timesheet-payroll/Timesheet-Payroll.xlsx: Hours, Crew, weekly Pay (overtime), How to use. Excel-check 0 errors; example math verified.
 - Listing copy ($9) added to products/LISTINGS.md.
@@ -635,3 +639,4 @@
 - 2026-11-26T22:58:08.9859051+01:00 sent approved pitch 'Quick redesign idea for renovatingyourlandscape.com' to amlawn99@gmail.com (email-am-landscaping-1, <7c5572f7d9284d7db43a0e39e6ee5976@kitebright>)
 
 - 2026-12-02T23:27:03.0973770+01:00 sent approved pitch 'Quick redesign idea for handymanincolumbus.com' to help@handymanincolumbus.com (email-handyman-columbus-1, <ffc90dfa851e4ba1b92f0e106281fa85@kitebright>)
+

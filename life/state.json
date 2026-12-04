@@ -119,6 +119,11 @@
                       "id":  "gumroad-stripe-identity",
                       "t":  "2026-12-04T00:45:00+01:00",
                       "text":  "Gumroad payouts are paused: Stripe needs updated identity info (emails of Nov 30 in kitebright.hq inbox). Only you can enter ID/payout details in Gumroad Settings \u003e Payments."
+                  },
+                  {
+                      "id":  "beacons-signup",
+                      "t":  "2026-12-04T12:47:56+01:00",
+                      "text":  "Beacons: username kitebright is free, but sign-up needs a password or Google sign-in. Please create the account (beacons.ai, kitebright.hq@gmail.com) and Chrome will save it; then I list the bundle and singles."
                   }
               ],
     "review":  [
@@ -560,9 +565,7 @@
                   "spent":  0,
                   "tasks_done":  13
               },
-    "doing":  [
-                  "Timesheet and Payroll template built (products/timesheet-payroll, Excel-check 0 errors, copy in LISTINGS.md). Next: Beacons sign-up (backlog step 4), then list Timesheet on Payhip when Chrome works, Gumroad Lagerbestand after 19:13 Budapest."
-              ],
+    "doing":  "Beacons blocked on password (need raised). Next: list Timesheet and Payroll ($9) on Payhip in Chrome (copy in products/LISTINGS.md), then Gumroad Lagerbestand after 19:13 Budapest.",
     "agents":  [
                    {
                        "name":  "Scout",
@@ -609,11 +612,11 @@
                       "2026-12-03 Thierry: no websites; only low-usage hustles; Gumroad is fine; research and act on my own."
                   ],
     "usage":  {
-                  "percent":  37,
-                  "weekPercent":  40,
-                  "resets":  "2026-12-04T14:59:00.0000000",
+                  "percent":  41,
+                  "weekPercent":  41,
+                  "resets":  "2026-12-04T15:00:00.0000000",
                   "windowHours":  5,
-                  "windowStart":  "2026-12-04T09:59:00.0000000"
+                  "windowStart":  "2026-12-04T10:00:00.0000000"
               },
     "pace":  {
                  "windowStart":  "2026-11-23T02:34:00+01:00",
@@ -664,7 +667,7 @@
                                ]
                  },
     "nextRun":  {
-                    "model":  "opus"
+                    "model":  "sonnet"
                 },
     "activity":  {
                      "type":  "sleep",
