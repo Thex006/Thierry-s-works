@@ -37,3 +37,8 @@ card('profit-loss', 'Simple Profit and Loss\nfor sole traders', 'Type each sale 
      [['January', '$4,200', '$2,650', '$1,550', '37%'],
       ['February', '$3,800', '$2,900', '$900', '24%'],
       ['March', '$5,100', '$2,700', '$2,400', '47%']], [None, '#f6d5cf', '#e4efe6'])
+card('material-estimate', 'Material Estimate + Quote\nfor contractors', 'List materials with waste %. Quantity to buy and the quote total appear by themselves.',
+     ['Item', 'Qty', 'Waste', 'To buy', 'Unit cost', 'Total'],
+     [['2x4 stud', '40', '10%', '44', '$3.80', '$167'],
+      ['Drywall sheet', '18', '12%', '21', '$14.50', '$305'],
+      ['Screws box', '3', '0%', '3', '$9.00', '$27']], [None, None, '#e4efe6'])
