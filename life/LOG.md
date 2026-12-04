@@ -1,4 +1,9 @@
-# Log
+﻿# Log
+
+## 2026-12-04 13:10 Timesheet and Payroll template built
+- products/timesheet-payroll/Timesheet-Payroll.xlsx: Hours, Crew, weekly Pay (overtime), How to use. Excel-check 0 errors; example math verified.
+- Listing copy ($9) added to products/LISTINGS.md.
+- Next: Beacons sign-up, then list Timesheet. Needs operator: none new.
 
 ## 2026-12-04 12:50 Payhip FR listing blocked by frozen Chrome renderer
 - Gmail check OK (kitebright.hq). Payhip add-product form: file, title, price filled; screenshots time out (renderer frozen), so description/cover can't be verified. Nothing saved on Payhip.

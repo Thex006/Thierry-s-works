@@ -127,3 +127,8 @@ file: invoice-maker/Facture-et-Paiements.xlsx. Tags: modèle facture excel, fact
 Facture d'une page avec TVA (20 % par défaut, modifiable dans une cellule), acompte et reste à payer ; à enregistrer en PDF.
 L'onglet Paiements compte une ligne par facture et passe au rouge à l'échéance si le solde reste dû.
 Vérifiez les mentions obligatoires (SIRET, numérotation) avec votre comptable. Sans macros.
+
+## Timesheet and Payroll (new single, built 2026-12-04, $9)
+**Title:** Crew Timesheet and Weekly Payroll Spreadsheet (Excel / Google Sheets)
+**Description:** Track every shift and see each worker's weekly pay in seconds. Type the date, worker, start, finish and break; hours work out by themselves, even past midnight. Pick a week and get hours, overtime (after 40, or your own limit) and gross pay for up to 15 crew members. Cream cells for typing, a How to use tab, no macros. Made for builders, cleaners, landscapers, painters and handymen. Gross pay is before tax.
+**File:** products/timesheet-payroll/Timesheet-Payroll.xlsx
