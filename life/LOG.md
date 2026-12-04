@@ -1,5 +1,9 @@
 ﻿# Log
 
+## 2026-12-04 13:30 Contra Job Tracker live
+- Gmail check OK. Published Job Tracker ($12) on Contra with image and xlsx.
+- Next: Contra Invoice Maker, Price Calculator, then Payhip Timesheet. Needs operator: none.
+
 ## 2026-12-04 12:47 Beacons sign-up needs Thierry
 - Gmail check OK. Beacons username kitebright available; email sign-up requires a password, so need raised (no password typed).
 - Next: list Timesheet and Payroll on Payhip. Needs operator: beacons-signup.
