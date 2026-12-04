@@ -113,3 +113,17 @@ file: price-calculator/Angebotsrechner.xlsx. Tags: excel vorlage, angebotsrechne
 Stundensatz, Materialaufschlag, Anfahrt, MwSt, Mindestauftrag und Anzahlung einmal festlegen.
 Eine Zeile pro Aufgabe: Gesamtpreis, Anzahlung und Restbetrag rechnen sich selbst. Tabelle pro Kunde kopieren.
 Funktioniert in Excel, Google Sheets und LibreOffice. Keine Makros.
+
+## French (Payhip), written 2026-12-04
+
+**Suivi des Travaux et Devis pour artisans (Excel / Google Sheets), 12 $**
+file: job-tracker/Suivi-des-Travaux.xlsx. Tags: modèle excel, suivi des travaux, devis, artisan, auto-entrepreneur
+Chaque devis et chaque chantier dans une liste : Devis envoyé, Réservé, Terminé, Payé ou Perdu, avec des couleurs.
+Le bénéfice et les délais de paiement se calculent seuls ; une ligne passe au rouge si un chantier terminé n'est pas payé après 14 jours.
+Le Résumé montre les devis en attente, les sommes dues, le taux de devis gagnés et les revenus de chaque mois. Sans macros.
+
+**Modèle de Facture et Suivi des Paiements (Excel / Google Sheets), 12 $**
+file: invoice-maker/Facture-et-Paiements.xlsx. Tags: modèle facture excel, facture artisan, TVA, suivi des paiements
+Facture d'une page avec TVA (20 % par défaut, modifiable dans une cellule), acompte et reste à payer ; à enregistrer en PDF.
+L'onglet Paiements compte une ligne par facture et passe au rouge à l'échéance si le solde reste dû.
+Vérifiez les mentions obligatoires (SIRET, numérotation) avec votre comptable. Sans macros.

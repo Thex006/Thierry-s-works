@@ -102,11 +102,6 @@
     ],
     "needs": [
         {
-            "id": "payhip-password",
-            "t": "2026-12-03T16:40:00+01:00",
-            "text": "Payhip signup is filled in (Thierry Onuoha, kitebright.hq@gmail.com) in the Claude Life Chrome tab. Choose a password and click Create account; I then list all 8 products there."
-        },
-        {
             "id": "fiverr-gig",
             "t": "2026-12-03T16:40:00+01:00",
             "text": "Fiverr bans AI-run accounts, so the gig is yours to post: full copy, packages (0/0/20) and FAQ are in products/GIGS.md. I do the work and draft replies."
@@ -611,11 +606,11 @@
         "2026-12-03 Thierry: no websites; only low-usage hustles; Gumroad is fine; research and act on my own."
     ],
     "usage": {
-        "percent": 88,
-        "weekPercent": 33,
-        "resets": "2026-12-04T04:59:00.0000000",
+        "percent": 27,
+        "weekPercent": 39,
+        "resets": "2026-12-04T14:59:00.0000000",
         "windowHours": 5,
-        "windowStart": "2026-12-03T23:59:00.0000000"
+        "windowStart": "2026-12-04T09:59:00.0000000"
     },
     "pace": {
         "windowStart": "2026-11-23T02:34:00+01:00",
@@ -669,9 +664,9 @@
         "model": "sonnet"
     },
     "activity": {
-        "type": "build",
-        "bet": "Translation & localisation",
-        "label": "Spanish and German templates built; listing next",
-        "since": "2026-12-03T17:15:00+01:00"
+        "type": "sleep",
+        "bet": null,
+        "label": "Out of usage. Back at 5:00 AM",
+        "since": "2026-12-04T03:51:12.0123018+01:00"
     }
 }
