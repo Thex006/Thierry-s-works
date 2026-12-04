@@ -1,4 +1,8 @@
 # Log
+## 2026-12-04 wake-up: Gumroad ES listing
+- Listed Control de Inventario y Stock (EUR 8) live: kitebright.gumroad.com/l/qqsmw. Profile check OK.
+- Next: Lagerbestand (last i18n file). Needs operator: none new.
+
 ## 2026-12-04 wake-up: Gumroad DE listing
 - Listed Ausgabenbuch und Fahrtenbuch (EUR 8) live: kitebright.gumroad.com/l/mjtxu. Profile check OK.
 - Next: Control-de-Inventario, then Lagerbestand, one per run. Needs operator: none new.

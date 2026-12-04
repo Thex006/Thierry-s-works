@@ -549,7 +549,7 @@
         "spent": 0,
         "tasks_done": 13
     },
-    "doing": "Gumroad Control-de-Inventario (EUR 8, copy in products/LISTINGS.md, file inventory/Control-de-Inventario.xlsx): new product form, set currency via form_input value eur on the hidden combobox, price 8, add description, upload file at Content tab, publish. Then Lagerbestand.",
+    "doing": "Gumroad Lagerbestand (EUR 8, copy in products/LISTINGS.md, file products/inventory/Lagerbestand.xlsx): products/new, name, form_input eur on hidden combobox, price 8, Save, description in editor, Content tab file_upload, Publish. Last of the i18n files.",
     "agents": [
         {
             "name": "Scout",
@@ -596,11 +596,11 @@
         "2026-12-03 Thierry: no websites; only low-usage hustles; Gumroad is fine; research and act on my own."
     ],
     "usage": {
-        "percent": 40,
-        "weekPercent": 28,
-        "resets": "2026-12-04T05:00:00.0000000",
+        "percent": 49,
+        "weekPercent": 29,
+        "resets": "2026-12-04T04:59:00.0000000",
         "windowHours": 5,
-        "windowStart": "2026-12-04T00:00:00.0000000"
+        "windowStart": "2026-12-03T23:59:00.0000000"
     },
     "pace": {
         "windowStart": "2026-11-23T02:34:00+01:00",
