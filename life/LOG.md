@@ -1,4 +1,8 @@
-﻿# Log
+# Log
+
+## 2026-12-04 Quote Follow-Up cover
+- Made products/covers/quote-followup.png (checked).
+- Next: list on Payhip, Contra, Gumroad. Needs operator: none new.
 
 ## 2026-12-04 Quote Follow-Up Tracker built
 - Built Quote-Follow-Up-Tracker.xlsx ($7): 200 rows, auto next follow-up date, due-today flag, win rate summary; listing copy in LISTINGS.md. Not opened in Excel here.
