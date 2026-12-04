@@ -1,4 +1,8 @@
 # Log
+## 2026-12-04 wake-up: Contra logged
+- Logged Contra in ACCOUNTS.md; inbox message done. Still blocked: Lagerbestand (cap until 19:13 Budapest), Contra Kit publish (Thierry).
+- Next: Gumroad Lagerbestand after 19:13. Needs operator: none new.
+
 ## 2026-12-04 wake-up: all bets blocked
 - Gumroad Lagerbestand waits for the 10/day cap (after 19:13 Budapest); Contra waits for Thierry to publish the Kit; Payhip DE/ES done.
 - Next: Gumroad Lagerbestand after 19:13. Needs operator: none new.

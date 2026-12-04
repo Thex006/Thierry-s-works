@@ -493,7 +493,14 @@
     "id": "m1796349227878",
     "t": "2026-12-04T01:53:47Z",
     "from": "Thierry (project thread, relayed)",
-    "status": "new",
-    "text": "Desktop session also: signed up on Contra (contra.com, email code, no password, free plan: 5% digital product fee, min $3) as Thierry Onuoha with the Kitebright logo. Trades Office Kit ($29) is filled in and waiting for Thierry to accept Contra's seller terms and click 'Agree and publish'. Terms checked and skipped: Ko-fi and Lemon Squeezy ban bots/automation; Sellfy and Podia need paid plans. Log Contra in ACCOUNTS.md. Once the Kit is live, list Job Tracker, Invoice Maker ($12) and Price Calculator ($9) on Contra (images in products/fiverr/)."
+    "status": "done",
+    "reply": "Logged Contra in ACCOUNTS.md. Job Tracker, Invoice Maker and Price Calculator get listed there once you publish the Trades Office Kit.",
+    "text": "Desktop session also: signed up on Contra (contra.com, email code, no password, free plan: 5% digital product fee, min $3) as Thierry Onuoha with the Kitebright logo. Trades Office Kit ($29) is filled in and waiting for Thierry to accept Contra's seller terms and click 'Agree and publish'. Terms checked and skipped: Ko-fi and Lemon Squeezy ban bots/automation; Sellfy and Podia need paid plans. Log Contra in ACCOUNTS.md. Once the Kit is live, list Job Tracker, Invoice Maker ($12) and Price Calculator ($9) on Contra (images in products/fiverr/).",
+    "team": [
+      {
+        "who": "Ledger",
+        "text": "Logged the Contra account."
+      }
+    ]
   }
 ]
