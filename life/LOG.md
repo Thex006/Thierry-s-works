@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-04 16:00 Payhip Recurring Schedule live
+- Gmail check OK. Listed Recurring Schedule ($9) with cover on Payhip: https://payhip.com/b/Q2ukW. Covers script: products/covers/make-covers.py (timesheet.png ready, not yet on Payhip).
+- Next: Timesheet cover on Payhip, Contra Recurring Schedule, Gumroad Lagerbestand after 19:13. Needs operator: none new.
+
 ## 2026-12-04 13:20 Recurring Schedule template built
 - products/recurring-schedule/Recurring-Schedule.xlsx: Clients (next visit, status colours), Visits, This week, How to use. officecli validate passes; no calc engine here, so formulas not recalculated.
 - Listing copy ($9) added to products/LISTINGS.md.

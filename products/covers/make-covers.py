@@ -1,0 +1,34 @@
+from PIL import Image, ImageDraw, ImageFont
+
+F = 'C:/Windows/Fonts/'
+def font(n, s): return ImageFont.truetype(F + n, s)
+INK, CREAM, GREEN, RED, AMBER, LINE = '#1d2a2f', '#fbf6e9', '#2f7d5b', '#c84a3a', '#d99a2b', '#d9d3c3'
+
+def card(name, title, sub, cols, rows, tints):
+    im = Image.new('RGB', (1280, 769), '#f3efe4')
+    d = ImageDraw.Draw(im)
+    d.text((64, 70), title, font=font('segoeuib.ttf', 58), fill=INK, spacing=6)
+    d.text((64, 70 + 70 * (title.count('\n') + 1) + 10), sub, font=font('segoeui.ttf', 28), fill='#4b585c', spacing=8)
+    x0, y0, w = 64, 400, 1152
+    cw = w // len(cols)
+    d.rounded_rectangle((x0 - 16, y0 - 16, x0 + w + 16, y0 + 56 * (len(rows) + 1) + 16), 18, fill='white', outline=LINE, width=2)
+    for i, c in enumerate(cols):
+        d.text((x0 + i * cw + 12, y0 + 12), c, font=font('segoeuib.ttf', 24), fill=INK)
+    for r, row in enumerate(rows):
+        y = y0 + 56 * (r + 1)
+        d.rectangle((x0, y, x0 + w, y + 54), fill=tints[r] or CREAM)
+        for i, v in enumerate(row):
+            d.text((x0 + i * cw + 12, y + 12), str(v), font=font('segoeui.ttf', 24), fill=INK)
+    d.text((64, 712), 'Excel + Google Sheets  ·  formulas do the math  ·  Example rows included', font=font('segoeui.ttf', 24), fill=GREEN)
+    im.save(f'products/covers/{name}.png')
+
+card('timesheet', 'Timesheet + Payroll\nfor small crews', 'Log hours, see weekly pay with overtime. No macros.',
+     ['Date', 'Worker', 'Job', 'Hours', 'Overtime', 'Pay'],
+     [['Mon', 'J. Smith', 'Deck build', '8', '0', '$160'],
+      ['Tue', 'R. Lopez', 'Gutters', '10', '2', '$230'],
+      ['Wed', 'M. Diaz', 'Painting', '9', '1', '$195']], [None, None, '#e4efe6'])
+card('recurring', 'Recurring Client Schedule\nlawn care and cleaning', 'Next visit and status colours appear by themselves.',
+     ['Client', 'Service', 'Every', 'Last visit', 'Next visit', 'Status'],
+     [['K. Brown', 'Mowing', '14 days', 'Nov 20', 'Dec 4', 'Today'],
+      ['A. Chen', 'Cleaning', '7 days', 'Nov 25', 'Dec 2', 'OVERDUE'],
+      ['T. Ward', 'Mowing', '14 days', 'Dec 1', 'Dec 15', 'OK']], [None, '#f6d5cf', None])
