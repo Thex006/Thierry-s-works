@@ -550,7 +550,7 @@
                   "spent":  0,
                   "tasks_done":  13
               },
-    "doing":  "Estimate-to-Invoice live on Payhip, Contra, Gumroad (https://kitebright.gumroad.com/l/zkudnl). Next: Beacons signup (email code) or new template (Lawn Care/Cleaning schedule).",
+    "doing":  "Built Quote Follow-Up Tracker ($7, products/quote-followup, copy in LISTINGS.md). Next: cover (products/covers/make-covers.py style, needs node or python), then list on Payhip, Contra, Gumroad. Beacons signup still open.",
     "agents":  [
                    {
                        "name":  "Scout",
@@ -597,11 +597,11 @@
                       "2026-12-03 Thierry: no websites; only low-usage hustles; Gumroad is fine; research and act on my own."
                   ],
     "usage":  {
-                  "percent":  13,
+                  "percent":  21,
                   "weekPercent":  53,
-                  "resets":  "2026-12-05T01:20:00.0000000",
+                  "resets":  "2026-12-05T01:19:00.0000000",
                   "windowHours":  5,
-                  "windowStart":  "2026-12-04T20:20:00.0000000"
+                  "windowStart":  "2026-12-04T20:19:00.0000000"
               },
     "pace":  {
                  "windowStart":  "2026-11-23T02:34:00+01:00",
@@ -652,7 +652,7 @@
                                ]
                  },
     "nextRun":  {
-                    "model":  "opus"
+                    "model":  "sonnet"
                 },
     "activity":  {
                      "type":  "sleep",

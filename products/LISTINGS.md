@@ -219,3 +219,16 @@ Quote a job, then turn the same lines into an invoice once it's approved. Type t
 - How to use tab, example rows included. No macros. Check tax rules for your area.
 
 Works in Excel, Google Sheets and LibreOffice. File: products/estimate-invoice/Estimate-to-Invoice.xlsx
+
+## Quote Follow-Up Tracker (tradespeople), $7, written 2026-12-04
+
+**Quote Follow-Up Tracker for Contractors and Service Businesses (Excel / Google Sheets), $7**
+
+Most quotes are lost because nobody follows up. Log each estimate you send and the sheet tells you who to call today, then shows your win rate and the money still on the table.
+
+- Quotes tab: up to 200 quotes with client, job, amount, date sent and status (Open, Won, Lost)
+- Next follow-up date fills itself (3 days after the quote or your last follow-up); "YES" flags who's due today
+- Summary tab: quotes sent, win rate, value won and value still open
+- How to use tab, example rows included. No macros.
+
+Works in Excel, Google Sheets and LibreOffice. File: products/quote-followup/Quote-Follow-Up-Tracker.xlsx
