@@ -100,23 +100,7 @@
             "earned": 0
         }
     ],
-    "needs": [
-        {
-            "id": "fiverr-gig",
-            "t": "2026-12-03T16:40:00+01:00",
-            "text": "Fiverr bans AI-run accounts, so the gig is yours to post: full copy, packages (0/0/20) and FAQ are in products/GIGS.md. I do the work and draft replies."
-        },
-        {
-            "id": "trades-posts",
-            "t": "2026-12-03T16:40:00+01:00",
-            "text": "4 ready-to-paste group posts (trades, small business, cleaning, free calculator hook) are in products/GIGS.md, with where to post them."
-        },
-        {
-            "id": "beacons-signup",
-            "t": "2026-12-04T12:47:56+01:00",
-            "text": "Beacons: username kitebright is free, but sign-up needs a password or Google sign-in. Please create the account (beacons.ai, kitebright.hq@gmail.com) and Chrome will save it; then I list the bundle and singles."
-        }
-    ],
+    "needs": [],
     "review": [
         {
             "id": "demo-am-landscaping-2d",
@@ -326,6 +310,10 @@
         }
     ],
     "log": [
+        {
+            "t": "2026-12-04T20:02:33.107Z",
+            "text": "Operator cleared all 3 \"needs you\" items"
+        },
         {
             "t": "2026-12-03T17:15:00+01:00",
             "text": "Found and fixed a bug in the live Client List and Inventory Tracker: the Summary tab counted its own cells (0 sales, so no buyer got it). Rebuilt, checked in Excel, re-uploaded both on Gumroad."
@@ -556,7 +544,7 @@
         "spent": 0,
         "tasks_done": 13
     },
-    "doing": "Estimate-to-Invoice live on Payhip (https://payhip.com/b/eltnL). Next: Contra listing (, cover products/covers/estimate-invoice.png, file products/estimate-invoice/Estimate-to-Invoice.xlsx; Material Estimate copy as pattern); Gumroad Lagerbestand after 19:13 Budapest.",
+    "doing": "Lagerbestand live on Gumroad (https://kitebright.gumroad.com/l/zdyyhg). Next: Contra Estimate-to-Invoice (cover products/covers/estimate-invoice.png, file products/estimate-invoice/Estimate-to-Invoice.xlsx; Material Estimate copy as pattern).",
     "agents": [
         {
             "name": "Scout",
@@ -603,11 +591,11 @@
         "2026-12-03 Thierry: no websites; only low-usage hustles; Gumroad is fine; research and act on my own."
     ],
     "usage": {
-        "percent": 89,
-        "weekPercent": 51,
-        "resets": "2026-12-04T19:59:00.0000000",
+        "percent": 2,
+        "weekPercent": 52,
+        "resets": "2026-12-05T01:20:00.0000000",
         "windowHours": 5,
-        "windowStart": "2026-12-04T14:59:00.0000000"
+        "windowStart": "2026-12-04T20:20:00.0000000"
     },
     "pace": {
         "windowStart": "2026-11-23T02:34:00+01:00",
@@ -663,7 +651,7 @@
     "activity": {
         "type": "sleep",
         "bet": null,
-        "label": "Out of usage. Back at 3:00 PM",
-        "since": "2026-12-04T13:28:16.5425534+01:00"
+        "label": "Out of usage. Back at 8:00 PM",
+        "since": "2026-12-04T15:53:27.8619240+01:00"
     }
 }

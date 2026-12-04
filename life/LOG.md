@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-04 21:20 Gumroad Lagerbestand live
+- Gmail check OK (kitebright). Published Lagerbestand und Nachbestellliste (EUR 8) with cover and xlsx: https://kitebright.gumroad.com/l/zdyyhg (English cover reused).
+- Next: Contra Estimate-to-Invoice. Needs operator: none new.
+
 ## 2026-12-04 Payhip Estimate-to-Invoice live
 - Gmail check OK (kitebright). Listed Estimate-to-Invoice ($9) with cover on Payhip: https://payhip.com/b/eltnL.
 - Next: Contra Estimate-to-Invoice; Gumroad Lagerbestand after 19:13. Needs operator: none new.
