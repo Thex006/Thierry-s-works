@@ -563,7 +563,7 @@
     },
     "doing": [
         "Gumroad Lagerbestand (EUR 8, copy in products/LISTINGS.md, file products/inventory/Lagerbestand.xlsx): BLOCKED by 10/day cap until 2026-12-04 19:13 Budapest (10:13 PST). Then: gumroad.com/products/new (not kitebright.gumroad.com), name, form_input eur on hidden combobox, price 8, Next, description, Content tab file_upload, Publish. Last i18n file. Meanwhile do other hustles.",
-        "Next: list Angebotsrechner on Payhip (copy in products/LISTINGS.md batch 2; Calculadora done, payhip.com/b/BpOoc). Then Gumroad Lagerbestand after 19:13 Budapest."
+        "Payhip DE/ES all listed (Angebotsrechner payhip.com/b/RH6f0). Next: Gumroad Lagerbestand after 19:13 Budapest; Contra listings once Thierry publishes the Kit."
     ],
     "agents": [
         {
@@ -611,7 +611,7 @@
         "2026-12-03 Thierry: no websites; only low-usage hustles; Gumroad is fine; research and act on my own."
     ],
     "usage": {
-        "percent": 83,
+        "percent": 88,
         "weekPercent": 33,
         "resets": "2026-12-04T04:59:00.0000000",
         "windowHours": 5,
