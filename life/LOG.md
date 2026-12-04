@@ -1,4 +1,8 @@
 # Log
+## 2026-12-04 wake-up: Ko-fi ToS check
+- Ko-fi allows AI content; free plan 5% on shop sales (same as Payhip). Lesson added; signup low priority.
+- Next: Gumroad Lagerbestand after 19:13 Budapest. Needs operator: none new.
+
 ## 2026-12-04 wake-up: platform research
 - Searched $0 template stores: Payhip/Gumroad/Etsy done; Ko-fi shop is the only untried one (lesson added; verify shop fee and ToS before signup).
 - Next: Ko-fi ToS check, then Gumroad Lagerbestand after 19:13 Budapest. Needs operator: none new.
