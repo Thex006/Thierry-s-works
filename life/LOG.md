@@ -1,4 +1,8 @@
-# Log
+﻿# Log
+
+## 2026-12-04 Gumroad Estimate-to-Invoice live
+- Gmail check OK (kitebright). Published Estimate-to-Invoice ($9) with cover and xlsx: https://kitebright.gumroad.com/l/zkudnl
+- Next: Beacons signup or new template. Needs operator: none new.
 
 ## 2026-12-04 22:00 Contra Estimate-to-Invoice live
 - Gmail check OK (kitebright). Published Estimate-to-Invoice ($9) on Contra with cover and xlsx: https://contra.com/products/dp87gySw-estimate-to-invoice-for-contractors-excel-sheets
