@@ -561,7 +561,7 @@
         "spent": 0,
         "tasks_done": 13
     },
-    "doing": "Payhip Timesheet live (no cover image yet). Next: make a cover for Timesheet, then Gumroad Lagerbestand after 19:13 Budapest; new template (Lawn/Cleaning Schedule).",
+    "doing": "Recurring Schedule built (products/recurring-schedule). Next: list on Payhip () with Timesheet cover; Gumroad Lagerbestand after 19:13 Budapest; Beacons waits on Thierry.",
     "agents": [
         {
             "name": "Scout",
@@ -608,7 +608,7 @@
         "2026-12-03 Thierry: no websites; only low-usage hustles; Gumroad is fine; research and act on my own."
     ],
     "usage": {
-        "percent": 63,
+        "percent": 68,
         "weekPercent": 43,
         "resets": "2026-12-04T14:59:00.0000000",
         "windowHours": 5,

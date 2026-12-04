@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-04 13:20 Recurring Schedule template built
+- products/recurring-schedule/Recurring-Schedule.xlsx: Clients (next visit, status colours), Visits, This week, How to use. officecli validate passes; no calc engine here, so formulas not recalculated.
+- Listing copy ($9) added to products/LISTINGS.md.
+- Next: list on Payhip, Timesheet cover, Gumroad Lagerbestand after 19:13. Needs operator: none new.
+
 ## 2026-12-04 15:00 Payhip Timesheet live
 - Gmail check OK. Listed Timesheet and Payroll ($9) on Payhip: https://payhip.com/b/xvWy7 (no cover image yet).
 - Next: cover for Timesheet, Gumroad Lagerbestand after 19:13. Needs operator: none new.

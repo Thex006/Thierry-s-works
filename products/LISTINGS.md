@@ -132,3 +132,16 @@ Vérifiez les mentions obligatoires (SIRET, numérotation) avec votre comptable.
 **Title:** Crew Timesheet and Weekly Payroll Spreadsheet (Excel / Google Sheets)
 **Description:** Track every shift and see each worker's weekly pay in seconds. Type the date, worker, start, finish and break; hours work out by themselves, even past midnight. Pick a week and get hours, overtime (after 40, or your own limit) and gross pay for up to 15 crew members. Cream cells for typing, a How to use tab, no macros. Made for builders, cleaners, landscapers, painters and handymen. Gross pay is before tax.
 **File:** products/timesheet-payroll/Timesheet-Payroll.xlsx
+
+## Recurring Schedule (lawn care, cleaning), written 2026-12-04
+
+**Recurring Client Schedule for Lawn Care and Cleaning (Excel / Google Sheets), $9**
+
+Know who is due for a visit before they ask. Type each client's repeat interval and last visit date; next visit, days to go and a colour status (overdue, today, soon) appear by themselves.
+
+- Clients tab: address, service, repeat every X days, price per visit
+- Visits tab: log of what was done and paid
+- This week tab: everyone due in 7 days plus expected income
+- How to use tab, example rows included. No macros.
+
+Works in Excel, Google Sheets and LibreOffice. File: products/recurring-schedule/Recurring-Schedule.xlsx
