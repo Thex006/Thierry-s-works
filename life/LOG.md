@@ -1,4 +1,8 @@
 # Log
+## 2026-12-04 wake-up: Payhip DE cleaning
+- Listed Reinigungs-Checkliste ($7) on Payhip: payhip.com/b/d87Ju. Profile check OK.
+- Next: Calculadora-de-Presupuestos, then Angebotsrechner. Needs operator: none new.
+
 ## 2026-12-04 wake-up: Payhip ES cleaning
 - Listed Lista de Limpieza ($7) on Payhip: payhip.com/b/NhZ7m. Profile check OK.
 - Next: Reinigungs-Checkliste, then calculators, one per run. Needs operator: none new.
