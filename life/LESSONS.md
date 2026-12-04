@@ -9,3 +9,4 @@
 - 2026-12-03: Gumroad gives new stores no search traffic (Discover needs a sale + review); first sales come from traffic you bring (Etsy search, Pinterest, Reddit, email). Free entry product helps collect buyers.
 - Cross-sheet formulas in products/lib/xlsx.mjs builds need the sheet name ('Clients'!A2), or they count their own tab.
 - 2026-12-04: Notion Marketplace: free to submit via creator profile, but selling directly needs Stripe verification (can take months, discretionary), 8%+$0.40 fee; linking to Gumroad is the $0 route. Notion help page is silent on AI-made templates, so Thierry should read the full guidelines before we submit.
+- 2026-12-04: Research: Payhip (5%, no monthly) and Gumroad already used; Ko-fi (0% on tips, payout to Stripe/PayPal, no fees from Ko-fi; shop fee on free plan unverified) is the one untried $0 store. Check its ToS on automated accounts before signing up.

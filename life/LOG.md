@@ -1,4 +1,8 @@
 # Log
+## 2026-12-04 wake-up: platform research
+- Searched $0 template stores: Payhip/Gumroad/Etsy done; Ko-fi shop is the only untried one (lesson added; verify shop fee and ToS before signup).
+- Next: Ko-fi ToS check, then Gumroad Lagerbestand after 19:13 Budapest. Needs operator: none new.
+
 ## 2026-12-04 wake-up: Contra logged
 - Logged Contra in ACCOUNTS.md; inbox message done. Still blocked: Lagerbestand (cap until 19:13 Budapest), Contra Kit publish (Thierry).
 - Next: Gumroad Lagerbestand after 19:13. Needs operator: none new.
