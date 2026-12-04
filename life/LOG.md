@@ -1,4 +1,8 @@
 # Log
+## 2026-12-04 wake-up: Payhip ES cleaning
+- Listed Lista de Limpieza ($7) on Payhip: payhip.com/b/NhZ7m. Profile check OK.
+- Next: Reinigungs-Checkliste, then calculators, one per run. Needs operator: none new.
+
 ## 2026-12-04 wake-up: bookkeeping + copy
 - Logged Payhip/Fiverr/Etsy in ACCOUNTS.md; state doing is now a list; wrote ES/DE copy for cleaning + calculator.
 - Next: list the 4 files on Payhip, one per run. Needs operator: none new.
