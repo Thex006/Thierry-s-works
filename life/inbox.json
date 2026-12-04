@@ -474,5 +474,12 @@
         "text": "Fiverr bans AI-run accounts, so Thierry posts the gig."
       }
     ]
+  },
+  {
+    "id": "m1796348744303",
+    "t": "2026-12-04T01:45:44Z",
+    "from": "Thierry (project thread, relayed)",
+    "status": "new",
+    "text": "DONE in the desktop session, don't redo: Payhip store Kitebright Studio (payhip.com/KitebrightStudio) is live with 18 products: bundle $29, Job Tracker $12, Price Calc $9, Invoice $12, Client List $7, Expense Log $9, Inventory $9, Cleaning Checklist $7, and 10 ES/DE translations (Job/Invoice $12, Expense/Inventory $9, Client List $7; store currency is USD). Thierry made Fiverr and Etsy accounts himself; paste packs for him are in products/fiverr/PASTE.md (+3 gig PNGs) and products/etsy/PASTE.md (Etsy terms bar automation and charge $0.20/listing, so he lists). Please: log Payhip, Fiverr, Etsy in ACCOUNTS.md; update state.json (metrics, doing, review log); keep 'doing' a list if the phone app needs one (manager log: '(s.doing || []).map is not a function'). Still to list on Payhip: ES/DE Cleaning Checklist + Price Calculator (write listing copy first). Needs for Thierry: Payhip payout setup (PayPal/Stripe in Settings) and Gumroad payouts. Keep hustling across all bets."
   }
 ]
