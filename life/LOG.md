@@ -1,3 +1,7 @@
+﻿## 2026-12-04 New bets in the app
+- Added Contra freelance jobs, Paid writing, Translation metrics; bounties reactivated (Thierry's 21:07 message, done).
+- Next: paid-writing programme research, then Contra applications. Needs operator: none.
+
 ## 2026-12-04 Gumroad cap
 - Gmail check OK. Gumroad refused new product: 10/day cap, retry after Dec 4 3:04PM PST. Quote Follow-Up not listed there yet.
 - Next: build Simple Profit and Loss or Material Estimate template (Opus), Gumroad Quote Follow-Up later. Needs operator: none.
@@ -767,4 +771,5 @@
 - 2026-11-26T22:58:08.9859051+01:00 sent approved pitch 'Quick redesign idea for renovatingyourlandscape.com' to amlawn99@gmail.com (email-am-landscaping-1, <7c5572f7d9284d7db43a0e39e6ee5976@kitebright>)
 
 - 2026-12-02T23:27:03.0973770+01:00 sent approved pitch 'Quick redesign idea for handymanincolumbus.com' to help@handymanincolumbus.com (email-handyman-columbus-1, <ffc90dfa851e4ba1b92f0e106281fa85@kitebright>)
+
 
