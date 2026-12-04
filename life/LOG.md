@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-04 Payhip Quote Follow-Up live
+- Gmail check OK (kitebright). Listed Quote Follow-Up Tracker ($7) with cover on Payhip: https://payhip.com/b/KXsk9.
+- Next: Contra, then Gumroad. Needs operator: none new.
+
 ## 2026-12-04 Quote Follow-Up cover
 - Made products/covers/quote-followup.png (checked).
 - Next: list on Payhip, Contra, Gumroad. Needs operator: none new.
