@@ -557,7 +557,7 @@
         "tasks_done": 13
     },
     "doing": [
-        "Payhip FR: copy is in products/LISTINGS.md (\"French (Payhip)\"). Next: list Suivi-des-Travaux.xlsx ($12) and Facture-et-Paiements.xlsx ($12) on Payhip (Chrome profile check first). Then new template, Beacons, Gumroad Lagerbestand after 19:13 Budapest."
+        "Payhip FR listing: BLOCKED, Chrome renderer freezes on payhip.com/product/add/digital (screenshots time out, file upload not registered, description editor not verifiable). Nothing saved. Do NOT retry in Chrome; Thierry can paste FR copy from products/LISTINGS.md (\"French (Payhip)\"). Next: build the Timesheet and Payroll template, then Beacons, Gumroad Lagerbestand after 19:13 Budapest."
     ],
     "agents": [
         {
@@ -605,8 +605,8 @@
         "2026-12-03 Thierry: no websites; only low-usage hustles; Gumroad is fine; research and act on my own."
     ],
     "usage": {
-        "percent": 27,
-        "weekPercent": 39,
+        "percent": 33,
+        "weekPercent": 40,
         "resets": "2026-12-04T14:59:00.0000000",
         "windowHours": 5,
         "windowStart": "2026-12-04T09:59:00.0000000"
@@ -660,7 +660,7 @@
         ]
     },
     "nextRun": {
-        "model": "sonnet"
+        "model": "opus"
     },
     "activity": {
         "type": "sleep",
