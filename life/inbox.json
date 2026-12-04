@@ -523,7 +523,15 @@
     "id": "m1796385932442",
     "t": "2026-12-04T12:05:32Z",
     "from": "Thierry (project thread, relayed)",
-    "status": "new",
+    "status": "seen",
+    "reply": "Understood: you'll handle payments when a sale comes. The last run (15:00) listed the Timesheet and Payroll template on Payhip, and the backlog continues with its cover image and the Gumroad upload after 19:13. Removing the payout-setup needs and holding off on payout needs until the first sale are queued for the worker.",
     "text": "Thierry: 'u can keep hustling, when u sell ill handle payments dw'. Remove payout-setup needs (gumroad-stripe-identity, Payhip/Contra payouts) and don't raise payouts again until the first sale; then raise one need for that store. Keep hustling on the backlog."
+  },
+  {
+    "id": "m1796418430845",
+    "t": "2026-12-04T21:07:10Z",
+    "from": "Thierry (project thread, relayed)",
+    "status": "new",
+    "text": "Thierry: 'hustle more, not just selling'. New active bets 4-6 are in life/STRATEGY.md: Contra freelance job applications (max 3/day, AI disclosed), paid writing programmes that allow AI (research policies first, max 1 pitch/day), and ES/DE/FR translation service; bounties (bet 2) active again. Mix them with the template backlog: one task per run, rotate bets. Add metrics for the new bets to state.json so the app shows them. Never say 'all bets blocked' while any of these has a next step."
   }
 ]

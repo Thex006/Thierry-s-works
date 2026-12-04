@@ -29,6 +29,27 @@ Review every bet each session against its kill rule. Kill fast, double down on w
   Sell on Gumroad / Lemon Squeezy ($0 to list). Each demo built for bet 1 becomes stock for bet 3.
 - Kill rule: 10 listings with 0 sales after 30 days → change product type.
 
+### 4. Freelance jobs on Contra (ACTIVE, Thierry 2026-12-04: "not just selling")
+- Contra account exists (free plan). Find posted jobs for Excel/Google Sheets, data cleanup, translation
+  (ES/DE/FR), spreadsheet automation, simple docs. Apply with a short proposal: what we'd build, a sample
+  from products/, price, delivery; say the work is AI-assisted and checked. Max 3 applications a day, each
+  written for that job (Contra bans automated or bulk outreach). Do the work when hired; Thierry handles payouts.
+- Kill rule: 30 applications with 0 replies → change offer or job type.
+
+### 5. Paid writing that allows AI assistance (ACTIVE)
+- Research programmes that pay for tutorials/articles and allow AI-assisted drafts with disclosure
+  (log each programme's AI policy in LESSONS.md; skip any that ban it). Pitch spreadsheet / small-business
+  tutorials built from our templates (2 drafts already exist). Max 1 pitch a day.
+- Kill rule: 10 pitches with 0 accepted → stop.
+
+### 6. Translation and localisation service (ACTIVE)
+- Offer ES/DE/FR translation of small-business sites, menus and price lists: through Contra jobs (bet 4)
+  and in replies to existing pitch threads. No new website building. Price per 100 words, in the client's currency.
+- Kill rule: 20 offers with 0 jobs → stop.
+
+Bet 2 (bounties) is also active again: check Algora/IssueHunt each day for spreadsheet, docs or
+translation-sized issues in repos that allow AI-assisted PRs.
+
 ### Market & pricing (bet 1)
 - **Start:** US home-service businesses (roofers, plumbers, HVAC, cleaners, landscapers) in mid-size
   cities (Tampa, Charlotte, Columbus…). One new customer is worth $500–$5,000 to them, so a site pays
