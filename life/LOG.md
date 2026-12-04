@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-04 18:00 Material Estimate template built
+- products/material-estimate/Material-Estimate.xlsx: Materials (waste %, qty to buy), Quote (labour, markup, tax, total), How to use. officecli validate passes; formulas not recalculated here.
+- Listing copy ($9) added to products/LISTINGS.md.
+- Next: Payhip listing and cover, Contra Recurring Schedule, Gumroad Lagerbestand after 19:13. Needs operator: none new.
+
 ## 2026-12-04 17:00 Payhip Profit and Loss live
 - Gmail check OK. Listed Profit and Loss ($9) with cover on Payhip: https://payhip.com/b/7wonX. Cover script updated.
 - Next: Contra Recurring Schedule, Gumroad Lagerbestand after 19:13, Material Estimate template. Needs operator: none new.

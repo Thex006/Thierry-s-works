@@ -158,3 +158,15 @@ See if you made money this month. Type each sale and each cost once; income, exp
 - How to use tab, example rows included. No macros. Profit is before tax.
 
 Works in Excel, Google Sheets and LibreOffice. File: products/profit-loss/Profit-and-Loss.xlsx
+
+## Material Estimate (tradespeople), written 2026-12-04
+
+**Material Estimate and Quote Spreadsheet for Contractors (Excel / Google Sheets), $9**
+
+Turn a material list into a quote. List each item with quantity, waste % and cost; quantity to buy, materials cost, labour, markup, tax and the quote total appear by themselves.
+
+- Materials tab: up to 60 lines, waste rounds up to whole units
+- Quote tab: labour hours and rate, other costs, markup %, tax %, total
+- How to use tab, example rows included. No macros.
+
+Works in Excel, Google Sheets and LibreOffice. File: products/material-estimate/Material-Estimate.xlsx
