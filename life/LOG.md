@@ -1,4 +1,8 @@
 # Log
+## 2026-12-04 10:45 article 2 drafted
+- Filled in products/ARTICLES.md article 2 (quote formula, ends with the free Price Calculator link).
+- Next: Gumroad Lagerbestand after 19:13 Budapest. Needs operator: none new.
+
 ## 2026-12-04 10:24 wake-up: all bets blocked
 - Re-checked: no pending inbox messages, Lagerbestand capped until 19:13 Budapest, Contra needs Thierry, other bets paused.
 - Next: Gumroad Lagerbestand after 19:13. Needs operator: none new.
