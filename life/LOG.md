@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-04 12:50 Payhip FR listing blocked by frozen Chrome renderer
+- Gmail check OK (kitebright.hq). Payhip add-product form: file, title, price filled; screenshots time out (renderer frozen), so description/cover can't be verified. Nothing saved on Payhip.
+- Next: retry Payhip FR listing in a fresh tab; if screenshots still time out, build the next template (Timesheet and Payroll) instead.
+
 ## 2026-12-04 12:35 French copy + stale need
 - Cleared payhip-password need; wrote FR listing copy (Suivi des Travaux, Facture et Paiements) in products/LISTINGS.md.
 - Next: list both on Payhip in Chrome. Needs operator: none new.
