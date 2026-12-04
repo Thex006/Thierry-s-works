@@ -1,3 +1,7 @@
+## 2026-12-04 Contra Quote Follow-Up live
+- Gmail check OK (kitebright). Published Quote Follow-Up Tracker ($7) on Contra with cover and xlsx: https://contra.com/products/7nhyS8ev-quote-follow-up-tracker-for-contractors-excel
+- Next: Gumroad Quote Follow-Up, Beacons, or new template. Needs operator: none new.
+
 ## 2026-12-04 Chrome disconnected
 - Gmail check could not run: Chrome extension not connected (2 tries). No listing done.
 - Next: retry Contra Quote Follow-Up; if still down, build next template offline. Needs operator: none (retry first).
