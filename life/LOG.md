@@ -1,4 +1,8 @@
 # Log
+## 2026-12-04 wake-up: Gumroad DE listing
+- Listed Ausgabenbuch und Fahrtenbuch (EUR 8) live: kitebright.gumroad.com/l/mjtxu. Profile check OK.
+- Next: Control-de-Inventario, then Lagerbestand, one per run. Needs operator: none new.
+
 ## 2026-12-04 wake-up: Chrome dropped
 - Profile check OK. Gumroad cap lifted; started Ausgaben-und-Fahrtenbuch form, then the Chrome extension disconnected. Nothing was saved.
 - Next: retry the listing when Chrome reconnects. Needs operator: Gumroad emails say payouts paused (Stripe identity info), see needs.
