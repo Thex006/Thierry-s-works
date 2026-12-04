@@ -800,7 +800,7 @@
     $('msgBadge').textContent = inbox.filter((m) => m.status !== 'done').length || '';
     const ST_LABEL = { new: 'waiting for Claude', seen: 'seen', working: 'team is on it', done: 'done' };
     $('thread').innerHTML = inbox.map((m) => `
-      <div class="msg mine"><div>${esc(m.text)}</div><small>${m.t ? new Date(m.t).toLocaleString() : ''} · ${esc(ST_LABEL[m.status] || m.status)}</small></div>
+      <div class="msg mine"><div>${esc(m.text)}</div>${(m.images || []).map((p) => `<img src="/chat-uploads/${encodeURIComponent(p.split(/[\/]/).pop())}" style="max-width:120px;max-height:120px;border-radius:6px;margin:4px 4px 0 0">`).join('')}<small>${m.t ? new Date(m.t).toLocaleString() : ''} · ${esc(ST_LABEL[m.status] || m.status)}</small></div>
       ${(m.team || []).length ? `<div class="msg team">${m.team.map((x) => `<div><b>${esc(x.who)}</b> ${esc(x.text)}</div>`).join('')}</div>` : ''}
       ${m.reply ? `<div class="msg claude"><b>Claude</b><div>${esc(m.reply)}</div></div>` : ''}`).join('')
       || '<div class="empty">Text Claude anything: "fix the mobile menu on the demo", "try dentists next", "what are you working on?" Claude reads it, the team discusses it, and the answer shows up here.</div>';
@@ -841,9 +841,18 @@
     } catch { toast('Could not clear that'); }
   });
 
+  let pending = [];
+  const showPrev = () => { $('msgPrev').innerHTML = pending.map((p) => `<img src="data:${p.type};base64,${p.data}" style="height:40px;border-radius:4px;margin-right:4px">`).join(''); };
+  const addFiles = (files) => [...files].filter((f) => ['image/png', 'image/jpeg', 'image/webp'].includes(f.type)).forEach((f) => {
+    if (f.size > 10 * 1024 * 1024) return toast('Image over 10 MB');
+    const rd = new FileReader(); rd.onload = () => { pending.push({ type: f.type, data: String(rd.result).split(',')[1] }); showPrev(); }; rd.readAsDataURL(f);
+  });
+  $('msgAttach').addEventListener('click', () => $('msgFile').click());
+  $('msgFile').addEventListener('change', (e) => { addFiles(e.target.files); e.target.value = ''; });
+  $('msgText').addEventListener('paste', (e) => addFiles([...e.clipboardData.items].filter((i) => i.kind === 'file').map((i) => i.getAsFile())));
   $('msgForm').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const text = $('msgText').value.trim(); if (!text) return;
+    const text = $('msgText').value.trim(); if (!text && !pending.length) return;
     if (!live) return toast('Offline: start the app first');
     try {
       const r = await fetch('/api/message', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) });

@@ -138,6 +138,7 @@ Check it at wake-up and after every step. Act on each message with `status: "new
 set `status: "working"`, discuss it with the team, do the work (through the Guard gate), then write
 `reply` (plain English, what you did) and `team` (`[{who, text}]`, one line per teammate who helped)
 and set `status: "done"`. Messages beat everything except a STOP.
+If a message has `images` (paths under `life/private/chat-uploads/`), always Read each image before acting.
 
 ## Memory: load small, not everything
 Chat history doesn't carry between sessions. Your memory is these files, read in this order:

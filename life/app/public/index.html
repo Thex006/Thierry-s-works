@@ -67,6 +67,9 @@
     <div class="tab" id="tab-messages" hidden>
       <div id="thread" class="thread"></div>
       <form id="msgForm" class="msg-form">
+        <div id="msgPrev" class="thumbs"></div>
+        <input id="msgFile" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+        <button class="btn" type="button" id="msgAttach" title="Attach image (or paste)">📎</button>
         <textarea id="msgText" placeholder="Text Claude: a fix, an idea, a question… The whole team works on it."></textarea>
         <button class="btn on" type="submit">Send</button>
       </form>

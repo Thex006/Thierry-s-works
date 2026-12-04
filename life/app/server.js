@@ -149,6 +149,12 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  // Chat thumbnails: only files inside chat-uploads
+  if (url.pathname.startsWith('/chat-uploads/') && req.method === 'GET') {
+    const dir = path.join(__dirname, '..', 'private', 'chat-uploads'), f = path.join(dir, path.basename(url.pathname));
+    return fs.readFile(f, (err, d) => err ? send(res, 404, 'not found', 'text/plain') : send(res, 200, d, TYPES[path.extname(f)] || 'application/octet-stream'));
+  }
+
   // /demos/<name>/ serves the repo's demos/ folder (ES modules don't load from file://)
   const isDemo = url.pathname.startsWith('/demos/');
   const root = isDemo ? DEMOS : PUB;

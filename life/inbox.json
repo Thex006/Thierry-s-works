@@ -190,8 +190,8 @@
     "t": "2026-11-22T10:34:49.902Z",
     "from": "Thierry",
     "text": "From Thierry: add image upload (and paste) to the Chat tab of the Claude Life app. Save images under life/private/chat-uploads/ (gitignored, because screenshots may show private things), reference them in the inbox.json message as \"images\": [paths], and show thumbnails in the chat. On the server, accept png/jpg/webp only, max 10 MB. When handling a chat message, always open (Read) its attached images. Add that to CLAUDE.md.",
-    "status": "working",
-    "reply": "Queued, second after the demo rebuild. Not started: weekly usage is at 96%."
+    "status": "done",
+    "reply": "Done: the Chat tab now has a 📎 button and paste for png/jpg/webp (max 10 MB each, up to 5). Files go to life/private/chat-uploads/ (gitignored), the message gets \"images\": [paths], thumbnails show in the thread, and CLAUDE.md says to Read attached images. Takes effect when the app server restarts (it auto-updates)."
   },
   {
     "id": "m1795343789018",
