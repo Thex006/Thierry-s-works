@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-04 15:00 Payhip Timesheet live
+- Gmail check OK. Listed Timesheet and Payroll ($9) on Payhip: https://payhip.com/b/xvWy7 (no cover image yet).
+- Next: cover for Timesheet, Gumroad Lagerbestand after 19:13. Needs operator: none new.
+
 ## 2026-12-04 14:30 Contra Price Calculator live
 - Gmail check OK. Published Price Calculator ($9) on Contra with image and xlsx.
 - Next: Payhip Timesheet and Payroll. Needs operator: none new.

@@ -561,7 +561,7 @@
         "spent": 0,
         "tasks_done": 13
     },
-    "doing": "Contra: Job Tracker, Invoice Maker, Price Calculator live. Next: Payhip Timesheet and Payroll ($9, products/timesheet-payroll/Timesheet-Payroll.xlsx, copy in products/LISTINGS.md); then Gumroad Lagerbestand after 19:13 Budapest.",
+    "doing": "Payhip Timesheet live (no cover image yet). Next: make a cover for Timesheet, then Gumroad Lagerbestand after 19:13 Budapest; new template (Lawn/Cleaning Schedule).",
     "agents": [
         {
             "name": "Scout",
@@ -608,8 +608,8 @@
         "2026-12-03 Thierry: no websites; only low-usage hustles; Gumroad is fine; research and act on my own."
     ],
     "usage": {
-        "percent": 59,
-        "weekPercent": 42,
+        "percent": 63,
+        "weekPercent": 43,
         "resets": "2026-12-04T14:59:00.0000000",
         "windowHours": 5,
         "windowStart": "2026-12-04T09:59:00.0000000"
