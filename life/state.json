@@ -556,7 +556,7 @@
         "spent": 0,
         "tasks_done": 13
     },
-    "doing": "Estimate-to-Invoice xlsx built (products/estimate-invoice) + listing copy in LISTINGS.md. Next: cover (products/covers), list on Payhip and Contra (); Gumroad Lagerbestand after 19:13 Budapest.",
+    "doing": "Estimate-to-Invoice cover done (products/covers/estimate-invoice.png). Next: list on Payhip ($9), then Contra; Gumroad Lagerbestand after 19:13 Budapest. Copy in products/LISTINGS.md.",
     "agents": [
         {
             "name": "Scout",
@@ -603,8 +603,8 @@
         "2026-12-03 Thierry: no websites; only low-usage hustles; Gumroad is fine; research and act on my own."
     ],
     "usage": {
-        "percent": 83,
-        "weekPercent": 50,
+        "percent": 86,
+        "weekPercent": 51,
         "resets": "2026-12-04T20:00:00.0000000",
         "windowHours": 5,
         "windowStart": "2026-12-04T15:00:00.0000000"

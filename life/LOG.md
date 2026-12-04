@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-04 18:00 Estimate-to-Invoice cover
+- Made products/covers/estimate-invoice.png (checked, footer text fixed).
+- Next: list on Payhip + Contra; Gumroad Lagerbestand after 19:13. Needs operator: none new.
+
 ## 2026-12-04 15:50 Estimate-to-Invoice built
 - Built Estimate-to-Invoice.xlsx ($9) with node lib (40 lines, estimate/invoice switch, discount, tax, deposit) and listing copy; not opened in Excel here.
 - Next: cover, list on Payhip + Contra; Gumroad Lagerbestand after 19:13. Needs operator: none new.
