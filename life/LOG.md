@@ -1,4 +1,8 @@
 # Log
+## 2026-12-04 wake-up: Chrome dropped
+- Profile check OK. Gumroad cap lifted; started Ausgaben-und-Fahrtenbuch form, then the Chrome extension disconnected. Nothing was saved.
+- Next: retry the listing when Chrome reconnects. Needs operator: Gumroad emails say payouts paused (Stripe identity info), see needs.
+
 ## 2026-12-04 wake-up: Gumroad capped
 - Profile check OK. Gumroad refused Ausgaben-und-Fahrtenbuch: 10 products/day cap (rolling window).
 - Next: retry later; meanwhile Hustle 4 / Notion terms check. Needs operator: none new.

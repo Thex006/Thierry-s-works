@@ -544,7 +544,7 @@
     "spent": 0,
     "tasks_done": 13
   },
-  "doing": "Gumroad hit the 10-products/day cap on 12-04 (message: retry after Dec 3 3:54 PM PST rolling window). Retry Ausgaben-und-Fahrtenbuch (EUR 8, copy in products/LISTINGS.md) in a later run; if still capped, do Hustle 4 posting-rule check or Notion marketplace terms.",
+  "doing": "Gumroad Ausgaben-und-Fahrtenbuch (EUR 8, copy in products/LISTINGS.md): form at gumroad.com/products/new was half-filled (name, price 8) when Chrome extension disconnected; redo from scratch, set currency via form_input value 'eur', then upload file. Then Control-de-Inventario, Lagerbestand.",
   "agents": [
     {
       "name": "Scout",
@@ -591,11 +591,11 @@
     "2026-12-03 Thierry: no websites; only low-usage hustles; Gumroad is fine; research and act on my own."
   ],
   "usage": {
-    "percent": 25,
+    "percent": 31,
     "weekPercent": 27,
-    "resets": "2026-12-04T05:00:00.0000000",
+    "resets": "2026-12-04T04:59:00.0000000",
     "windowHours": 5,
-    "windowStart": "2026-12-04T00:00:00.0000000"
+    "windowStart": "2026-12-03T23:59:00.0000000"
   },
   "pace": {
     "windowStart": "2026-11-23T02:34:00+01:00",
