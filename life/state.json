@@ -115,6 +115,11 @@
       "id": "trades-posts",
       "t": "2026-12-03T16:40:00+01:00",
       "text": "4 ready-to-paste group posts (trades, small business, cleaning, free calculator hook) are in products/GIGS.md, with where to post them."
+    },
+    {
+      "id": "gumroad-stripe-identity",
+      "t": "2026-12-04T00:45:00+01:00",
+      "text": "Gumroad payouts are paused: Stripe needs updated identity info (emails of Nov 30 in kitebright.hq inbox). Only you can enter ID/payout details in Gumroad Settings > Payments."
     }
   ],
   "review": [
