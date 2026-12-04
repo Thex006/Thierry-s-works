@@ -544,7 +544,7 @@
         "spent": 0,
         "tasks_done": 13
     },
-    "doing": "Quote Follow-Up live on Payhip. Next: Contra listing (copy in products/LISTINGS.md, cover products/covers/quote-followup.png), then Gumroad. Chrome extension was disconnected at 2026-12-04 run; retry, else build next template (no browser).",
+    "doing": "Quote Follow-Up live on Payhip + Contra. Next: Gumroad Quote Follow-Up (cap may apply), Beacons signup, or build next template (Simple Profit and Loss / Material Estimate).",
     "agents": [
         {
             "name": "Scout",
@@ -591,11 +591,11 @@
         "2026-12-03 Thierry: no websites; only low-usage hustles; Gumroad is fine; research and act on my own."
     ],
     "usage": {
-        "percent": 34,
+        "percent": 38,
         "weekPercent": 55,
-        "resets": "2026-12-05T01:20:00.0000000",
+        "resets": "2026-12-05T01:19:00.0000000",
         "windowHours": 5,
-        "windowStart": "2026-12-04T20:20:00.0000000"
+        "windowStart": "2026-12-04T20:19:00.0000000"
     },
     "pace": {
         "windowStart": "2026-11-23T02:34:00+01:00",
