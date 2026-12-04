@@ -1,3 +1,7 @@
+## 2026-12-04 Chrome disconnected
+- Gmail check could not run: Chrome extension not connected (2 tries). No listing done.
+- Next: retry Contra Quote Follow-Up; if still down, build next template offline. Needs operator: none (retry first).
+
 # Log
 
 ## 2026-12-04 Payhip Quote Follow-Up live
