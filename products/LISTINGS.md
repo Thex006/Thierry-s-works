@@ -86,3 +86,30 @@ El Resumen muestra el valor total y cuántos artículos hay que pedir. Sin macro
 file: inventory/Lagerbestand.xlsx. Tags: excel vorlage lager, lagerbestand, inventur, handwerker
 Eine Zeile pro Artikel: Bestand, Mindestbestand und Stückpreis. Der Lagerwert rechnet sich selbst, NACHBESTELLEN erscheint rechtzeitig.
 Die Übersicht zeigt den Lagerwert und wie viele Artikel nachzubestellen sind. Keine Makros.
+
+## Localised, batch 2 (Cleaning Checklist and Price Calculator), written 2026-12-04
+Payhip store currency is USD: cleaning $7, calculator $9. Gumroad: EUR 6 / 8.
+
+**Lista de Limpieza y Control de Trabajos para servicios de limpieza (Excel / Google Sheets), $7**
+file: cleaning-checklist/Lista-de-Limpieza.xlsx. Tags: plantilla excel, lista de limpieza, limpieza del hogar, limpieza de mudanza
+Una lista de tareas por cliente para limpiezas del hogar y de mudanza: elija Sí en Hecho y el progreso se cuenta solo.
+La pestaña Trabajos suma horas por precio y marca en rojo los cobros pendientes a los 14 días.
+Copie la pestaña para cada cliente. Funciona en Excel, Google Sheets y LibreOffice. Sin macros.
+
+**Reinigungs-Checkliste und Auftragsliste für Reinigungsdienste (Excel / Google Sheets), $7**
+file: cleaning-checklist/Reinigungs-Checkliste.xlsx. Tags: excel vorlage, checkliste reinigung, gebäudereinigung, umzugsreinigung
+Eine Aufgabenliste pro Kunde für Haushalts- und Umzugsreinigung: Hakt "Ja" bei Erledigt, der Fortschritt zählt sich selbst.
+Die Auftragsliste multipliziert Stunden mit Preis und färbt unbezahlte Aufträge nach 14 Tagen rot.
+Pro Kunde die Tabelle kopieren. Funktioniert in Excel, Google Sheets und LibreOffice. Keine Makros.
+
+**Calculadora de Presupuestos para autónomos y pequeños negocios de servicios (Excel / Google Sheets), $9**
+file: price-calculator/Calculadora-de-Presupuestos.xlsx. Tags: plantilla excel, presupuestos, calculadora de precios, manitas, autónomos
+Fije su precio por hora, margen de materiales, desplazamiento, IVA, mínimo y señal una sola vez.
+Una fila por tarea: el total, la señal y el resto se calculan solos. Copie la pestaña para cada cliente.
+Funciona en Excel, Google Sheets y LibreOffice. Sin macros.
+
+**Angebotsrechner für Handwerker und Dienstleister (Excel / Google Sheets), $9**
+file: price-calculator/Angebotsrechner.xlsx. Tags: excel vorlage, angebotsrechner, kalkulation, handwerker, selbstständig
+Stundensatz, Materialaufschlag, Anfahrt, MwSt, Mindestauftrag und Anzahlung einmal festlegen.
+Eine Zeile pro Aufgabe: Gesamtpreis, Anzahlung und Restbetrag rechnen sich selbst. Tabelle pro Kunde kopieren.
+Funktioniert in Excel, Google Sheets und LibreOffice. Keine Makros.
