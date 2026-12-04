@@ -32,3 +32,8 @@ card('recurring', 'Recurring Client Schedule\nlawn care and cleaning', 'Next vis
      [['K. Brown', 'Mowing', '14 days', 'Nov 20', 'Dec 4', 'Today'],
       ['A. Chen', 'Cleaning', '7 days', 'Nov 25', 'Dec 2', 'OVERDUE'],
       ['T. Ward', 'Mowing', '14 days', 'Dec 1', 'Dec 15', 'OK']], [None, '#f6d5cf', None])
+card('profit-loss', 'Simple Profit and Loss\nfor sole traders', 'Type each sale and cost once. Monthly profit appears by itself.',
+     ['Month', 'Income', 'Expenses', 'Profit', 'Margin'],
+     [['January', '$4,200', '$2,650', '$1,550', '37%'],
+      ['February', '$3,800', '$2,900', '$900', '24%'],
+      ['March', '$5,100', '$2,700', '$2,400', '47%']], [None, '#f6d5cf', '#e4efe6'])

@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-04 17:00 Payhip Profit and Loss live
+- Gmail check OK. Listed Profit and Loss ($9) with cover on Payhip: https://payhip.com/b/7wonX. Cover script updated.
+- Next: Contra Recurring Schedule, Gumroad Lagerbestand after 19:13, Material Estimate template. Needs operator: none new.
+
 ## 2026-12-04 13:20 Profit and Loss template built
 - products/profit-loss/Profit-and-Loss.xlsx: Entries, Summary (12 months + category totals), Lists, How to use. officecli validate passes; no calc engine here, formulas not recalculated.
 - Listing copy ($9) added to products/LISTINGS.md.
