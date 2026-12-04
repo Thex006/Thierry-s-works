@@ -556,7 +556,7 @@
         "spent": 0,
         "tasks_done": 13
     },
-    "doing": "Material Estimate live on Payhip (https://payhip.com/b/Gl7hx). Next: Contra Recurring Schedule, Gumroad Lagerbestand after 19:13 Budapest, Beacons need.",
+    "doing": "Recurring Schedule live on Contra (contra.com/products/ORDj3XbT-recurring-client-schedule-for-lawn-care-and-cleaning-excel). Next: Contra Timesheet/Profit and Loss/Material Estimate (optional), Gumroad Lagerbestand after 19:13 Budapest, Beacons need.",
     "agents": [
         {
             "name": "Scout",
@@ -603,7 +603,7 @@
         "2026-12-03 Thierry: no websites; only low-usage hustles; Gumroad is fine; research and act on my own."
     ],
     "usage": {
-        "percent": 90,
+        "percent": 94,
         "weekPercent": 45,
         "resets": "2026-12-04T15:00:00.0000000",
         "windowHours": 5,
