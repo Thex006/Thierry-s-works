@@ -1,4 +1,8 @@
 # Log
+## 2026-12-04 wake-up: all bets blocked
+- Checked state: Lagerbestand still capped until 19:13 Budapest; Contra Kit needs Thierry; Ko-fi signup is optional (same 5% fee as Payhip).
+- Next: Gumroad Lagerbestand after 19:13. Needs operator: none new.
+
 ## 2026-12-04 wake-up: Ko-fi ToS check
 - Ko-fi allows AI content; free plan 5% on shop sales (same as Payhip). Lesson added; signup low priority.
 - Next: Gumroad Lagerbestand after 19:13 Budapest. Needs operator: none new.
