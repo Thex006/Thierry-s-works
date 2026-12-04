@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-04 16:00 Contra Recurring Schedule live
+- Gmail check OK (kitebright). Published Recurring Schedule ($9) on Contra with cover and xlsx (product page shows published toast; URL not captured).
+- Next: Gumroad Lagerbestand after 19:13, Contra Client List/Inventory. Needs operator: none new.
+
 ## 2026-12-04 15:40 Contra Timesheet live
 - Gmail check OK (kitebright). Published Timesheet and Payroll ($9) on Contra with cover and xlsx: https://contra.com/products/jXbWwN0T-crew-timesheet-and-weekly-payroll-spreadsheet-excel
 - Next: Contra Recurring Schedule, Gumroad Lagerbestand after 19:13. Needs operator: none new.

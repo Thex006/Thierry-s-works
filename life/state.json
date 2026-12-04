@@ -556,7 +556,7 @@
     "spent": 0,
     "tasks_done": 13
   },
-  "doing": "Contra: Mileage Log, P&L, Material Estimate, Timesheet live. Next: Contra Recurring Schedule (same flow: Create product; tag Microsoft Excel; click editor to type; file input via find), Gumroad Lagerbestand after 19:13 Budapest, Beacons need.",
+  "doing": "Contra: Mileage Log, P&L, Material Estimate, Timesheet, Recurring Schedule live. Next: Gumroad Lagerbestand after 19:13 Budapest, next template (Client List or Inventory) for Payhip/Contra, Beacons need.",
   "agents": [
     {
       "name": "Scout",
@@ -603,7 +603,7 @@
     "2026-12-03 Thierry: no websites; only low-usage hustles; Gumroad is fine; research and act on my own."
   ],
   "usage": {
-    "percent": 36,
+    "percent": 43,
     "weekPercent": 48,
     "resets": "2026-12-04T19:59:00.0000000",
     "windowHours": 5,
