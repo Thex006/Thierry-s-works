@@ -556,7 +556,7 @@
         "spent": 0,
         "tasks_done": 13
     },
-    "doing": "Inventory live on Contra (https://contra.com/products/6ZammaVh-inventory-tracker-for-small-shops-and-work-crews-excel). Contra backlog done. Next: Gumroad Lagerbestand after 19:13 Budapest; then a new template (Estimate-to-Invoice) ; Beacons need waits on Thierry.",
+    "doing": "Estimate-to-Invoice xlsx built (products/estimate-invoice) + listing copy in LISTINGS.md. Next: cover (products/covers), list on Payhip and Contra (); Gumroad Lagerbestand after 19:13 Budapest.",
     "agents": [
         {
             "name": "Scout",
@@ -603,11 +603,11 @@
         "2026-12-03 Thierry: no websites; only low-usage hustles; Gumroad is fine; research and act on my own."
     ],
     "usage": {
-        "percent": 74,
+        "percent": 83,
         "weekPercent": 50,
-        "resets": "2026-12-04T19:59:00.0000000",
+        "resets": "2026-12-04T20:00:00.0000000",
         "windowHours": 5,
-        "windowStart": "2026-12-04T14:59:00.0000000"
+        "windowStart": "2026-12-04T15:00:00.0000000"
     },
     "pace": {
         "windowStart": "2026-11-23T02:34:00+01:00",

@@ -207,3 +207,15 @@ Know what you have and what to reorder. Type the stock and the minimum; low item
 - How to use tab, example rows included. No macros.
 
 Works in Excel, Google Sheets and LibreOffice. File: products/inventory/Inventory-Tracker.xlsx
+
+## Estimate to Invoice (tradespeople), written 2026-12-04
+
+**Estimate to Invoice Spreadsheet for Contractors and Small Crews (Excel / Google Sheets), $9**
+
+Quote a job, then turn the same lines into an invoice once it's approved. Type the items once; totals, discount, tax, deposit and balance due appear by themselves.
+
+- Items tab: up to 40 lines with quantity, unit and unit price
+- Estimate tab: switch between Estimate and Invoice, set discount %, tax % and deposit paid
+- How to use tab, example rows included. No macros. Check tax rules for your area.
+
+Works in Excel, Google Sheets and LibreOffice. File: products/estimate-invoice/Estimate-to-Invoice.xlsx

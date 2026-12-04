@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-04 15:50 Estimate-to-Invoice built
+- Built Estimate-to-Invoice.xlsx ($9) with node lib (40 lines, estimate/invoice switch, discount, tax, deposit) and listing copy; not opened in Excel here.
+- Next: cover, list on Payhip + Contra; Gumroad Lagerbestand after 19:13. Needs operator: none new.
+
+
 ## 2026-12-04 17:40 Contra Client List live
 - Gmail check OK (kitebright). Published Client List ($7) on Contra with cover and xlsx: https://contra.com/products/QNFYNOFm-client-list-and-follow-up-tracker-excel
 - Next: Contra Inventory; Gumroad Lagerbestand after 19:13. Needs operator: none new.
