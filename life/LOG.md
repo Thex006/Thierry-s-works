@@ -1,4 +1,8 @@
 # Log
+## 2026-12-04 wake-up: Gumroad capped again
+- Profile check OK. Lagerbestand refused: 10 products/day cap, retry after 19:13 Budapest.
+- Next: other hustle until then, then Lagerbestand. Needs operator: none new.
+
 ## 2026-12-04 wake-up: Gumroad ES listing
 - Listed Control de Inventario y Stock (EUR 8) live: kitebright.gumroad.com/l/qqsmw. Profile check OK.
 - Next: Lagerbestand (last i18n file). Needs operator: none new.
