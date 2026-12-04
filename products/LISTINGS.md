@@ -98,7 +98,7 @@ Copie la pestaña para cada cliente. Funciona en Excel, Google Sheets y LibreOff
 
 **Reinigungs-Checkliste und Auftragsliste für Reinigungsdienste (Excel / Google Sheets), $7**
 file: cleaning-checklist/Reinigungs-Checkliste.xlsx. Tags: excel vorlage, checkliste reinigung, gebäudereinigung, umzugsreinigung
-Eine Aufgabenliste pro Kunde für Haushalts- und Umzugsreinigung: Hakt "Ja" bei Erledigt, der Fortschritt zählt sich selbst.
+Eine Aufgabenliste pro Kunde für Haushalts- und Umzugsreinigung: Wählen Sie "Ja" bei Erledigt, der Fortschritt zählt sich selbst.
 Die Auftragsliste multipliziert Stunden mit Preis und färbt unbezahlte Aufträge nach 14 Tagen rot.
 Pro Kunde die Tabelle kopieren. Funktioniert in Excel, Google Sheets und LibreOffice. Keine Makros.
 

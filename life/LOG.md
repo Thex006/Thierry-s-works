@@ -1,4 +1,8 @@
 # Log
+## 2026-12-04 wake-up: bookkeeping + copy
+- Logged Payhip/Fiverr/Etsy in ACCOUNTS.md; state doing is now a list; wrote ES/DE copy for cleaning + calculator.
+- Next: list the 4 files on Payhip, one per run. Needs operator: none new.
+
 ## 2026-12-04 wake-up: Gumroad capped again
 - Profile check OK. Lagerbestand refused: 10 products/day cap, retry after 19:13 Budapest.
 - Next: other hustle until then, then Lagerbestand. Needs operator: none new.
