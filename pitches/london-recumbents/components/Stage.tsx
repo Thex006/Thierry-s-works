@@ -68,14 +68,15 @@ function Deep() {
   }, []);
   return (
     <section id="top" ref={root} aria-label="A ride on a Banana bike" className="relative" style={{ height: `${(STEPS + 1) * 105}svh` }}>
-      <div className="sticky top-0 h-svh overflow-hidden">
+      <div className="sticky top-0 h-svh overflow-hidden bg-deep">
         <div aria-hidden className={`absolute inset-0 transition-opacity duration-1000 ease-settle ${ready ? "opacity-100" : "opacity-0"}`}>
           <Scene active={active} onReady={onReady} onSlow={fallback} />
         </div>
-        <div data-stop={0} className="absolute inset-x-4 bottom-8 sm:inset-x-10 sm:bottom-auto sm:top-1/2 xl:inset-x-16"><div className="sm:-translate-y-1/2"><Intro /></div></div>
+        <div aria-hidden className="shade" />
+        <div data-stop={0} className="absolute inset-x-4 bottom-8 sm:inset-x-10 sm:landscape:bottom-auto sm:landscape:top-1/2 xl:landscape:inset-x-16"><div className="sm:landscape:-translate-y-1/2"><Intro /></div></div>
         {stops.map((s, i) => (
-          <div key={s.title} data-stop={i + 1} style={{ opacity: 0 }} className="absolute inset-x-4 bottom-10 sm:inset-x-auto sm:bottom-auto sm:left-10 sm:top-1/2 sm:w-[320px] xl:left-16 xl:w-[400px]">
-            <div className="sm:-translate-y-1/2">
+          <div key={s.title} data-stop={i + 1} style={{ opacity: 0 }} className="absolute inset-x-4 bottom-10 sm:inset-x-10 sm:max-w-[520px] sm:landscape:bottom-auto sm:landscape:right-auto sm:landscape:top-1/2 sm:landscape:w-[320px] xl:landscape:left-16 xl:landscape:w-[400px]">
+            <div className="sm:landscape:-translate-y-1/2">
               <h2 className="heading-3">{s.title}</h2>
               <p className="title-2 mt-4">{s.text}</p>
               {i === stops.length - 1 && <a href="#plan" className="btn button-md mt-6">Which one fits you</a>}
