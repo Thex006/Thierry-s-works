@@ -68,7 +68,7 @@ function Parts({ list, setList, add }: { list: Item[]; setList: React.Dispatch<R
               <ul>{g.items.map((i) => { const on = list.some((x) => x.name === i); return <li key={i}><button type="button" aria-pressed={on} onClick={() => (on ? setList((l) => l.filter((x) => x.name !== i)) : add(i))}><span>{i}</span>{on ? <X weight="bold" size={18} /> : <Plus weight="bold" size={18} />}</button></li>; })}</ul>
             </div>
           ))}
-          {!hits.length && <p className="none">Nothing on the list is called “{q}”. They keep thousands of parts, so ask: <a href="mailto:sales@hotfrost.co.uk">sales@hotfrost.co.uk</a></p>}
+          {!hits.length && <p className="none">Nothing on the list is called “{q}”. There may still be one on the shelf, so ask: <a href="mailto:sales@hotfrost.co.uk">sales@hotfrost.co.uk</a></p>}
         </div>
       </div>
       <form className="list" onSubmit={(e) => { e.preventDefault(); location.href = `mailto:sales@hotfrost.co.uk?subject=${encodeURIComponent("Parts list")}&body=${encodeURIComponent(letter)}`; }}>
