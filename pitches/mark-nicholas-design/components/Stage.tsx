@@ -29,7 +29,7 @@ function Flat() {
       {stops.slice(1).map((s, i) => (
         <section key={s.title} className={`sheet ${i ? "" : "flip"}`}>
           <div className="sheet-text"><h2 className="heading-2">{s.title}</h2><p className="title-2 mt-5 max-w-[400px] text-mute">{s.text}</p></div>
-          <div className="sheet-pic"><img src={`/flat/stop-${i + 1}.webp`} alt="" width={1200} height={800} loading="lazy" className="absolute inset-0 size-full object-cover" /></div>
+          <div className="sheet-pic"><img src={`/flat/stop-${i + 1}.webp`} alt="" width={1680} height={1120} loading="lazy" className="absolute inset-0 size-full object-cover" /></div>
         </section>
       ))}
     </>
@@ -39,10 +39,8 @@ function Flat() {
 const LAST = stops.length - 1;
 /** Rests at every stop, and moves in between. */
 const ease = (t: number) => { const i = Math.min(LAST - 1, Math.floor(t)), f = clamp((t - i - 0.14) / 0.72); return i + f; };
-/** The camera walks in for the details, then steps back to the whole room. */
-const near = (t: number) => (t < 1 ? t : 2 - t);
 /** The part of the picture to keep in view when a tall screen crops it. */
-const focus = [0.55, 0.46, 0.55];
+const focus = [0.55, 0.46, 0.42];
 
 function Deep() {
   const root = useRef<HTMLElement>(null);
@@ -76,7 +74,7 @@ function Deep() {
       was = raw;
       hide.current = clamp(raw / 0.16);
       const i = Math.min(LAST - 1, Math.floor(t));
-      const drawn = film.draw(c, near(t), focus[i] + (focus[i + 1] - focus[i]) * (t - i));
+      const drawn = film.draw(c, t / LAST, focus[i] + (focus[i + 1] - focus[i]) * (t - i));
       dirty = !drawn;
       wipe.style.visibility = t > 0.004 && drawn ? "hidden" : "visible";
       for (const n of panels) {

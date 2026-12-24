@@ -51,14 +51,14 @@ export default function Page() {
             <p className="title-2 mt-6 max-w-[400px] text-mute">Bathrooms, bedrooms and living rooms too, and one-off pieces made for a single room.</p>
             <div className="mt-8"><a className="btn button-lg" href={meet}>Book a first meeting</a></div>
           </div>
-          <div className="sheet-pic"><img src="/flat/stop-3.webp" alt="A veined stone island with a wooden bowl, and the garden behind it" width={1200} height={800} loading="lazy" className="absolute inset-0 size-full object-cover" /></div>
+          <div className="sheet-pic"><img src="/flat/stop-3.webp" alt="A brass tap over a steel sink set in pale veined stone" width={1680} height={1120} loading="lazy" className="absolute inset-0 size-full object-cover" /></div>
         </section>
       </main>
 
       <footer className="py-12">
         <div className={wrap}>
-          <p className="body-6 max-w-[860px] text-mute">Unofficial demo by Kitebright Studio, a Punctum company. Mark Nicholas Design Ltd does not run this page and did not commission it. The kitchen is our own 3D model, not one of their projects, and the finishes are examples, not their range. Hidden from search engines, and removed as soon as you ask.</p>
-          <p className="body-6 mt-4 flex flex-wrap gap-6"><a className="plain" href="/about-this-demo/">About this demo and your data</a><a className="plain" href="mailto:kitebright.hq@gmail.com">kitebright.hq@gmail.com</a></p>
+          <p className="body-6 max-w-[860px] text-mute">Built for Mark Nicholas Design by Kitebright Studio, a Punctum company. This page is unofficial: Mark Nicholas Design Ltd does not run it and did not ask for it. The kitchen is our own 3D model, not one of their projects, and the finishes are examples, not their range. Hidden from search engines, and removed as soon as you ask.</p>
+          <p className="body-6 mt-4 flex flex-wrap gap-6"><a className="plain" href="/about/">About this page and your data</a><a className="plain" href="mailto:kitebright.hq@gmail.com">kitebright.hq@gmail.com</a></p>
         </div>
       </footer>
     </>

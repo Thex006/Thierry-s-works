@@ -1,4 +1,4 @@
-export const FRAMES = 31;
+export const FRAMES = 61;
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export { clamp };
 
@@ -45,7 +45,7 @@ export class Film {
     }
   }
 
-  /** Draws a frame. Position 0 is the whole room and 1 is up close. Returns true once something is on the canvas. */
+  /** Draws a frame. Position 0 is the start of the flight and 1 is the end. Returns true once something is on the canvas. */
   draw(c: HTMLCanvasElement, p: number, focus: number) {
     const f = Math.round(clamp(p) * (FRAMES - 1));
     if (f !== this.at) { this.at = f; this.unpack(); }
