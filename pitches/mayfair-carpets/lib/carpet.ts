@@ -96,7 +96,7 @@ export function carpet(u: U) {
         float g = length(fwidth(k)), near = clamp(1.1 - g * .9, 0., 1.); vec2 f = fract(k) - .5;
         c *= 1. + near * (hash(floor(k)) - .5) * .28; c *= mix(1., 1.12 - .9 * dot(f, f) * 1.6, near); // each knot
         float nap = dot(normalize(eye.xz + 1e-4), vec2(0., 1.)); c *= 1. + .10 * nap; // darker or lighter with the pile
-        vec2 away = (uv - uFocus) * vec2(${W}, ${L}.); float deep = uTuft * (1. - smoothstep(2.6, 3.4, max(abs(away.x), abs(away.y)))) * (1. - wet); c *= 1. - .62 * deep;
+        vec2 away = (uv - uFocus) * vec2(${W}, ${L}.); float deep = uTuft * (1. - smoothstep(2.25, 3., max(abs(away.x), abs(away.y)))) * (1. - wet); c *= 1. - .62 * deep;
         float shade = 1. - .62 * texture2D(tShade, uv).r * uGrown;
         vec3 o = lit(c, n, vW, shade); float rim = pow(1. - max(dot(n, eye), 0.), 3.); o += c * rim * .5 * uSky;
         if (wet > 0.) {
@@ -135,7 +135,7 @@ export function fringe(u: U) {
 
 /** Real pile near the camera: one small tuft of wool for each knot, in the colour of its place. */
 export function pile(u: U) {
-  const N = 148, g = new THREE.InstancedBufferGeometry(), S = 5, pos: number[] = [], nor: number[] = [], idx: number[] = [];
+  const N = 132, g = new THREE.InstancedBufferGeometry(), S = 5, pos: number[] = [], nor: number[] = [], idx: number[] = [];
   [[0, 0.5], [0.6, 0.64], [0.9, 0.52]].forEach(([y, r]) => { for (let i = 0; i < S; i++) { const a = (i / S) * 6.2832; pos.push(Math.cos(a) * r, y, Math.sin(a) * r); nor.push(Math.cos(a), y * y * 1.2, Math.sin(a)); } });
   pos.push(0, 1.02, 0); nor.push(0, 1, 0);
   for (let j = 0; j < 2; j++) for (let i = 0; i < S; i++) { const a = j * S + i, b = j * S + ((i + 1) % S); idx.push(a, a + S, b + S, a, b + S, b); }
@@ -169,7 +169,8 @@ export function pile(u: U) {
 export function garden(u: U, flowers: number[][], map: THREE.Texture) {
   const N = 12, g = new THREE.InstancedBufferGeometry(), p = new THREE.PlaneGeometry(1, 1, 1, 10), n = flowers.length * N, box = new Float32Array(n * 4), at = new Float32Array(n * 4), sheet = new Float32Array(n * 2);
   g.index = p.index; g.setAttribute("uv", p.getAttribute("uv"));  g.setAttribute("position", p.getAttribute("position"));
-  flowers.forEach((f, i) => { for (let k = 0; k < N; k++) { box.set(f.slice(0, 4), (i * N + k) * 4); at.set(f.slice(4), (i * N + k) * 4); sheet.set([(k / (N - 1)) * 2 - 1, i], (i * N + k) * 2); } });
+  // nearest first and front sheet first, so what is hidden behind them costs nothing
+  [...flowers].sort((a, b) => b[5] - a[5]).forEach((f, i) => { for (let k = 0; k < N; k++) { box.set(f.slice(0, 4), (i * N + k) * 4); at.set(f.slice(4), (i * N + k) * 4); sheet.set([1 - (k / (N - 1)) * 2, i], (i * N + k) * 2); } });
   g.setAttribute("aBox", new THREE.InstancedBufferAttribute(box, 4)); g.setAttribute("aFoot", new THREE.InstancedBufferAttribute(at, 4)); g.setAttribute("aSheet", new THREE.InstancedBufferAttribute(sheet, 2)); g.instanceCount = n;
   const m = new THREE.ShaderMaterial({
     uniforms: { ...u, tFlowers: { value: map } }, side: THREE.DoubleSide, alphaToCoverage: true,
