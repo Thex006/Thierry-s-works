@@ -19,16 +19,25 @@ function detect(): { mode: Mode; note: string } {
   return { mode: "3d", note: "" };
 }
 
+/** Opens the chosen version with a real page refresh, from the top. */
+function reload(mode: Mode, slow = false) {
+  history.scrollRestoration = "manual";
+  const url = `${location.pathname}?view=${mode}${slow ? "&slow" : ""}`;
+  if (slow) location.replace(url);
+  else location.assign(url);
+}
+
 /** Picks 3D or 2D for the device, lets the visitor override it, and drops to 2D if 3D runs slowly. */
 export function ModeProvider({ children }: { children: React.ReactNode }) {
   const [s, set] = useState<{ mode: Mode | null; note: string; picked: boolean }>({ mode: null, note: "", picked: false });
   useEffect(() => {
-    const q = new URLSearchParams(location.search).get("view");
-    if (q === "2d" || q === "3d") set({ mode: q, note: "", picked: true });
+    const q = new URLSearchParams(location.search);
+    const view = q.get("view");
+    if (view === "2d" || view === "3d") set({ mode: view, note: q.has("slow") ? "Switched to 2D for a smoother view" : "", picked: true });
     else set({ ...detect(), picked: false });
   }, []);
-  const choose = useCallback((m: Mode) => set({ mode: m, note: "", picked: true }), []);
-  const fallback = useCallback(() => set((v) => (v.picked || v.mode === "2d" ? v : { mode: "2d", note: "Switched to 2D for a smoother view", picked: false })), []);
+  const choose = useCallback((m: Mode) => reload(m), []);
+  const fallback = useCallback(() => { if (!s.picked && s.mode === "3d") reload("2d", true); }, [s.picked, s.mode]);
   useEffect(() => {
     if (s.mode) document.documentElement.dataset.view = s.mode;
   }, [s.mode]);
