@@ -6,8 +6,11 @@ Unofficial website concepts by Kitebright Studio, one folder per company. Each i
 |---|---|---|
 | `lacy-gallery` | 3011 | Fly through the gallery's real antique frames, then try your own picture in one |
 | `blackheath-locksmiths` | 3012 | A working pin tumbler lock, opened up |
+| `london-recumbents` | 3013 | Ride along with a Banana bike, then plan who hires what |
+| `petra-hotel` | 3014 | Walk through a lantern lit canyon to your room (Hungarian) |
+| `daubner-cukraszda` | 3015 | Cut a Dobos cake, then find the right cake for your guests (Hungarian) |
 
-Every demo must: say it is unofficial, send `X-Robots-Tag: noindex` (see `vercel.json`), use only facts from public sources, have a 3D/2D switch that drops to 2D on slow devices, and look clearly different from the others.
+Every demo must: say it is unofficial, send `X-Robots-Tag: noindex` (see `vercel.json`), use only facts from public sources, have a 3D/2D switch that refreshes the page into the chosen version and drops to 2D on slow devices, and look clearly different from the others.
 
 `lib/mode.tsx`, `components/Pace.tsx` and `components/Motion.tsx` are the shared parts to copy into a new demo. `Pace.tsx` prepares shaders and textures before the first frame, lowers the resolution on slow graphics cards, and asks for 2D last. Aim for 60fps on an Intel UHD 620 laptop.
 

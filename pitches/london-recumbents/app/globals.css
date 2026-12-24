@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-grass: #1f7a43;
+  --color-deep: #0c3a24;
+  --color-mint: #dcefdc;
+  --color-banana: #ffc400;
+  --color-berry: #d32a26;
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+}
+html { background: var(--color-grass); color: #fff; font-family: var(--font-lx), system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body { overflow-x: clip; }
+h1, h2, h3 { text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--color-banana); outline-offset: 3px; }
+.on-light :focus-visible { outline-color: var(--color-berry); }
+::selection { background: var(--color-banana); color: var(--color-deep); }
+
+@layer components {
+  .display { @apply text-5xl lg:text-6xl xl:text-7xl; font-weight: 700; letter-spacing: -0.045em; line-height: 0.98; }
+  .heading-1 { @apply text-4xl sm:text-6xl; font-weight: 600; letter-spacing: -0.04em; line-height: 1.06; }
+  .heading-2 { @apply text-4xl sm:text-5xl lg:text-6xl; font-weight: 700; letter-spacing: -0.04em; line-height: 1.02; }
+  .heading-3 { @apply text-4xl lg:text-5xl; font-weight: 700; letter-spacing: -0.035em; line-height: 1.02; }
+  .heading-5 { @apply text-2xl; font-weight: 600; letter-spacing: -0.02em; }
+  .title-2 { @apply text-lg; font-weight: 400; }
+  .body-1 { @apply text-base; font-weight: 600; }
+  .body-3 { @apply text-base; font-weight: 400; }
+  .body-6 { @apply text-sm; font-weight: 400; }
+  .button-lg { @apply text-lg; font-weight: 600; }
+  .button-md { @apply text-base; font-weight: 600; }
+  .button-sm { @apply text-sm; font-weight: 600; }
+  .caption-4 { @apply text-xs; font-weight: 600; }
+  .bill { font-weight: 700; font-size: clamp(3.5rem, 8vw, 6rem); line-height: 1; letter-spacing: -0.055em; font-variant-numeric: tabular-nums; }
+
+  .btn { @apply inline-flex items-center gap-2 rounded-xl px-6 py-4; background: var(--color-banana); color: var(--color-deep); transition: transform .5s var(--ease-settle), background-color .3s var(--ease-settle); }
+  .btn:hover { transform: translateY(-2px); background: #fff; }
+  .btn:active { transform: scale(.98); }
+  .btn.dark { background: var(--color-deep); color: #fff; }
+  .btn.dark:hover { background: var(--color-berry); }
+  .plain { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: var(--color-banana); }
+  .plain:hover { text-decoration-thickness: 4px; }
+
+  /* the painted centre line of a park road */
+  .lane { height: 12px; background: repeating-linear-gradient(90deg, #fff 0 72px, transparent 72px 128px); }
+  .road { background: #4a504d; }
+
+  .bar { background: color-mix(in srgb, var(--color-deep) 88%, transparent); backdrop-filter: blur(12px); @apply rounded-2xl; }
+  .mode-switch { display: inline-flex; background: #ffffff1f; padding: 4px; border-radius: 12px; }
+  .mode-switch button { min-height: 36px; padding: 4px 12px; border-radius: 8px; color: #fff; transition: background-color .3s var(--ease-settle), color .3s var(--ease-settle); }
+  .mode-switch button[aria-pressed="true"] { background: #fff; color: var(--color-deep); }
+  .mode-switch button:hover:not([aria-pressed="true"]) { background: #ffffff24; }
+  .mode-note { position: absolute; right: 0; top: calc(100% + 16px); width: max-content; max-width: 240px; background: #fff; color: var(--color-deep); border-radius: 12px; padding: 8px 12px; opacity: 0; translate: 0 -8px; pointer-events: none; transition: opacity .5s var(--ease-settle), translate .5s var(--ease-settle); }
+  .mode-note.is-on { opacity: 1; translate: 0 0; }
+
+  .rise { opacity: 0; translate: 0 32px; transition: opacity .7s var(--ease-settle), translate .7s var(--ease-settle); }
+  .rise.in { opacity: 1; translate: 0 0; }
+  .word { opacity: .3; transition: opacity .6s var(--ease-settle); }
+  .word.on { opacity: 1; }
+
+  .rider { @apply flex items-center gap-4 rounded-2xl p-2 pr-4; background: #fff; }
+  .step { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--color-mint); color: var(--color-deep); transition: background-color .3s var(--ease-settle), transform .3s var(--ease-settle); }
+  .step:hover:not(:disabled) { background: var(--color-banana); }
+  .step:active:not(:disabled) { transform: scale(.94); }
+  .step:disabled { opacity: .35; }
+  .pick { @apply rounded-xl px-4 py-3; background: #ffffff1a; color: #fff; transition: background-color .3s var(--ease-settle), color .3s var(--ease-settle); }
+  .pick:hover { background: #ffffff33; }
+  .pick[aria-checked="true"] { background: var(--color-banana); color: var(--color-deep); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise { translate: 0 0; transition: opacity .4s; }
+  .word { opacity: 1; }
+}
