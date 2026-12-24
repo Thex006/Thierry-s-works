@@ -21,7 +21,7 @@ export default function About() {
         <ul className="space-y-1">{photos.map(([what, who, page, name, terms]) => <li key={what}><a className="plain" href={page}>{what}</a> by {who}, <a className="plain" href={terms}>{name}</a></li>)}</ul>
         <p>The wood texture is from ambientCG (CC0) and the seal is set in Noto Serif SC. The turntable was drawn by us.</p>
         <p>If you work at Dream Xi&apos;an and want this changed or removed, email <a className="plain" href="mailto:kitebright.hq@gmail.com">kitebright.hq@gmail.com</a> and it will come down.</p>
-        <p><a className="btn paperish button-md" href="/">Back to the table</a></p>
+        <p><a className="btn paperish button-md" href="/">Back to the demo</a></p>
       </div>
     </main>
   );

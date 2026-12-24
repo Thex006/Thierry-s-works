@@ -1,13 +1,12 @@
 /** One camera for both versions. Lengths are plate widths, with the middle of the turntable at 0, 0, 0. */
 export const RING = 1.75, EDGE = 2.6, FAR = 5.6, PITCH = (52 * Math.PI) / 180;
 const S = Math.sin(PITCH), C = Math.cos(PITCH);
-export type View = { w: number; h: number; paper: number; bar: number; wide: boolean; plate: number; cx: number; cy: number; f: number };
+export type View = { w: number; h: number; wide: boolean; plate: number; cx: number; cy: number; f: number };
 
-/** Where the front plate sits on the screen, and how big it is. The order sheet covers the right, or the bottom on phones. */
+/** Where the front plate sits in the picture, and how big it is. Its name goes underneath. */
 export function view(w: number, h: number): View {
-  const wide = w >= 760 && w / h > 1.05, paper = wide ? Math.min(400, Math.max(296, w * 0.24)) : 0, bar = wide ? 0 : 72;
-  const W = w - paper, H = h - bar, plate = wide ? Math.min(W * 0.4, H * 0.6) : Math.min(W * 0.76, H * 0.44);
-  return { w, h, paper, bar, wide, plate, cx: W / 2, cy: H - plate * 0.42 - (wide ? H * 0.035 : 20), f: plate * FAR };
+  const wide = w >= 760 && w / h > 1.05, plate = wide ? Math.min(w * 0.34, h * 0.53) : Math.min(w * 0.86, h * 0.45);
+  return { w, h, wide, plate, cx: w / 2, cy: h - plate * 0.42 - (wide ? 72 : 78), f: plate * FAR };
 }
 export type Spot = { x: number; y: number; k: number };
 /** A point in the scene to a point on the screen. k is the size there, with 1 at the front plate. */
