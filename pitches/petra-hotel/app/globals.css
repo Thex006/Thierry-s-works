@@ -42,9 +42,9 @@ p, li, dd { text-wrap: pretty; }
 
   .shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgb(23 12 19 / .86) 0, rgb(23 12 19 / .6) 26%, rgb(23 12 19 / 0) 54%), linear-gradient(0deg, rgb(23 12 19) 0, rgb(23 12 19 / 0) 14%); }
 
-  @media (max-width: 639px) { .shade { background: linear-gradient(0deg, rgb(23 12 19) 8%, rgb(23 12 19 / .72) 38%, rgb(23 12 19 / 0) 62%); } }
+  @media (max-width: 639px), (orientation: portrait) { .shade { background: linear-gradient(0deg, rgb(23 12 19) 8%, rgb(23 12 19 / .72) 38%, rgb(23 12 19 / 0) 62%); } }
 
-  .top { background: rgb(23 12 19 / .86); backdrop-filter: blur(12px); --s: 6px; }
+  .top { background: rgb(23 12 19 / .9); --s: 6px; }
   .mode-switch { display: inline-flex; gap: 4px; }
   .mode-switch button { min-height: 40px; min-width: 44px; padding: 4px 12px; color: var(--color-bone); transition: background-color .3s var(--ease-settle), color .3s var(--ease-settle); }
   .mode-switch button[aria-pressed="true"] { background: var(--color-bone); color: var(--color-night); }

@@ -45,8 +45,8 @@ export default function Page() {
         </section>
 
         <section className="relative overflow-hidden">
-          <img src="/scenes/szurdok.webp" alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
-          <div aria-hidden className="absolute inset-0 bg-night/70" />
+          <img src="/scenes/kapu.webp" alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+          <div aria-hidden className="absolute inset-0 bg-night/60" />
           <div className={`${wrap} relative py-32 lg:py-48`}><Tagline className="heading-1 max-w-[1060px]" text="Két belső terasz, egy tetőterasz és egy parkosított udvar. Ki sem kell lépni a házból, hogy máshol legyen." /></div>
         </section>
 
@@ -84,7 +84,7 @@ export default function Page() {
 
       <footer className="border-t border-bone/20 py-10">
         <div className={wrap}>
-          <p className="body-6 max-w-[800px] text-bone/80">Nem hivatalos demó, a Kitebright Studio (a Punctum company) készítette. Nem a Petra Hotel üzemelteti, és a hotel nem rendelte meg. Az adatok a hotel saját honlapjáról származnak, a képeket és a mintákat mi rajzoltuk. A keresők nem találják meg, kérésre azonnal levesszük.</p>
+          <p className="body-6 max-w-[800px] text-bone/80">Nem hivatalos demó, a Kitebright Studio (a Punctum company) készítette. Nem a Petra Hotel üzemelteti, és a hotel nem rendelte meg. Az adatok a hotel saját honlapjáról származnak, a szurdok képét mi készítettük szabadon használható kőzetfotókból (Poly Haven), a mintákat pedig mi rajzoltuk. A keresők nem találják meg, kérésre azonnal levesszük.</p>
           <p className="body-6 mt-4 flex flex-wrap gap-6"><a className="plain" href="/about-this-demo/">A demóról és az adatkezelésről</a><a className="plain" href="mailto:kitebright.hq@gmail.com">kitebright.hq@gmail.com</a></p>
         </div>
       </footer>

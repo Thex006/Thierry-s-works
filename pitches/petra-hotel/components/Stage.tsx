@@ -25,10 +25,13 @@ function Intro() {
 function Flat() {
   return (
     <>
-      <section id="top" className="relative flex min-h-svh items-end overflow-hidden sm:items-center">
-        <img src="/scenes/kapu.webp" alt="Lámpásokkal megvilágított, faragott sziklahomlokzat egy szurdok végén" className="absolute inset-0 h-full w-full object-cover object-[74%_50%]" />
+      <section id="top" className="relative flex min-h-svh items-end overflow-hidden sm:landscape:items-center">
+        <picture>
+          <source media="(min-width: 640px) and (orientation: landscape)" srcSet="/scenes/ut.webp" width={2200} height={1000} />
+          <img src="/scenes/ut-allo.webp" alt="Lámpásokkal kivilágított ösvény egy homokkő szurdokban" width={900} height={1400} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-top sm:landscape:object-[72%_50%]" />
+        </picture>
         <div aria-hidden className="shade" />
-        <div className="relative px-4 pb-10 pt-28 sm:px-10 sm:pb-24 xl:px-16"><Intro /></div>
+        <div className="relative px-4 pb-10 pt-28 sm:px-10 sm:landscape:pb-24 xl:landscape:px-16"><Intro /></div>
       </section>
       <section aria-label="Amit a hotelről tudni kell" className="mx-auto grid max-w-[1400px] gap-x-12 gap-y-10 px-4 py-20 sm:grid-cols-2 sm:px-10 lg:grid-cols-4">
         {stops.map((s) => <div key={s.title}><h2 className="heading-5">{s.title}</h2><p className="body-3 mt-3 text-bone/80">{s.text}</p></div>)}
@@ -72,10 +75,10 @@ function Deep() {
           <Scene active={active} onReady={onReady} onSlow={fallback} />
         </div>
         <div aria-hidden className="shade" />
-        <div data-stop={0} className="absolute inset-x-4 bottom-10 origin-bottom-left sm:inset-x-10 sm:bottom-auto sm:top-1/2 sm:origin-left xl:inset-x-16"><div className="sm:-translate-y-1/2"><Intro /></div></div>
+        <div data-stop={0} className="absolute inset-x-4 bottom-10 origin-bottom-left sm:inset-x-10 sm:landscape:bottom-auto sm:landscape:top-1/2 sm:landscape:origin-left xl:inset-x-16"><div className="sm:landscape:-translate-y-1/2"><Intro /></div></div>
         {stops.map((s, i) => (
-          <div key={s.title} data-stop={i + 1} style={{ opacity: 0 }} className="absolute inset-x-4 bottom-12 origin-bottom-left sm:inset-x-auto sm:bottom-auto sm:left-10 sm:top-1/2 sm:w-[320px] sm:origin-left xl:left-16 xl:w-[380px]">
-            <div className="sm:-translate-y-1/2">
+          <div key={s.title} data-stop={i + 1} style={{ opacity: 0 }} className="absolute inset-x-4 bottom-12 origin-bottom-left sm:inset-x-10 sm:landscape:bottom-auto sm:landscape:right-auto sm:landscape:top-1/2 sm:landscape:w-[320px] sm:landscape:origin-left xl:landscape:left-16 xl:landscape:w-[380px]">
+            <div className="sm:landscape:-translate-y-1/2">
               <h2 className="heading-3">{s.title}</h2>
               <p className="title-2 mt-4">{s.text}</p>
               {i === stops.length - 1 && <a href="#foglalas" className="btn button-md mt-6">Szobát kérek</a>}
@@ -91,5 +94,5 @@ export default function Stage() {
   const { mode } = useMode();
   if (mode === "3d") return <Deep />;
   if (mode === "2d") return <Flat />;
-  return <section id="top" className="flex min-h-svh items-end px-4 pb-10 sm:items-center sm:px-10 sm:pb-0 xl:px-16"><div><Intro /></div></section>;
+  return <section id="top" className="flex min-h-svh items-end px-4 pb-10 sm:px-10 sm:landscape:items-center sm:landscape:pb-0 xl:px-16"><div><Intro /></div></section>;
 }
