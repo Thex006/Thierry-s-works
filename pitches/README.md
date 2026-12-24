@@ -9,6 +9,6 @@ Unofficial website concepts by Kitebright Studio, one folder per company. Each i
 
 Every demo must: say it is unofficial, send `X-Robots-Tag: noindex` (see `vercel.json`), use only facts from public sources, have a 3D/2D switch that drops to 2D on slow devices, and look clearly different from the others.
 
-`lib/mode.tsx` and `components/Motion.tsx` are the shared parts to copy into a new demo.
+`lib/mode.tsx`, `components/Pace.tsx` and `components/Motion.tsx` are the shared parts to copy into a new demo. `Pace.tsx` prepares shaders and textures before the first frame, lowers the resolution on slow graphics cards, and asks for 2D last. Aim for 60fps on an Intel UHD 620 laptop.
 
 Run one: `cd pitches/<folder> && npm install && npm run build && npm start`
