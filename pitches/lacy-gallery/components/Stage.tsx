@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowDown, Phone } from "@phosphor-icons/react";
-import { FRAMES, shop, stops, type FrameId } from "@/lib/content";
+import { shop, stops } from "@/lib/content";
 import { useMode } from "@/lib/mode";
 import { STEPS, clamp01, rest, stage } from "@/lib/stage";
 
@@ -22,23 +22,15 @@ function Intro() {
   );
 }
 
-const WALL: [FrameId, string][] = [
-  ["swept", "right-[5%] top-[12%] w-[43%] sm:right-[21%] sm:w-[19%]"],
-  ["mirror", "hidden sm:block right-[2%] top-[10%] w-[17%]"],
-  ["wreath", "left-[8%] top-[36%] w-[34%] sm:right-[3%] sm:top-[33%] sm:w-[15%]"],
-  ["rococo", "hidden sm:block right-[20%] top-[60%] w-[19%]"],
-  ["moorish", "left-[7%] top-[11%] w-[34%] sm:left-auto sm:right-[4%] sm:top-[62%] sm:w-[13%]"],
-];
-
 function Flat() {
   return (
     <>
-      <section id="top" className="relative flex min-h-svh items-end overflow-hidden px-4 pb-12 pt-24 sm:items-center sm:px-10 sm:pb-24 lg:px-16">
-        <div aria-hidden>
-          {WALL.map(([id, c]) => (
-            <img key={id} src={`/frames/${id}.webp`} alt="" width={FRAMES[id].w} height={FRAMES[id].h} className={`hang ${c}`} />
-          ))}
-        </div>
+      <section id="top" className="relative flex min-h-svh items-end overflow-hidden px-4 pb-10 pt-24 sm:px-10 sm:landscape:items-center sm:landscape:pb-24 lg:px-16">
+        <picture>
+          <source media="(min-width: 640px) and (orientation: landscape)" srcSet="/shop/wall.webp" width={2320} height={1000} />
+          <img src="/shop/wall-tall.webp" alt="Antique frames from the shop hung on a yellow wall" width={900} height={1500} fetchPriority="high" className="absolute inset-0 size-full object-cover object-top sm:landscape:object-[42%_50%] xl:landscape:object-[64%_50%]" />
+        </picture>
+        <div aria-hidden className="shade" />
         <div className="relative"><Intro /></div>
       </section>
       <section aria-label="About the stock" className="grid gap-px bg-ink sm:grid-cols-2 lg:grid-cols-4">
@@ -88,13 +80,14 @@ function Deep() {
   }, []);
 
   return (
-    <section id="top" ref={root} aria-label="A walk through the frames" className="relative" style={{ height: `${(STEPS + 1) * 105}svh` }}>
+    <section id="top" ref={root} aria-label="A walk along a wall of antique frames" className="relative" style={{ height: `${(STEPS + 1) * 105}svh` }}>
       <div className="sticky top-0 h-svh overflow-hidden">
         <div aria-hidden className={`absolute inset-0 transition-opacity duration-1000 ease-settle ${ready ? "opacity-100" : "opacity-0"}`}>
           <Scene active={active} onReady={onReady} onSlow={fallback} />
         </div>
-        <div data-stop={0} className="absolute inset-x-4 bottom-10 sm:inset-x-10 sm:bottom-auto sm:top-1/2 lg:inset-x-16">
-          <div className="sm:-translate-y-1/2"><Intro /></div>
+        <div data-stop={0} aria-hidden className="shade" />
+        <div data-stop={0} className="absolute inset-x-4 bottom-10 sm:inset-x-10 sm:landscape:bottom-auto sm:landscape:top-1/2 lg:inset-x-16">
+          <div className="sm:landscape:-translate-y-1/2"><Intro /></div>
         </div>
         {stops.map((s, i) => (
           <div key={s.title} data-stop={i + 1} style={{ opacity: 0 }} className="plaque absolute inset-x-4 bottom-6 p-6 sm:inset-x-auto sm:bottom-12 sm:left-10 sm:w-[340px] lg:left-16">
@@ -102,7 +95,7 @@ function Deep() {
             <p className="body-3 mt-3">{s.text}</p>
           </div>
         ))}
-        <p data-stop={0} aria-hidden className="caption-2 absolute bottom-10 left-10 hidden lg:left-16 items-center gap-2 sm:flex">Scroll to walk through <ArrowDown size={16} weight="bold" /></p>
+        <p data-stop={0} aria-hidden className="caption-2 absolute bottom-10 left-10 hidden items-center gap-2 sm:landscape:flex lg:left-16">Scroll to walk along the wall <ArrowDown size={16} weight="bold" /></p>
       </div>
     </section>
   );

@@ -56,9 +56,8 @@ p, li, dd { text-wrap: pretty; }
   .rail { scrollbar-width: thin; scrollbar-color: var(--color-ink) transparent; scroll-snap-type: x proximity; }
   .rail > * { scroll-snap-align: center; }
 
-  /* 2D hero: real frames hung flat on the wall */
-  .hang { position: absolute; filter: drop-shadow(0 14px 14px #5a330066); transition: transform .9s var(--ease-settle); }
-  .hang:hover { transform: rotate(-1.5deg) scale(1.03); }
+  .shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(236,176,48,.82), rgba(236,176,48,.45) 28%, rgba(236,176,48,0) 48%); }
+  @media (max-width: 639px), (orientation: portrait) { .shade { background: linear-gradient(0deg, rgba(236,176,48,.96) 26%, rgba(236,176,48,.6) 42%, rgba(236,176,48,0) 56%); } }
 }
 
 @media (prefers-reduced-motion: reduce) {
