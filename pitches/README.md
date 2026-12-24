@@ -10,6 +10,7 @@ Unofficial website concepts by Kitebright Studio, one folder per company. Each i
 | `petra-hotel` | 3014 | Walk through a lantern lit canyon to your room (Hungarian) |
 | `daubner-cukraszda` | 3015 | Cut a Dobos cake, then find the right cake for your guests (Hungarian) |
 | `mali-kerekpar` | 3016 | Take a fatbike brake apart, then find your bike and frame size (Hungarian) |
+| `framesmith` | 3017 | Take a picture frame apart, then try mouldings, mounts and walls on your own picture |
 
 Every demo must: say it is unofficial, send `X-Robots-Tag: noindex` (see `vercel.json`), use only facts from public sources, have a 3D/2D switch that refreshes the page into the chosen version and drops to 2D on slow devices, and look clearly different from the others.
 
