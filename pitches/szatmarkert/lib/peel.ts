@@ -12,8 +12,8 @@ export type Fit = { R: number; ax: number; ay: number; pitch: number; strips: nu
 /** Sizes everything for one window: apple radius and place, turns of peel, pixels of page per turn. */
 export function fit(w: number, h: number, page: number): Fit {
   const phone = w < 700;
-  const R = phone ? Math.min(w * 0.17, h * 0.13) : Math.min(h * 0.235, w * 0.125);
-  const ax = phone ? w - R * 0.72 : w / 2, ay = phone ? h * 0.66 : h * 0.53;
+  const R = phone ? Math.min(w * 0.17, h * 0.13) : Math.min(h * 0.27, w * 0.15);
+  const ax = phone ? w - R * 0.72 : w * 0.73, ay = phone ? h * 0.66 : h * 0.56;
   const range = Math.max(1, page - h);
   const turns = Math.max(5, Math.min(11, Math.round((range + ay) / (R * 3.5) + 0.7)));
   const pitch = (range + ay) / (turns - 0.7);

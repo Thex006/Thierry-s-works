@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, EnvelopeSimple, Minus, Plus, X } from "@phosphor-icons/react";
+import { ArrowRight, EnvelopeSimple, Minus, Plus } from "@phosphor-icons/react";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { TRUCK, kinds, mail, months, tonnes, type Kind } from "@/lib/apples";
@@ -10,29 +10,15 @@ import { ModeSwitch, useMode } from "@/lib/mode";
 const Scene = dynamic(() => import("./Scene"), { ssr: false });
 const Flat = dynamic(() => import("./Flat"), { ssr: false });
 
-const links = [["#kertek", "Kertek"], ["#fajtak", "Fajták"], ["#hutohaz", "Hűtőház"], ["#gyumolcsle", "Gyümölcslé"], ["#ajanlat", "Ajánlatkérés"], ["#kapcsolat", "Kapcsolat"]] as const;
+const links = [["#kertek", "Kertek"], ["#fajtak", "Fajták"], ["#hutohaz", "Hűtőház"], ["#gyumolcsle", "Gyümölcslé"], ["#kapcsolat", "Kapcsolat"]] as const;
 
-/** The round fruit sticker under the apple. It is the logo, and it opens into the menu. */
-function Sticker() {
-  const [open, setOpen] = useState(false), box = useRef<HTMLDivElement>(null), knob = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    if (!open) return;
-    const key = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); knob.current?.focus(); } };
-    const away = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
-    addEventListener("keydown", key); addEventListener("pointerdown", away);
-    return () => { removeEventListener("keydown", key); removeEventListener("pointerdown", away); };
-  }, [open]);
+function Header() {
   return (
-    <div ref={box} className="sticker" data-open={open || undefined}>
-      <nav id="menu" className="disc" aria-label="Főmenü" inert={!open}>
-        <p className="heading-4">Szatmárkert</p>
-        <ul>{links.map(([to, name]) => <li key={to}><a className="title-2" href={to} onClick={() => setOpen(false)}>{name}</a></li>)}</ul>
-        <ModeSwitch />
-      </nav>
-      <button ref={knob} type="button" className="knob" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
-        {open ? <><X weight="bold" size={22} /><span className="sr-only">Menü bezárása</span></> : <><strong>Szatmár&shy;kert</strong><span>Menü</span></>}
-      </button>
-    </div>
+    <header className="bar">
+      <a className="logo" href="#main">Szatmárkert</a>
+      <nav aria-label="Főmenü">{links.map(([to, name]) => <a key={to} className="body-3" href={to}>{name}</a>)}</nav>
+      <div className="bar-end"><ModeSwitch /><a className="btn button-md" href="#ajanlat">Ajánlatot kérek</a></div>
+    </header>
   );
 }
 
@@ -81,17 +67,18 @@ export default function Page() {
   useEffect(() => { document.documentElement.style.setProperty("--ground", now.ground); }, [now]);
   return (
     <>
+      <Header />
       <div className="stage" data-ready={ready || undefined} aria-hidden="true">
         {mode === "3d" && <Scene kind={kind} onReady={onReady} onSlow={fallback} />}
         {mode === "2d" && <Flat kind={kind} onReady={onReady} />}
       </div>
       <Handle />
       <main id="main" className="stem">
-        <section className="hero-a"><h1 className="display">Szatmári alma</h1></section>
-        <section className="hero-b">
-          <p className="heading-1">a mindennapok jutalma</p>
+        <section className="hero">
+          <h1 className="display">Szatmári alma, a&nbsp;mindennapok jutalma</h1>
           <p className="lead">Negyven termelő gyümölcse Szatmárból, egy szövetkezetben hűtve, válogatva és csomagolva.</p>
           <p><a className="btn button-md" href="#ajanlat">Ajánlatot kérek <ArrowRight weight="bold" size={20} /></a></p>
+          <p className="caption-4">Nem hivatalos bemutató</p>
         </section>
 
         <section id="kertek">
@@ -147,8 +134,6 @@ export default function Page() {
           <p className="body-6 small-print">Nem hivatalos bemutató. A Kitebright Studio készítette, a Szatmárkert nem rendelte meg. <a className="plain" href="/about-this-demo/">A bemutatóról</a></p>
         </section>
       </main>
-      <div className="corner"><ModeSwitch /><p className="caption-4">Nem hivatalos bemutató</p></div>
-      <Sticker />
     </>
   );
 }
