@@ -52,6 +52,8 @@ p, li, dd { text-wrap: pretty; }
   .mode-switch button[aria-pressed="true"] { background: var(--color-cocoa); color: #fff; }
   .mode-switch button:hover:not([aria-pressed="true"]) { background: #ffffff99; }
   /* keeps the dark text readable over the cloth */
+  /* Chrome's own translation makes the headline longer; keep it off the cake. */
+  @media (min-width: 640px) and (orientation: landscape) { html.translated-ltr .display { font-size: 3.25rem; } }
   .shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(250,205,214,.88), rgba(250,205,214,.55) 28%, rgba(250,205,214,0) 50%); }
   @media (max-width: 639px), (orientation: portrait) { .shade { background: linear-gradient(0deg, rgba(250,205,214,.96) 26%, rgba(250,205,214,.6) 44%, rgba(250,205,214,0) 58%); } }
   .mode-note { position: fixed; right: 16px; top: 88px; width: max-content; max-width: 240px; background: var(--color-cocoa); color: #fff; border-radius: 16px; padding: 8px 16px; opacity: 0; translate: 0 -8px; pointer-events: none; transition: opacity .5s var(--ease-settle), translate .5s var(--ease-settle); }
