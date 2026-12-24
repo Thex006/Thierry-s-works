@@ -62,7 +62,7 @@ function useMats() {
   }, [side, cast, slab, slabN, slabR]);
 }
 type Mats = ReturnType<typeof useMats>;
-const pose = { t: -1 };
+const pose = { t: -1, moved: true };
 
 function Wheel({ m }: { m: Mats }) {
   const g = useMemo(() => ({ tyre: tyre(), rim: rim(), dots: dots(), spokes: spokes(), hub: hub(), disc: disc(), lock: lock(), block: block(), at: blocks() }), []);
@@ -100,7 +100,7 @@ function Caliper({ m }: { m: Mats }) {
   useFrame(() => {
     const t = Math.max(0, pose.t), u = Math.round(smooth((t - 1.15) / 0.75) * (1 - smooth((t - 3.05) / 0.7)) * 1000) / 1000, squeeze = smooth((t - 0.45) / 0.3) * (1 - smooth((t - 1.1) / 0.2));
     if (u + squeeze === last.current) return;
-    last.current = u + squeeze;
+    last.current = u + squeeze; pose.moved = true;
     const o = r.current, z = (k: string, v: number) => { const e = o[k]; if (e) e.position.z = v; };
     root.current!.position.set(0, 0.7 + u * 0.95, DISC_Z + u * 0.5);
     z("a", u * 0.62); z("b", -u * 0.62); z("pa", 0.05 - squeeze * 0.03 + u * 0.16); z("pb", -0.05 + squeeze * 0.03 - u * 0.16);
@@ -164,9 +164,9 @@ function Workshop({ m }: { m: Mats }) {
     scene.traverse((o) => { const x = o as THREE.Mesh; if (x.isMesh) { const flat = x.material === m.floor || x.material === m.under; x.castShadow = !flat; x.receiveShadow = true; } });
     return () => { scene.environment = scene.background = null; };
   }, [sky, back, scene, m]);
-  // The wheel turns slowly, so its shadow only needs a new drawing every third frame.
+  // A turning wheel keeps the same shadow, so it is only drawn again while the brake moves.
   useLayoutEffect(() => { gl.shadowMap.autoUpdate = false; }, [gl]);
-  useFrame(() => { gl.shadowMap.needsUpdate = n.current++ % 3 === 0; });
+  useFrame(() => { if (n.current++ < 5 || pose.moved) { gl.shadowMap.needsUpdate = true; pose.moved = false; } });
   return (
     <group>
       <mesh receiveShadow material={m.floor} rotation={[-Math.PI / 2, 0, 0]} position={[0, -3.726, 0]}><planeGeometry args={[FLOOR, FLOOR]} /></mesh>

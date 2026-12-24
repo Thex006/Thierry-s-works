@@ -37,7 +37,7 @@ export default function Page() {
         </section>
 
         <section className="py-24 lg:py-40">
-          <div className={wrap}><Tagline className="heading-1 max-w-[1180px]" text="Három évesen egy tizennégy colossal kezded. Aztán megkapod az első váltóst, a montit, és egyszer csak a karbon Phoenixen ülsz." /></div>
+          <div className={wrap}><Tagline className="heading-1 max-w-[1180px]" text="Három évesen egy 14 colos bringával kezded. Aztán megkapod az első váltóst, a montit, és egyszer csak a karbon Phoenixen ülsz." /></div>
         </section>
 
         <section id="bringak" className="py-24 lg:py-32">
