@@ -174,7 +174,8 @@ function Journey({ colour, onReady }: Pick<Props, "colour" | "onReady">) {
 
     // the scanner's own picture
     const look = p > 0.1 && p < 0.725, full = p > 0.326 && p < 0.725;
-    set.u.uOn.value = part(p, 0.13, 0.2); set.u.uLine.value = p < 0.634 ? -1 : part(p, 0.634, 0.715) * 1.02 - 0.01; set.over.visible = full; set.real.visible = !full || p > 0.634;
+    set.u.uOn.value = part(p, 0.13, 0.2); set.u.uLine.value = p < 0.634 ? -1 : part(p, 0.634, 0.715) * 1.02 - 0.01; set.over.visible = full || !warmed; // once while hidden, so the first X-ray does not stutter
+    set.real.visible = !full || p > 0.634;
     if (look || !warmed) {
       gl.getDrawingBufferSize(set.u.uSize.value); const { x: w, y: h } = set.u.uSize.value;
       if (set.film.width !== w || set.film.height !== h) set.film.setSize(w, h);
