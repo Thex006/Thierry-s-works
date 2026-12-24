@@ -12,9 +12,14 @@ Unofficial website concepts by Kitebright Studio, one folder per company. Each i
 | `mali-kerekpar` | 3016 | Take a fatbike brake apart, then find your bike and frame size (Hungarian) |
 | `framesmith` | 3017 | Take a picture frame apart, then try mouldings, mounts and walls on your own picture |
 | `cipo-pekseg` | 3018 | Ride down a rack of scanned loaves in a tiled bakery, then plan how much to order (Hungarian) |
+| `mark-nicholas-design` | 3019 | A pencil drawing turns into a finished kitchen, then pick the finishes, look around and check if an island fits |
 
 Every demo must: say it is unofficial, send `X-Robots-Tag: noindex` (see `vercel.json`), use only facts from public sources, have a 3D/2D switch that refreshes the page into the chosen version and drops to 2D on slow devices, and look clearly different from the others.
 
 `lib/mode.tsx`, `components/Pace.tsx` and `components/Motion.tsx` are the shared parts to copy into a new demo. `Pace.tsx` prepares shaders and textures before the first frame, lowers the resolution on slow graphics cards, and asks for 2D last. Aim for 60fps on an Intel UHD 620 laptop.
+
+`mark-nicholas-design` has no live 3D scene. Its kitchen is modelled in Blender and rendered ahead of time: 31 frames for the scroll (`public/film`), a 150 degree picture for each mix of finishes (`public/look`, drawn by `lib/room.ts`) and flat views of the same (`public/flat`). All 48 mixes were recoloured from one picture.
+
+Don't start a new demo with long renders. Use real photos and a light live 3D scene.
 
 Run one: `cd pitches/<folder> && npm install && npm run build && npm start`
