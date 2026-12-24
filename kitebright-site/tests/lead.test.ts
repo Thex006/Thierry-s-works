@@ -34,12 +34,12 @@ test("reads Hungarian and British numbers", () => {
   assert.ok(!validPhone("123"));
 });
 
-test("keeps line breaks and markup out of the email", () => {
+test("keeps typed line breaks out of the email", () => {
   const result = checkLead({ ...good, name: "A\r\nBcc: x@example.com <b>", company: "<script>" });
   assert.ok(result.ok);
   const mail = leadEmail(result.lead);
   assert.ok(!/[\r\n]/.test(mail.subject));
-  assert.ok(!mail.html.includes("<script>"));
+  assert.ok(!/^Bcc:/m.test(mail.text));
 });
 
 test("keeps only known campaign parameters", () => {

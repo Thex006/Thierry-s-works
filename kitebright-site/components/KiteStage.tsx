@@ -83,11 +83,14 @@ export function KiteStage({ hero, tagline }: { hero: ReactNode; tagline: string 
     });
     observer.observe(stage);
     window.addEventListener("resize", measure);
+    const heroSize = new ResizeObserver(measure);
+    heroSize.observe(heroRef.current!);
     document.fonts.ready.then(measure);
     return () => {
       visible = false;
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", measure);
+      heroSize.disconnect();
       observer.disconnect();
     };
   }, []);

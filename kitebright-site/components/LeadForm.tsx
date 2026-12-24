@@ -1,7 +1,7 @@
 "use client";
 
 import { EnvelopeSimpleIcon, PhoneIcon, VideoCameraIcon } from "@phosphor-icons/react";
-import { useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import type { Copy } from "@/lib/copy";
 import type { Lang } from "@/lib/lang";
 import { checkLead, METHODS, readCampaign, TIMES, validPhone, type Field, type Method } from "@/lib/lead";
@@ -38,6 +38,15 @@ export function LeadForm({ copy, lang }: { copy: Copy["form"]; lang: Lang }) {
   const [values, setValues] = useState<Values>({ name: "", email: "", phone: "", company: "" });
   const [errors, setErrors] = useState<Field[]>([]);
   const [status, setStatus] = useState<Status>("idle");
+  const thanks = useRef<HTMLDivElement>(null);
+
+  // The thank you card is shorter than the form, so on a phone it would end up above the screen.
+  useEffect(() => {
+    if (status !== "done") return;
+    thanks.current?.focus({ preventScroll: true });
+    thanks.current?.scrollIntoView({ block: "center", behavior: "instant" });
+  }, [status]);
+
   const phoneNeeded = method !== "email";
   const target = method === "phone" ? values.phone : values.email;
 
@@ -80,7 +89,7 @@ export function LeadForm({ copy, lang }: { copy: Copy["form"]; lang: Lang }) {
 
   if (status === "done") {
     return (
-      <div className="rounded-3xl bg-night p-6 text-white sm:p-8" role="status">
+      <div ref={thanks} tabIndex={-1} className="rounded-3xl bg-night p-6 text-white outline-none sm:p-8" role="status">
         <KiteMark className="lift h-40 w-auto text-mist" />
         <p className="heading-3 mt-6">{copy.doneTitle}</p>
         <p className="lead mt-3 text-mist">{copy.done[method]}</p>
