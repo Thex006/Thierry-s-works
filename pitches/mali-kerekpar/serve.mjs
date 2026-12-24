@@ -25,6 +25,6 @@ http.createServer((req, res) => {
   fs.createReadStream(file).pipe(res);
 }).listen(port, "0.0.0.0", () => {
   const ips = Object.values(os.networkInterfaces()).flat().filter((i) => i && i.family === "IPv4" && !i.internal).map((i) => i.address);
-  console.log(`Daubner Cukrászda demo running on http://localhost:${port}`);
+  console.log(`Mali demo running on http://localhost:${port}`);
   for (const ip of ips) console.log(`On your phone (same Wi-Fi): http://${ip}:${port}`);
 });

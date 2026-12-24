@@ -5,6 +5,7 @@
   --color-ink: #12232e;
   --color-signal: #c93418;
   --color-brass: #e0b04c;
+  --color-bench: #183044;
   --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
 }
 html { background: var(--color-steel); color: var(--color-ink); font-family: var(--font-op), system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
@@ -15,7 +16,7 @@ p, li, dd { text-wrap: pretty; }
 ::selection { background: var(--color-signal); color: #fff; }
 
 @layer components {
-  .display { @apply text-4xl lg:text-5xl xl:text-6xl; font-weight: 800; letter-spacing: -0.035em; }
+  .display { @apply text-4xl lg:text-5xl xl:text-[3.5rem] xl:leading-none; font-weight: 800; letter-spacing: -0.035em; }
   .heading-1 { @apply text-4xl sm:text-6xl; font-weight: 800; letter-spacing: -0.035em; }
   .heading-2 { @apply text-4xl sm:text-5xl; font-weight: 800; letter-spacing: -0.03em; }
   .heading-3 { @apply text-4xl; font-weight: 800; letter-spacing: -0.025em; }
@@ -40,7 +41,7 @@ p, li, dd { text-wrap: pretty; }
   .bar { background: #fff; border-radius: 999px; }
 
   /* a key tag */
-  .tag { @apply inline-flex items-center gap-3 rounded-full py-2 pl-3 pr-5; background: var(--color-brass); }
+  .tag { @apply inline-flex items-center gap-3 rounded-full py-2 pl-3 pr-5; background: var(--color-brass); color: var(--color-ink); }
   .tag::before, .job-hole { content: ""; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 99px; background: var(--color-steel); color: var(--color-ink); }
   .job { @apply inline-flex items-center gap-3 rounded-full py-3 pl-4 pr-6; background: #22394a; color: #fff; transition: background-color .3s var(--ease-settle), color .3s var(--ease-settle), transform .5s var(--ease-settle); }
   .job:hover { transform: translateY(-2px); background: #2d4a5f; }
@@ -48,16 +49,20 @@ p, li, dd { text-wrap: pretty; }
   .job-hole { background: var(--color-ink); }
   .job[aria-pressed="true"] .job-hole { background: #fff; }
 
-  .mode-switch { display: inline-flex; background: var(--color-ink); padding: 4px; border-radius: 999px; }
-  .mode-switch button { padding: 4px 14px; min-height: 32px; border-radius: 999px; color: #fff; transition: background-color .3s var(--ease-settle), color .3s var(--ease-settle); }
+  .mode-switch { display: inline-flex; background: #fff; padding: 4px; border-radius: 999px; }
+  .mode-switch button { padding: 4px 14px; min-height: 32px; border-radius: 999px; color: var(--color-ink); transition: background-color .3s var(--ease-settle), color .3s var(--ease-settle); }
   .mode-switch button[aria-pressed="true"] { background: var(--color-brass); color: var(--color-ink); }
   .mode-note { position: absolute; right: 0; top: calc(100% + 8px); width: max-content; max-width: 240px; background: #fff; border-radius: 16px; padding: 8px 16px; opacity: 0; translate: 0 -8px; pointer-events: none; transition: opacity .5s var(--ease-settle), translate .5s var(--ease-settle); }
   .mode-note.is-on { opacity: 1; translate: 0 0; }
 
+  /* keeps white text readable on the bench */
+  .shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(10,24,36,.82), rgba(10,24,36,.5) 32%, transparent 56%); }
+  @media (max-width: 639px), (orientation: portrait) { .shade { background: linear-gradient(0deg, rgba(10,24,36,.94) 28%, rgba(10,24,36,.55) 46%, transparent 62%); } }
+
   .slider { width: 100%; height: 48px; appearance: none; background: transparent; cursor: grab; }
-  .slider::-webkit-slider-runnable-track { height: 12px; border-radius: 99px; background: var(--color-ink); }
+  .slider::-webkit-slider-runnable-track { height: 12px; border-radius: 99px; background: #fff; }
   .slider::-webkit-slider-thumb { appearance: none; width: 48px; height: 48px; margin-top: -18px; border-radius: 99px; background: var(--color-signal); border: 14px solid var(--color-brass); }
-  .slider::-moz-range-track { height: 12px; border-radius: 99px; background: var(--color-ink); }
+  .slider::-moz-range-track { height: 12px; border-radius: 99px; background: #fff; }
   .slider::-moz-range-thumb { width: 20px; height: 20px; border-radius: 99px; background: var(--color-signal); border: 14px solid var(--color-brass); }
 
   .street { display: flex; align-items: flex-end; gap: 16px; overflow-x: auto; padding: 24px 40px 0; scrollbar-width: none; }

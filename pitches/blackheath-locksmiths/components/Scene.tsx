@@ -1,28 +1,41 @@
 "use client";
 
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
+import { Suspense, useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { HDRLoader } from "three/examples/jsm/loaders/HDRLoader.js";
+import { toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { DRIVER, EDGE, LEN, OUT, PINS, TIP, TOP, edge, pinY, smooth } from "@/lib/lock";
 import { rest, stage } from "@/lib/stage";
 import { Pace, Warm } from "./Pace";
 
 const L = 2.3; // half the length of the barrel
-const metal = (color: string, roughness: number) => new THREE.MeshStandardMaterial({ color, metalness: 1, roughness, envMapIntensity: 1.15 });
+const BENCH = -2.05; // the bench, behind the lock: we look straight down on it
+/** Tells the light when the lock has moved, so shadows are only drawn again when they change. */
+const pose = { moved: true };
 
-function mats() {
-  return {
-    brass: metal("#c78a26", 0.26),
-    brassCut: metal("#d9a445", 0.36),
-    brassDark: metal("#6e4f1d", 0.6),
-    steel: metal("#8f9aa1", 0.28),
-    steelCut: metal("#a9b3b9", 0.38),
-    steelDark: metal("#454d52", 0.6),
-    nickel: metal("#d5d9da", 0.2),
-    copper: metal("#b8683c", 0.28),
-    spring: metal("#8d979c", 0.25),
-  };
+const TEX = ["bench", "bench-n", "bench-r", "brush-n", "brush-r", "mill-n", "walnut"].map((n) => `/tex/${n}.webp`);
+
+function useMats() {
+  const t = useLoader(THREE.TextureLoader, TEX);
+  return useMemo(() => {
+    const [bench, benchN, benchR, brushN, brushR, millN, wood] = t;
+    for (const x of t) { x.wrapS = x.wrapT = THREE.RepeatWrapping; x.anisotropy = 8; }
+    bench.colorSpace = wood.colorSpace = THREE.SRGBColorSpace;
+    for (const x of [bench, benchN, benchR]) { x.repeat.set(4, 4); x.rotation = 0.06; }
+    for (const x of [brushN, brushR]) x.repeat.set(0.3, 0.55);
+    millN.repeat.set(0.3, 0.76); wood.repeat.set(0.16, 0.16);
+    const metal = (color: string, roughness: number, n: number, map = brushN) => new THREE.MeshStandardMaterial({
+      color, metalness: 1, roughness, roughnessMap: brushR, normalMap: map, normalScale: new THREE.Vector2(n, n),
+    });
+    return {
+      brass: metal("#dab077", 0.5, 0.3), brassCut: metal("#e4c08c", 0.56, 0.32, millN), brassDark: metal("#5a482c", 0.9, 0.3),
+      steel: metal("#bcbec0", 0.5, 0.26), steelCut: metal("#d2d4d6", 0.58, 0.3, millN), steelDark: metal("#434446", 0.9, 0.3),
+      nickel: metal("#dcdbd7", 0.42, 0.24), pin: metal("#cf9f68", 0.42, 0.25), driver: metal("#c9c8c4", 0.4, 0.25), spring: metal("#b9b7b2", 0.4, 0),
+      bench: new THREE.MeshStandardMaterial({ map: bench, normalMap: benchN, roughnessMap: benchR, color: "#c3d0da", roughness: 1.1, metalness: 0.1, envMapIntensity: 0.75 }),
+      wood: new THREE.MeshStandardMaterial({ map: wood, roughness: 0.62, color: "#d8c8b8" }),
+    };
+  }, [t]);
 }
 
 const rect = (s: THREE.Shape | THREE.Path, x0: number, y0: number, x1: number, y1: number) => {
@@ -55,6 +68,13 @@ function along(s: THREE.Shape, len: number) {
 
 const BACK = 0.3; // depth of the milled window
 const W = 0.2; // half width of a pin chamber
+
+/** The wooden cradle, drawn in (z, y): a deep step for the round barrel and a high one for the pin stack. */
+function blockShape() {
+  const s = new THREE.Shape();
+  s.moveTo(BENCH + 0.04, -1.75); s.lineTo(-1.46, -1.75); s.lineTo(-1.46, 1.5); s.lineTo(-0.82, 1.5); s.lineTo(-0.82, 3.05); s.lineTo(BENCH + 0.04, 3.05); s.closePath();
+  return s;
+}
 
 function geos() {
   // Housing, back half: a euro style body with the barrel bore removed.
@@ -95,36 +115,42 @@ function geos() {
   const key = extrude(k, 0.13, 0.025, 72); key.translate(0, 0, -0.065);
   const groove = new THREE.Shape(); rect(groove, x0, -0.36, TIP - 0.35, -0.24);
   const g2 = extrude(groove, 0.15, 0); g2.translate(0, 0, -0.075);
-  // Pins, turned with chamfered ends
-  const pin = (len: number, r: number, point: number) => new THREE.LatheGeometry([
-    new THREE.Vector2(0, 0), new THREE.Vector2(0.05, 0), new THREE.Vector2(r, point), new THREE.Vector2(r, len - 0.03), new THREE.Vector2(r - 0.03, len), new THREE.Vector2(0, len),
-  ], 40);
-  const helix = new THREE.CatmullRomCurve3(Array.from({ length: 141 }, (_, i) => {
-    const a = (i / 140) * Math.PI * 14;
-    return new THREE.Vector3(Math.cos(a) * 0.12, i / 140, Math.sin(a) * 0.12);
+  // Pins, turned with crisp chamfers
+  const pin = (len: number, r: number, point: number) => toCreasedNormals(new THREE.LatheGeometry([
+    [0, 0], [0.045, 0], [0.06, 0.012], [r - 0.008, point - 0.01], [r, point + 0.01], [r, len - 0.035], [r - 0.03, len], [0, len],
+  ].map(([x, y]) => new THREE.Vector2(x, y)), 40), 0.5);
+  const helix = new THREE.CatmullRomCurve3(Array.from({ length: 193 }, (_, i) => {
+    const a = (i / 192) * Math.PI * 16;
+    return new THREE.Vector3(Math.cos(a) * 0.125, i / 192, Math.sin(a) * 0.125);
   }));
   const cam = new THREE.Shape();
   cam.absarc(0, 0, 0.62, Math.PI * 0.15, Math.PI * 0.85, true); cam.lineTo(-0.34, 1.75); cam.absarc(0, 1.75, 0.34, Math.PI, 0, true); cam.closePath();
   return {
     housing, face, barrel, barrelFace, key, groove: g2, cam: extrude(cam, 0.16, 0.02),
-    keyPins: LEN.map((l) => pin(l, 0.168, 0.13)), driver: pin(DRIVER, 0.168, 0.03), spring: new THREE.TubeGeometry(helix, 200, 0.022, 8),
-    collar: new THREE.TorusGeometry(1.2, 0.2, 24, 96),
+    keyPins: LEN.map((l) => pin(l, 0.168, 0.13)), driver: pin(DRIVER, 0.168, 0.03), spring: new THREE.TubeGeometry(helix, 220, 0.027, 8),
+    chamber: new THREE.CylinderGeometry(W, W, 1, 28, 1, true, Math.PI / 2, Math.PI),
+    rim: new THREE.TorusGeometry(0.98, 0.036, 12, 72),
+    block: extrude(blockShape(), 4.1, 0.04, 6),
   };
 }
 
-function Lock() {
-  const g = useMemo(geos, []);
-  const m = useMemo(mats, []);
+type Mats = ReturnType<typeof useMats>;
+type Geos = ReturnType<typeof geos>;
+
+function Lock({ m, g }: { m: Mats; g: Geos }) {
   const turn = useRef<THREE.Group>(null);
   const key = useRef<THREE.Group>(null);
   const kp = useRef<(THREE.Mesh | null)[]>([]);
   const dp = useRef<(THREE.Mesh | null)[]>([]);
   const sp = useRef<(THREE.Mesh | null)[]>([]);
   const cur = useRef(-1);
+  const drawn = useRef(-1);
   useFrame((_, dt) => {
     const goal = rest(stage.p);
     cur.current = cur.current < 0 ? goal : cur.current + (goal - cur.current) * (1 - Math.exp(-Math.min(dt, 0.1) * 7));
     const t = cur.current;
+    if (Math.abs(t - drawn.current) < 0.0004) return;
+    drawn.current = t; pose.moved = true;
     // Key slides in between stop 1 and 3, then the barrel turns.
     const inn = t < 1 ? smooth(t) * 0.22 : 0.22 + 0.78 * smooth((t - 1) / 1.85);
     const d = OUT * (1 - inn);
@@ -139,37 +165,98 @@ function Lock() {
     });
     if (turn.current) turn.current.rotation.x = smooth((t - 3.05) / 0.85) * 1.15;
   });
+  const cast = { castShadow: true, receiveShadow: true };
   return (
-    <group scale={[-1, 1, 1]}>
-      <mesh geometry={g.housing} material={m.steel} />
-      <mesh geometry={g.face} material={m.steelCut} position={[0, 0, -BACK]} />
-      <mesh material={m.steelDark} position={[0, (TOP + 1.02) / 2, -BACK - 0.001]}><planeGeometry args={[L * 2 - 0.1, TOP - 1.02]} /></mesh>
+    <>
+      <mesh {...cast} geometry={g.block} material={m.wood} rotation={[0, -Math.PI / 2, 0]} scale={[1, 1, 1]} position={[2.05, 0, 0]} />
+      <mesh {...cast} geometry={g.housing} material={m.steel} />
+      <mesh {...cast} geometry={g.face} material={[m.steelCut, m.steel]} position={[0, 0, -BACK]} />
+      <mesh receiveShadow material={m.steelDark} position={[0, (TOP + 1.02) / 2, -BACK - 0.001]}><planeGeometry args={[L * 2 - 0.1, TOP - 1.02]} /></mesh>
       {PINS.map((x, i) => (
         <group key={x} position={[x, 0, -0.1]}>
-          <mesh ref={(e) => { dp.current[i] = e; }} geometry={g.driver} material={m.steel} />
-          <mesh ref={(e) => { sp.current[i] = e; }} geometry={g.spring} material={m.spring} />
+          <mesh receiveShadow geometry={g.chamber} material={m.steelDark} position={[0, (TOP + 1) / 2, 0]} scale={[1, TOP - 1, 1]} />
+          <mesh {...cast} ref={(e) => { dp.current[i] = e; }} geometry={g.driver} material={m.driver} />
+          <mesh {...cast} ref={(e) => { sp.current[i] = e; }} geometry={g.spring} material={m.spring} />
         </group>
       ))}
       <group ref={turn}>
-        <mesh geometry={g.barrel} material={m.brass} />
-        <mesh geometry={g.barrelFace} material={m.brassCut} position={[0, 0, -BACK]} />
-        <mesh material={m.brassDark} position={[0, 0, -BACK + 0.001]}><planeGeometry args={[L * 2 - 0.02, 1.88]} /></mesh>
-        {PINS.map((x, i) => <mesh key={x} ref={(e) => { kp.current[i] = e; }} geometry={g.keyPins[i]} material={m.copper} position={[x, 0, -0.1]} />)}
-        <group ref={key} position={[OUT, 0, -0.1]}>
-          <mesh geometry={g.key} material={m.nickel} />
-          <mesh geometry={g.groove} material={m.steelDark} />
-        </group>
-        <mesh geometry={g.cam} material={m.steel} rotation={[0, Math.PI / 2, 0]} position={[L + 0.02, 0, 0]} />
-        <mesh material={m.steelDark} rotation={[0, 0, Math.PI / 2]} position={[L + 0.24, 0, 0]}><cylinderGeometry args={[0.3, 0.3, 0.16, 6]} /></mesh>
+        <mesh {...cast} geometry={g.barrel} material={m.brass} />
+        <mesh {...cast} geometry={g.barrelFace} material={[m.brassCut, m.brass]} position={[0, 0, -BACK]} />
+        <mesh receiveShadow material={m.brassDark} position={[0, 0, -BACK + 0.001]}><planeGeometry args={[L * 2 - 0.02, 1.88]} /></mesh>
+        {PINS.map((x, i) => <mesh key={x} {...cast} ref={(e) => { kp.current[i] = e; }} geometry={g.keyPins[i]} material={m.pin} position={[x, 0, -0.1]} />)}
+        <group ref={key} position={[OUT, 0, -0.1]}><Key m={m} g={g} /></group>
+        <mesh {...cast} geometry={g.cam} material={m.steel} rotation={[0, Math.PI / 2, 0]} position={[L + 0.02, 0, 0]} />
+        <mesh {...cast} material={m.steelDark} rotation={[0, 0, Math.PI / 2]} position={[L + 0.24, 0, 0]}><cylinderGeometry args={[0.3, 0.3, 0.16, 6]} /></mesh>
       </group>
-    </group>
+    </>
+  );
+}
+
+function Key({ m, g }: { m: Mats; g: Geos }) {
+  return (
+    <>
+      <mesh castShadow receiveShadow geometry={g.key} material={[m.nickel, m.brass]} />
+      <mesh geometry={g.groove} material={m.steelDark} />
+      <mesh receiveShadow geometry={g.rim} material={m.nickel} position={[-L - 1.6, -0.15, 0]} scale={[1, 1, 2.1]} />
+    </>
+  );
+}
+
+/** Loose parts on the bench: spare springs and driver pins, and a key that was cut before. */
+const SPARE: [number, number, number][] = [[3.75, 2.2, 0.5], [4.7, 2.75, 1.75], [0.5, -3.0, -0.25]];
+const COILS: [number, number, number][] = [[3.3, 3.1, 0.9], [-0.9, -2.75, 2.2], [2.5, -3.35, 0.7]];
+
+/** The dark a heavy thing leaves around itself where it touches the bench. */
+function useContact() {
+  return useMemo(() => {
+    const c = document.createElement("canvas"); c.width = 256; c.height = 256;
+    const x = c.getContext("2d")!;
+    x.filter = "blur(17px)"; x.fillStyle = "rgba(2,8,14,.95)"; x.fillRect(52, 52, 152, 152);
+    return new THREE.CanvasTexture(c);
+  }, []);
+}
+
+function Bench({ m, g }: { m: Mats; g: Geos }) {
+  const { scene, gl } = useThree();
+  const sky = useLoader(HDRLoader, "/tex/shop.hdr");
+  const lamp = useRef<THREE.DirectionalLight>(null);
+  const n = useRef(0), contact = useContact();
+  useLayoutEffect(() => {
+    sky.mapping = THREE.EquirectangularReflectionMapping;
+    scene.environment = sky; scene.environmentIntensity = 0.8; scene.environmentRotation.set(1.25, 0.5, 0);
+    gl.shadowMap.autoUpdate = false;
+    const l = lamp.current!; scene.add(l.target);
+    return () => { scene.environment = null; scene.remove(l.target); };
+  }, [sky, scene, gl]);
+  useFrame(() => { if (n.current++ < 5 || pose.moved) { gl.shadowMap.needsUpdate = true; pose.moved = false; } });
+  return (
+    <>
+      <mesh material={m.bench} position={[0, 0, BENCH]} receiveShadow><planeGeometry args={[56, 56]} /></mesh>
+      <mesh position={[0, 0.65, BENCH + 0.004]}><planeGeometry args={[7.6, 8.6]} /><meshBasicMaterial map={contact} transparent depthWrite={false} toneMapped={false} /></mesh>
+      {SPARE.map(([x, y, a]) => <mesh key={x} castShadow receiveShadow geometry={g.driver} material={m.driver} position={[x, y, BENCH + 0.17]} rotation={[0, 0, a]} />)}
+      {COILS.map(([x, y, a]) => <mesh key={x} castShadow geometry={g.spring} material={m.spring} position={[x, y, BENCH + 0.15]} rotation={[0, 0, a]} scale={[1, 1.15, 1]} />)}
+      <group position={[8.3, -3.0, BENCH + 0.09]} rotation={[0, 0, 2.62]} scale={0.98}><Key m={m} g={g} /></group>
+      <directionalLight ref={lamp} castShadow position={[-7, 9, 13]} intensity={2.7} color="#fff1de" shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.012} shadow-radius={3.5}
+        shadow-camera-left={-10} shadow-camera-right={10} shadow-camera-top={7} shadow-camera-bottom={-7} shadow-camera-near={4} shadow-camera-far={34} />
+    </>
+  );
+}
+
+function Model() {
+  const m = useMats();
+  const g = useMemo(geos, []);
+  return (
+    <>
+      <group scale={[-1, 1, 1]}><Lock m={m} g={g} /></group>
+      <Bench m={m} g={g} />
+    </>
   );
 }
 
 type Shot = { pos: [number, number, number]; at: [number, number, number]; sx: number; sy: number };
 /** The lock is mirrored so the key arrives from the right, clear of the copy on the left. */
 const SHOTS: Shot[] = [
-  { pos: [5.2, 2.6, 10.2], at: [0.9, 0.5, 0], sx: -0.19, sy: 0.18 },
+  { pos: [5.2, 2.6, 10.2], at: [0.9, 0.5, 0], sx: -0.205, sy: 0.18 },
   { pos: [1.9, 1.5, 8.8], at: [0.4, 0.7, 0], sx: -0.18, sy: 0.16 },
   { pos: [-1.2, 1.6, 7.2], at: [0.2, 0.75, 0], sx: -0.19, sy: 0.16 },
   { pos: [0, 1.1, 6.6], at: [0.1, 0.85, 0], sx: -0.19, sy: 0.16 },
@@ -209,49 +296,20 @@ function Rig() {
   return null;
 }
 
-function Env() {
-  const { gl, scene } = useThree();
-  useEffect(() => {
-    const pm = new THREE.PMREMGenerator(gl);
-    const rt = pm.fromScene(new RoomEnvironment(), 0.03);
-    scene.environment = rt.texture;
-    return () => { scene.environment = null; rt.dispose(); pm.dispose(); };
-  }, [gl, scene]);
-  return null;
-}
-
-/** A soft shadow drawn once, so the graphics card does not have to work it out every frame. */
-function useShadow() {
-  return useMemo(() => {
-    const c = document.createElement("canvas");
-    c.width = c.height = 128;
-    const x = c.getContext("2d")!;
-    const g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
-    for (let i = 0; i <= 12; i++) g.addColorStop(i / 12, `rgba(34,52,61,${(0.5 * (0.5 + 0.5 * Math.cos((Math.PI * i) / 12)) ** 1.4).toFixed(3)})`);
-    x.fillStyle = g; x.fillRect(0, 0, 128, 128);
-    return new THREE.CanvasTexture(c);
-  }, []);
-}
-function Shadow({ size }: { size: [number, number] }) {
-  const map = useShadow();
-  return <mesh rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={size} /><meshBasicMaterial map={map} transparent depthWrite={false} toneMapped={false} /></mesh>;
-}
-
 export default function Scene({ active, onReady, onSlow }: { active: boolean; onReady: () => void; onSlow: () => void }) {
   const [warm, setWarm] = useState(false);
   const [dpr, setDpr] = useState(1);
   const done = useCallback(() => { setWarm(true); setTimeout(onReady, 120); }, [onReady]);
   return (
-    <Canvas frameloop={warm && active ? "always" : "never"} dpr={dpr} gl={{ antialias: true, powerPreference: "high-performance" }} camera={{ position: [5.2, 2.6, 10.2], fov: 38, near: 0.1, far: 60 }}
-      onCreated={({ gl }) => { gl.toneMapping = THREE.NeutralToneMapping; gl.toneMappingExposure = 0.92; }}>
-      <Env />
-      <directionalLight position={[-4, 6, 6]} intensity={2.2} color="#fff6e8" />
-      <directionalLight position={[6, 2, 4]} intensity={0.8} color="#cfe4f2" />
-      <Lock />
-      <group position={[0, -2.1, 0]}><Shadow size={[7.6, 4.6]} /></group>
-      <Rig />
-      <Pace onSlow={onSlow} dpr={dpr} setDpr={setDpr} />
-      <Warm onReady={done} setDpr={setDpr} />
+    <Canvas shadows={{ type: THREE.PCFShadowMap }} frameloop={warm && active ? "always" : "never"} dpr={dpr} gl={{ antialias: true, powerPreference: "high-performance" }} camera={{ position: [5.2, 2.6, 10.2], fov: 38, near: 0.1, far: 60 }}
+      onCreated={({ gl }) => { gl.toneMapping = THREE.NeutralToneMapping; gl.toneMappingExposure = 1; }}>
+      <color attach="background" args={["#1d3346"]} />
+      <Suspense fallback={null}>
+        <Rig />
+        <Model />
+        <Pace onSlow={onSlow} dpr={dpr} setDpr={setDpr} />
+        <Warm onReady={done} setDpr={setDpr} />
+      </Suspense>
     </Canvas>
   );
 }
