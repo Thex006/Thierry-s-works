@@ -16,7 +16,7 @@ Unofficial website concepts by Kitebright Studio, one folder per company. Each i
 | `orrin-vale-kitchens` | 3020 | The same kitchen site under a made-up brand, as an example for the Kitebright website. Not a pitch, so it has no real company in it |
 | `sinai-and-sons` | 3021 | Four scanned antiques on a marble shelf in front of a real William Morris textile. Drag to turn each one, then get a list of photos to send |
 | `husseys-butchers` | 3022 | A long sheet of pink butcher's paper seen from above, real photos cut out and scanned vegetables that roll in, a roast planner and live opening hours |
-| `moshi-moshi` | 3023 | The page moves sideways like a sushi belt: linen curtain, steel belt, menu at the bottom, take plates off the belt and the bill adds up, booking email |
+| `moshi-moshi` | 3023 | A normal scrolling page: menu on top, 3D sushi belt with a linen curtain as the hero, plate prices on the wooden counter that carries on down the page, Cornish boats, booking email, find us |
 | `dream-xian` | 3024 | One screen, your seat at a round table: a red lacquer turntable with real plate photos that you spin, and a paper order sheet on the side that is the menu bar, the bill and the booking email |
 | `szatmarkert` | 3025 | Hungarian. A scanned apple hangs from its own peel down the middle of the page and is peeled as you scroll, with the words on both sides like leaves on a stem. The menu is a round fruit sticker, and picking a variety changes the apple. 3D geometry in `lib/peel.ts` |
 

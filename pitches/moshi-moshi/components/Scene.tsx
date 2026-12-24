@@ -4,14 +4,14 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { ORDER } from "@/lib/content";
-import { smooth, stage } from "@/lib/stage";
+import { VIEW, smooth, stage } from "@/lib/stage";
 import { MAX, getTray, onWish, take, useTray } from "@/lib/tray";
 import { Pace, Warm } from "./Pace";
 import { Belt, CLOTH, Curtain, Dish, Frame, Light, TILT, useDishes } from "./Set";
 
 const GAP = 2.05, SPAN = ORDER.length * GAP, FOV = 15;
 /** What the camera shows: height and width in decimetres, and how high up the screen the belt sits. */
-const frame = (w: number, h: number) => { const a = w / h, tall = Math.max(5.3, 3.9 / a); return { tall, across: tall * a, wide: a > 1.15, foot: 0.3, dist: tall / 2 / Math.tan((FOV * Math.PI) / 360) }; };
+const frame = (w: number, h: number) => { const a = w / h, tall = Math.max(VIEW.tall, VIEW.across / a); return { tall, across: tall * a, wide: a > 1.15, foot: VIEW.foot, dist: tall / 2 / Math.tan((FOV * Math.PI) / 360) }; };
 const useFrameSize = () => { const { size } = useThree(); return useMemo(() => frame(size.width, size.height), [size]); };
 
 function Rig() {

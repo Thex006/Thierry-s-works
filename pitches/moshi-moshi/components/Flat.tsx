@@ -2,32 +2,34 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import { ORDER, plates } from "@/lib/content";
-import { STEPS, smooth, stage } from "@/lib/stage";
+import { VIEW, smooth, stage } from "@/lib/stage";
 import { MAX, getTray, onWish, take, useTray } from "@/lib/tray";
 
 const GAP = 2.05, SPAN = ORDER.length * GAP;
 /** Pixels in a decimetre, the same as in 3D. */
-const unit = () => Math.min(innerHeight / 5.3, innerWidth / 3.9);
+let box = { w: 1, h: 1 };
+const unit = () => Math.min(box.h / VIEW.tall, box.w / VIEW.across);
 type Slot = { taken: boolean; fly: number; x: number; from: number };
 
 /** The belt drawn with pictures taken from the 3D scene. */
-export default function Flat() {
-  const box = useRef<HTMLDivElement>(null), cloth = useRef<HTMLDivElement>(null), slats = useRef<HTMLDivElement>(null), refs = useRef<(HTMLButtonElement | null)[]>([]), pile = useRef<(HTMLImageElement | null)[]>([]);
+export default function Flat({ active }: { active: boolean }) {
+  const root = useRef<HTMLDivElement>(null), slats = useRef<HTMLDivElement>(null), refs = useRef<(HTMLButtonElement | null)[]>([]), pile = useRef<(HTMLImageElement | null)[]>([]);
   const slots = useRef<Slot[]>(ORDER.map(() => ({ taken: false, fly: -1, x: 0, from: 0 }))), tray = useTray();
-  const spot = (n: number) => { const u = unit(), wide = innerWidth / innerHeight > 1.15; return [innerWidth / u / 2 - (wide ? 1.55 : 1.05) - Math.floor(n / 12) * 1.66, -(wide ? 1.52 : 1.98) * 0.485 + (n % 12) * 0.066]; };
+  const spot = (n: number) => { const u = unit(), wide = box.w / box.h > 1.15; return [box.w / u / 2 - (wide ? 1.55 : 1.05) - Math.floor(n / 12) * 1.66, -(wide ? 1.52 : 1.98) * 0.485 + (n % 12) * 0.066]; };
   const grab = useCallback((i: number) => {
     const s = slots.current[i]; if (s.taken || getTray().length >= MAX) return false;
     s.taken = true; s.fly = 0; s.from = s.x; take(ORDER[i]); return true;
   }, []);
   useEffect(() => onWish((c) => {
-    let best = -1, far = innerWidth / unit() / 2 + 0.2;
+    let best = -1, far = box.w / unit() / 2 + 0.2;
     slots.current.forEach((s, i) => { if (ORDER[i] === c && !s.taken && Math.abs(s.x) < far) { far = Math.abs(s.x); best = i; } });
     return best >= 0 && grab(best);
   }), [grab]);
   useEffect(() => {
+    if (!active) return;
+    const size = () => { box = { w: root.current!.clientWidth, h: root.current!.clientHeight }; }; size(); addEventListener("resize", size);
     let last = performance.now(), raf = requestAnimationFrame(function tick(t) {
-      const dt = Math.min(0.05, (t - last) / 1000), u = unit(), half = innerWidth / u / 2; last = t;
-      cloth.current!.style.transform = `translate3d(${-stage.p * STEPS * 100}vw,0,0)`;
+      const dt = Math.min(0.05, (t - last) / 1000), u = unit(), half = box.w / u / 2; last = t;
       slats.current!.style.transform = `translate3d(${((((stage.run % 0.6) + 0.6) % 0.6) - 0.6) * u}px,0,0)`;
       let flying = 0;
       slots.current.forEach((s, i) => {
@@ -46,13 +48,13 @@ export default function Flat() {
       const shown = getTray().length - flying; pile.current.forEach((g, n) => { if (!g) return; const [x, y] = spot(n); g.style.visibility = n < shown ? "visible" : "hidden"; g.style.transform = `translate3d(${x * u}px,${-y * u}px,0)`; });
       raf = requestAnimationFrame(tick);
     });
-    return () => cancelAnimationFrame(raf);
-  }, []);
+    return () => { cancelAnimationFrame(raf); removeEventListener("resize", size); };
+  }, [active]);
   return (
-    <div ref={box} className="flat" aria-hidden>
+    <div ref={root} className="flat" aria-hidden>
       <div className="slats"><div ref={slats} /></div>
       <img src="/pics/frame.webp" alt="" width={2380} height={782} className="frame" />
-      <div ref={cloth} className="linen"><i /><i /></div>
+      <div className="linen" />
       {ORDER.map((c, i) => (
         <button key={i} type="button" tabIndex={-1} className="dish" ref={(b) => { refs.current[i] = b; }} onClick={() => grab(i)}><img src={`/pics/empty-${plates[c].key}.webp`} alt="" width={480} height={296} /><img src={`/pics/${plates[c].key}.webp`} alt="" width={480} height={296} /></button>
       ))}

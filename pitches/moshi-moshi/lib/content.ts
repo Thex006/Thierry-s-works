@@ -21,10 +21,8 @@ export const ORDER = [3, 0, 5, 2, 1, 4, 0, 3, 2, 5, 1, 0, 4, 3, 1, 2];
 export const money = (v: number) => `£${v.toFixed(2)}`;
 
 export const sections = [
-  { id: "belt", label: "The belt" },
-  { id: "plates", label: "Plate prices" },
-  { id: "fish", label: "The fish" },
-  { id: "seat", label: "Book a seat" },
+  { id: "plates", label: "Plates and prices" },
+  { id: "fish", label: "Our fish" },
   { id: "find", label: "Find us" },
 ];
 

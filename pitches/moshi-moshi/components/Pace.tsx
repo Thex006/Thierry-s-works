@@ -19,7 +19,7 @@ export function Warm({ onReady, setDpr }: { onReady: () => void; setDpr: (d: num
   useEffect(() => {
     let live = true;
     (async () => {
-      setDpr(Math.min(devicePixelRatio, isIntegrated(gl) ? 1.25 : 1.75));
+      setDpr(Math.min(devicePixelRatio, isIntegrated(gl) ? 1.5 : 2));
       const maps = new Set<THREE.Texture>();
       scene.traverse((o) => {
         const m = (o as THREE.Mesh).material as THREE.Material | undefined;
