@@ -107,7 +107,12 @@ export default function Journey({ trip, damask, fronts }: { trip: Trip; damask: 
     })().catch(() => {});
     return () => { live = false; };
   }, [gl, damask, fronts, u]);
-  useEffect(() => { if (!kit || !all.current) return; let live = true; all.current.visible = true; gl.compileAsync(scene, camera).catch(() => {}).then(() => { if (live) trip.ready = true; }); return () => { live = false; }; }, [kit, gl, scene, camera, trip]);
+  useEffect(() => { if (!kit || !all.current) return; let live = true; all.current.visible = true; gl.compileAsync(scene, camera).catch(() => {}).then(() => {
+      if (!live || !all.current || !room.current) return;
+      // draw everything once and at once draw the normal view over it, so the graphics card has it all before the walk starts
+      all.current.visible = room.current.visible = true; gl.render(scene, camera); all.current.visible = false; gl.render(scene, camera);
+      trip.ready = true;
+    }); return () => { live = false; }; }, [kit, gl, scene, camera, trip]);
 
   useFrame(({ clock, size }) => {
     if (!kit || !all.current) return;
@@ -126,8 +131,8 @@ export default function Journey({ trip, damask, fronts }: { trip: Trip; damask: 
   return (
     <group ref={all} matrixAutoUpdate={false} visible={false}>
       <group ref={room}>
-        {kit.wall.map((w, i) => <mesh key={i} geometry={w.g} material={w.m} />)}
-        <mesh geometry={kit.frames} material={kit.gold} renderOrder={20} />
+        {kit.wall.map((w, i) => <mesh key={i} geometry={w.g} material={w.m} frustumCulled={false} />)}
+        <mesh geometry={kit.frames} material={kit.gold} renderOrder={20} frustumCulled={false} />
       </group>
       <mesh ref={hole} renderOrder={9} position-z={0.003}><planeGeometry args={[1, OPEN]} /><meshBasicMaterial colorWrite={false} depthWrite={false} transparent stencilWrite stencilRef={1} stencilZPass={THREE.ReplaceStencilOp} /></mesh>
       {kit.parts.map((p) => <mesh key={p.order} geometry={p.g} material={p.m} renderOrder={p.order} frustumCulled={false} />)}
