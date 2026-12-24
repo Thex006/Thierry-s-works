@@ -19,6 +19,7 @@ Unofficial website concepts by Kitebright Studio, one folder per company. Each i
 | `moshi-moshi` | 3023 | A normal scrolling page: menu on top, 3D sushi belt with a linen curtain as the hero, plate prices on the wooden counter that carries on down the page, Cornish boats, booking email, find us |
 | `dream-xian` | 3024 | Normal scrolling page: menu on top, a red lacquer turntable you can spin as the hero, a paper order sheet where you tick dishes and the bill adds up into a booking email, the chef, find us. The first version, one fixed screen with no scrolling, is in commit 9f79c01f |
 | `szatmarkert` | 3025 | Hungarian. Normal scrolling page: menu on top, words on the left, one big scanned apple on the right that peels itself in a single ribbon as you scroll, orchard photos running behind it, variety picker that recolours apple and page, quote by the tonne and lorry |
+| `babaklinika` | 3026 | Hungarian. A doll and teddy hospital. A scanned teddy bear lies on a blue gingham cloth, press it where it hurts and it gets a plaster, and the patient chart (kórlap) writes the repair email. Real light baked into the points once, so there are no live lights |
 
 Every demo must: say it is unofficial, send `X-Robots-Tag: noindex` (see `vercel.json`), use only facts from public sources, have a 3D/2D switch that refreshes the page into the chosen version and drops to 2D on slow devices, and look clearly different from the others.
 
