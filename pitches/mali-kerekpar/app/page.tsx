@@ -13,7 +13,7 @@ export default function Page() {
   return (
     <>
       <SmoothScroll />
-      <header className="fixed inset-x-0 top-0 z-50 bg-ink/85 backdrop-blur-md">
+      <header className="fixed inset-x-0 top-0 z-50 bg-ink/95">
         <div className={`${wrap} flex h-16 items-center justify-between`}>
           <a href="#top" className="logo">MALI</a>
           <div className="flex items-center gap-8">

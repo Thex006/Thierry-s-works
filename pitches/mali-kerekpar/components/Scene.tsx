@@ -156,16 +156,19 @@ function Rig() {
 }
 /** A real workshop, photographed all round, lights the scene and stands out of focus behind it. */
 function Workshop({ m }: { m: Mats }) {
-  const sky = useLoader(HDRLoader, "/tex/workshop.hdr"), { scene, gl } = useThree(), root = useRef<THREE.Group>(null);
+  const sky = useLoader(HDRLoader, "/tex/workshop.hdr"), back = useLoader(THREE.TextureLoader, "/tex/back.webp"), { scene, gl } = useThree(), n = useRef(0);
   useLayoutEffect(() => {
-    sky.mapping = THREE.EquirectangularReflectionMapping;
-    scene.environment = scene.background = sky; scene.backgroundBlurriness = 0.32; scene.backgroundIntensity = 0.075; scene.environmentIntensity = 0.6;
+    sky.mapping = back.mapping = THREE.EquirectangularReflectionMapping; back.colorSpace = THREE.SRGBColorSpace;
+    scene.environment = sky; scene.background = back; scene.backgroundIntensity = 0.09; scene.environmentIntensity = 0.6;
     scene.environmentRotation.set(0, 2.2, 0); scene.backgroundRotation.set(0, 2.2, 0);
     scene.traverse((o) => { const x = o as THREE.Mesh; if (x.isMesh) { const flat = x.material === m.floor || x.material === m.under; x.castShadow = !flat; x.receiveShadow = true; } });
     return () => { scene.environment = scene.background = null; };
-  }, [sky, scene, gl, m]);
+  }, [sky, back, scene, m]);
+  // The wheel turns slowly, so its shadow only needs a new drawing every third frame.
+  useLayoutEffect(() => { gl.shadowMap.autoUpdate = false; }, [gl]);
+  useFrame(() => { gl.shadowMap.needsUpdate = n.current++ % 3 === 0; });
   return (
-    <group ref={root}>
+    <group>
       <mesh receiveShadow material={m.floor} rotation={[-Math.PI / 2, 0, 0]} position={[0, -3.726, 0]}><planeGeometry args={[FLOOR, FLOOR]} /></mesh>
       <mesh material={m.under} rotation={[-Math.PI / 2, 0, 0]} position={[0, -3.72, 0]} renderOrder={1}><planeGeometry args={[4.6, 2.2]} /></mesh>
       <directionalLight castShadow position={[-6, 11, 8]} intensity={3.4} color="#fff4e6" shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.012} shadow-radius={3} shadow-camera-left={-6} shadow-camera-right={6} shadow-camera-top={6} shadow-camera-bottom={-6} shadow-camera-near={2} shadow-camera-far={26} />

@@ -42,7 +42,7 @@ export function blocks() {
 export function block() {
   const s = new THREE.Shape(), k = 0.38, c = 0.16;
   s.moveTo(-k + c, -k); s.lineTo(k - c, -k); s.quadraticCurveTo(k, -k, k, -k + c); s.lineTo(k, k - c); s.quadraticCurveTo(k, k, k - c, k); s.lineTo(-k + c, k); s.quadraticCurveTo(-k, k, -k, k - c); s.lineTo(-k, -k + c); s.quadraticCurveTo(-k, -k, -k + c, -k);
-  return new THREE.ExtrudeGeometry(s, { depth: 0.8, bevelEnabled: true, bevelSize: 0.12, bevelThickness: 0.2, bevelSegments: 2, curveSegments: 3 }).translate(0, 0, -0.5).rotateY(Math.PI / 2);
+  return new THREE.ExtrudeGeometry(s, { depth: 0.8, bevelEnabled: true, bevelSize: 0.12, bevelThickness: 0.2, bevelSegments: 1, curveSegments: 1 }).translate(0, 0, -0.5).rotateY(Math.PI / 2);
 }
 export const rim = () => turn([P(2.9, 0.4), P(2.93, 0.38), P(2.93, 0.33), P(2.8, 0.31), P(2.72, 0.2), P(2.66, 0.0), P(2.72, -0.2), P(2.8, -0.31), P(2.93, -0.33), P(2.93, -0.38), P(2.9, -0.4), P(2.78, -0.4), P(2.62, -0.28), P(2.54, -0.1), P(2.54, 0.1), P(2.62, 0.28), P(2.78, 0.4), P(2.9, 0.4)], 160);
 /** Oval windows in the rim: the bright rim strip behind, and the machined edge around each one. */
@@ -51,7 +51,7 @@ export function dots() {
   for (const side of [1, -1]) for (let i = 0; i < 32; i++) {
     const at = new THREE.Matrix4().makeRotationZ(((i + 0.5) / 32) * Math.PI * 2 + Math.PI / 2).multiply(new THREE.Matrix4().makeTranslation(0, 2.573, side * 0.19)).multiply(new THREE.Matrix4().makeRotationX(Math.PI / 2 + (side > 0 ? -0.418 : 0.418)));
     g.push(new THREE.CircleGeometry(0.1, 28).scale(1.4, 0.78, 1).applyMatrix4(at));
-    e.push(new THREE.TorusGeometry(0.102, 0.006, 8, 28).scale(1.4, 0.78, 1).applyMatrix4(at));
+    e.push(new THREE.TorusGeometry(0.102, 0.006, 5, 22).scale(1.4, 0.78, 1).applyMatrix4(at));
   }
   return { strip: mergeGeometries(g)!, edge: mergeGeometries(e)! };
 }
