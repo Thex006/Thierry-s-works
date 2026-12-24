@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@font-face { font-family: Poppins; font-weight: 400; font-display: swap; src: url(/fonts/poppins-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2013-2014, U+2018-201E, U+2026; }
+@font-face { font-family: Poppins; font-weight: 500; font-display: swap; src: url(/fonts/poppins-latin-500-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2013-2014, U+2018-201E, U+2026; }
+@font-face { font-family: Poppins; font-weight: 600; font-display: swap; src: url(/fonts/poppins-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2013-2014, U+2018-201E, U+2026; }
+@font-face { font-family: Poppins; font-weight: 400; font-display: swap; src: url(/fonts/poppins-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-024F; }
+@font-face { font-family: Poppins; font-weight: 500; font-display: swap; src: url(/fonts/poppins-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-024F; }
+@font-face { font-family: Poppins; font-weight: 600; font-display: swap; src: url(/fonts/poppins-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-024F; }
+
+/* Every colour is taken from the Kitebright logo. */
+@theme {
+  --font-sans: Poppins, system-ui, sans-serif;
+  --color-night: #191a36;
+  --color-dusk: #2a2050;
+  --color-straw: #ffe28a;
+  --color-sun: #ffc857;
+  --color-clay: #e07a52;
+  --color-brick: #c35f40;
+  --color-sky: #6ab0ff;
+  --color-mist: #c9c8dc;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html { background: var(--color-night); color: #fff; -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-sans); overflow-x: clip; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  a, button, input, label, summary { -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+}
+
+@layer components {
+  .heading-1 { font-size: 2.25rem; line-height: 2.5rem; font-weight: 600; letter-spacing: -0.03em; }
+  .heading-2 { font-size: 1.875rem; line-height: 2.25rem; font-weight: 600; letter-spacing: -0.025em; }
+  .heading-3 { font-size: 1.5rem; line-height: 2rem; font-weight: 600; letter-spacing: -0.015em; }
+  .heading-6 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; letter-spacing: -0.01em; }
+  .title-2 { font-size: 1.125rem; line-height: 1.75rem; font-weight: 500; }
+  .title-4 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
+  .body-3 { font-size: 1rem; line-height: 1.5rem; }
+  .body-6 { font-size: 0.875rem; line-height: 1.25rem; }
+  .lead { font-size: 1.125rem; line-height: 1.75rem; }
+  .button-md { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
+  @media (min-width: 1024px) {
+    .heading-1 { font-size: 3.75rem; line-height: 4rem; }
+    .heading-2 { font-size: 3rem; line-height: 3.25rem; }
+    .heading-3 { font-size: 2.25rem; line-height: 2.5rem; }
+  }
+
+  .wrap { width: 100%; max-width: 1376px; margin-inline: auto; padding-inline: 20px; }
+  @media (min-width: 768px) { .wrap { padding-inline: 48px; } }
+
+  .btn { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 8px; padding: 8px 24px; border-radius: 12px; transition: background-color 300ms var(--ease-out), color 300ms var(--ease-out), transform 300ms var(--ease-out); }
+  .btn:active { transform: scale(0.98); }
+  .btn-sun { background: var(--color-sun); color: var(--color-night); }
+  .btn-sun:hover { background: var(--color-straw); }
+  .btn-night { background: var(--color-night); color: #fff; }
+  .btn-night:hover { background: var(--color-dusk); }
+  .link { display: inline-block; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; transition: text-decoration-thickness 200ms var(--ease-out); }
+  .link:hover { text-decoration-thickness: 3px; }
+
+  .field { width: 100%; height: 48px; border-radius: 12px; background: #fff; color: var(--color-night); padding-inline: 16px; font-size: 1rem; border: 2px solid #fff; transition: border-color 200ms var(--ease-out); }
+  .field:hover { border-color: var(--color-sky); }
+  .field:focus { border-color: var(--color-sun); outline: 3px solid var(--color-sun); outline-offset: 0; }
+  .field[aria-invalid="true"] { border-color: var(--color-clay); }
+  .choice { position: relative; display: flex; min-height: 44px; flex: 1 1 auto; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; border: 2px solid #55557c; padding: 8px 12px; cursor: pointer; transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), border-color 200ms var(--ease-out); }
+  .choice:hover { border-color: #fff; }
+  .choice:has(:checked) { background: var(--color-straw); border-color: var(--color-straw); color: var(--color-night); }
+  .choice:has(:focus-visible) { outline: 3px solid var(--color-sun); outline-offset: 2px; }
+
+  /* The hero ground is the kite itself, seen from very close. */
+  .kite-body { transform: translate(60px, 250px) scale(9); }
+  @media (max-width: 1023px) { .kite-body { transform: translate(188px, 85px) scale(9); } }
+
+  .word { opacity: 0.22; transition: opacity 500ms var(--ease-out); }
+  .word[data-on] { opacity: 1; }
+
+  .rise { transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); }
+  .js .rise:not([data-in]) { opacity: 0; transform: translateY(32px); }
+
+  /* Each work panel slides over the last with a cut edge, like the next sail. */
+  .sail-l { clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%); }
+  .sail-r { clip-path: polygon(0 0, 100% var(--cut), 100% 100%, 0 100%); }
+  .sail-l, .sail-r { --cut: 5vw; margin-top: calc(-1 * var(--cut)); padding-top: var(--cut); }
+
+  .fold { transform-style: preserve-3d; transition: transform 900ms var(--ease-out); }
+  .fold > .half { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 900ms var(--ease-out); }
+
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  details .plus { transition: transform 300ms var(--ease-out); }
+  details[open] .plus { transform: rotate(45deg); }
+
+  .lift { animation: lift 900ms var(--ease-out) both; }
+  @keyframes lift { from { transform: translateY(120px) rotate(14deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  .enter { animation: enter 800ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 90ms); }
+  @keyframes enter { from { transform: translateY(24px); } to { transform: none; } }
+}
