@@ -15,7 +15,7 @@ function Intro() {
   return (
     <>
       <h1 className="display">The shop is closing.<br />The locksmith is not.</h1>
-      <p className="title-2 mt-6 max-w-[460px]">Blackheath Locksmiths is going mobile. Locks, doors, gates and safes, from the same company since 1999.</p>
+      <p className="title-2 mt-6 max-w-[460px] sm:max-w-[330px] lg:max-w-[380px] xl:max-w-[460px]">Blackheath Locksmiths is going mobile. Locks, doors, gates and safes, from the same company since 1999.</p>
       <a href={biz.tel} className="btn button-lg mt-8"><Phone size={22} weight="fill" />Call {biz.phone}</a>
     </>
   );
@@ -72,7 +72,7 @@ function Deep() {
         </div>
         <div data-stop={0} className="absolute inset-x-4 bottom-8 sm:inset-x-10 sm:bottom-auto sm:top-1/2 xl:inset-x-16"><div className="sm:-translate-y-1/2"><Intro /></div></div>
         {stops.map((s, i) => (
-          <div key={s.tag} data-stop={i + 1} style={{ opacity: 0 }} className="absolute inset-x-4 bottom-8 sm:inset-x-auto sm:bottom-auto sm:left-10 sm:top-1/2 sm:w-[360px] xl:left-16">
+          <div key={s.tag} data-stop={i + 1} style={{ opacity: 0 }} className="absolute inset-x-4 bottom-8 sm:inset-x-auto sm:bottom-auto sm:left-10 sm:top-1/2 sm:w-[290px] lg:w-[330px] xl:left-16 xl:w-[360px]">
             <div className="sm:-translate-y-1/2">
               <p className="tag body-4">{s.tag}</p>
               <h2 className="heading-3 mt-6">{s.title}</h2>

@@ -15,7 +15,7 @@ p, li, dd { text-wrap: pretty; }
 ::selection { background: var(--color-signal); color: #fff; }
 
 @layer components {
-  .display { @apply text-4xl sm:text-5xl xl:text-6xl; font-weight: 800; letter-spacing: -0.035em; }
+  .display { @apply text-4xl lg:text-5xl xl:text-6xl; font-weight: 800; letter-spacing: -0.035em; }
   .heading-1 { @apply text-4xl sm:text-6xl; font-weight: 800; letter-spacing: -0.035em; }
   .heading-2 { @apply text-4xl sm:text-5xl; font-weight: 800; letter-spacing: -0.03em; }
   .heading-3 { @apply text-4xl; font-weight: 800; letter-spacing: -0.025em; }

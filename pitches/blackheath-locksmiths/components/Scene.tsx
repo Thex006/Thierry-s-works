@@ -1,25 +1,25 @@
 "use client";
 
-import { ContactShadows } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { DRIVER, EDGE, LEN, OUT, PINS, TIP, TOP, edge, pinY, smooth } from "@/lib/lock";
 import { rest, stage } from "@/lib/stage";
+import { Pace, Warm } from "./Pace";
 
 const L = 2.3; // half the length of the barrel
-const metal = (color: string, roughness: number, extra = {}) => new THREE.MeshPhysicalMaterial({ color, metalness: 1, roughness, envMapIntensity: 1.15, ...extra });
+const metal = (color: string, roughness: number) => new THREE.MeshStandardMaterial({ color, metalness: 1, roughness, envMapIntensity: 1.15 });
 
 function mats() {
   return {
-    brass: metal("#c78a26", 0.26, { clearcoat: 0.25, clearcoatRoughness: 0.35 }),
+    brass: metal("#c78a26", 0.26),
     brassCut: metal("#d9a445", 0.36),
     brassDark: metal("#6e4f1d", 0.6),
     steel: metal("#8f9aa1", 0.28),
     steelCut: metal("#a9b3b9", 0.38),
     steelDark: metal("#454d52", 0.6),
-    nickel: metal("#d5d9da", 0.2, { clearcoat: 0.4 }),
+    nickel: metal("#d5d9da", 0.2),
     copper: metal("#b8683c", 0.28),
     spring: metal("#8d979c", 0.25),
   };
@@ -196,11 +196,13 @@ function Rig() {
     const asp = size.width / size.height;
     const narrow = asp < 1;
     if (narrow) { A.x -= T.x * 0.7; T.x *= 0.3; }
-    A.sub(T).multiplyScalar(narrow ? 1.0 + (1 - asp) * 1.9 : asp < 1.5 ? 1.15 : 1).add(T);
+    // Small laptops and tablets: step back and move the lock clear of the copy.
+    const tight = narrow ? 0 : THREE.MathUtils.clamp((1240 - size.width) / 300, 0, 1);
+    A.sub(T).multiplyScalar(narrow ? 1.0 + (1 - asp) * 1.9 : Math.max(asp < 1.5 ? 1.15 : 1, 1 + tight * 0.42)).add(T);
     A.x += s.current.x * 0.5; A.y += s.current.y * 0.3;
     cam.position.copy(A);
     cam.lookAt(T);
-    const sx = narrow ? 0 : a.sx + (b.sx - a.sx) * f;
+    const sx = narrow ? 0 : a.sx + (b.sx - a.sx) * f - tight * 0.075;
     const sy = narrow ? a.sy + (b.sy - a.sy) * f : 0;
     cam.setViewOffset(size.width, size.height, sx * size.width, sy * size.height, size.width, size.height);
   });
@@ -218,35 +220,38 @@ function Env() {
   return null;
 }
 
-/** Reports a sustained low frame rate so the page can drop to 2D. */
-function Watch({ onSlow, onReady }: { onSlow: () => void; onReady: () => void }) {
-  const s = useRef({ t: 0, n: 0, warm: 0, bad: 0, gap: false, up: false });
-  useFrame((_, dt) => {
-    const w = s.current;
-    if (!w.up) { w.up = true; onReady(); }
-    // One long gap is a tab switch. Two in a row is a slow device.
-    const gap = dt > 1;
-    if (gap && !w.gap) { w.gap = true; return; }
-    w.gap = gap;
-    w.warm += dt;
-    if (w.warm < 2.5) return;
-    w.t += dt; w.n++;
-    if (w.t >= 1.5) { w.bad = w.n / w.t < 22 ? w.bad + 1 : 0; w.t = w.n = 0; if (w.bad >= 2) onSlow(); }
-  });
-  return null;
+/** A soft shadow drawn once, so the graphics card does not have to work it out every frame. */
+function useShadow() {
+  return useMemo(() => {
+    const c = document.createElement("canvas");
+    c.width = c.height = 128;
+    const x = c.getContext("2d")!;
+    const g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+    for (let i = 0; i <= 12; i++) g.addColorStop(i / 12, `rgba(34,52,61,${(0.5 * (0.5 + 0.5 * Math.cos((Math.PI * i) / 12)) ** 1.4).toFixed(3)})`);
+    x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+    return new THREE.CanvasTexture(c);
+  }, []);
+}
+function Shadow({ size }: { size: [number, number] }) {
+  const map = useShadow();
+  return <mesh rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={size} /><meshBasicMaterial map={map} transparent depthWrite={false} toneMapped={false} /></mesh>;
 }
 
 export default function Scene({ active, onReady, onSlow }: { active: boolean; onReady: () => void; onSlow: () => void }) {
+  const [warm, setWarm] = useState(false);
+  const [dpr, setDpr] = useState(1);
+  const done = useCallback(() => { setWarm(true); setTimeout(onReady, 120); }, [onReady]);
   return (
-    <Canvas frameloop={active ? "always" : "never"} dpr={[1, 1.75]} gl={{ antialias: true, powerPreference: "high-performance" }} camera={{ position: [5.2, 2.6, 10.2], fov: 38, near: 0.1, far: 60 }}
+    <Canvas frameloop={warm && active ? "always" : "never"} dpr={dpr} gl={{ antialias: true, powerPreference: "high-performance" }} camera={{ position: [5.2, 2.6, 10.2], fov: 38, near: 0.1, far: 60 }}
       onCreated={({ gl }) => { gl.toneMapping = THREE.NeutralToneMapping; gl.toneMappingExposure = 0.92; }}>
       <Env />
       <directionalLight position={[-4, 6, 6]} intensity={2.2} color="#fff6e8" />
       <directionalLight position={[6, 2, 4]} intensity={0.8} color="#cfe4f2" />
       <Lock />
-      <ContactShadows position={[0, -2.1, 0]} opacity={0.4} scale={18} blur={2.6} far={5} resolution={512} color={"#22343d"} frames={active ? Infinity : 1} />
+      <group position={[0, -2.1, 0]}><Shadow size={[7.6, 4.6]} /></group>
       <Rig />
-      <Watch onSlow={onSlow} onReady={onReady} />
+      <Pace onSlow={onSlow} dpr={dpr} setDpr={setDpr} />
+      <Warm onReady={done} setDpr={setDpr} />
     </Canvas>
   );
 }

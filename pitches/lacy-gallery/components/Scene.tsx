@@ -2,11 +2,12 @@
 
 import { useTexture } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Suspense, useEffect, useMemo, useRef } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { FRAMES, type FrameId } from "@/lib/content";
 import { STEPS, rest, stage } from "@/lib/stage";
+import { Pace, Warm } from "./Pace";
 
 const YELLOW = "#f2bc3b";
 const GAP = 4.2;
@@ -40,8 +41,8 @@ const AROUND: Put[] = [
   { id: "ivory", pos: [-2.5, 0.8, -18.4], rot: [0, 0.35, 0], size: 1.5 },
 ];
 
-const geoHi = new THREE.PlaneGeometry(1, 1, 190, 190);
-const geoLo = new THREE.PlaneGeometry(1, 1, 110, 110);
+const geoHi = new THREE.PlaneGeometry(1, 1, 120, 120);
+const geoLo = new THREE.PlaneGeometry(1, 1, 56, 56);
 
 function Frame({ put, hi, i }: { put: Put; hi?: boolean; i: number }) {
   const { id, pos, rot = [0, 0, 0], size } = put;
@@ -63,12 +64,16 @@ function Frame({ put, hi, i }: { put: Put; hi?: boolean; i: number }) {
       roughness: 0.46, metalness: 0.2, alphaTest: 0.5, envMapIntensity: 0.42,
     });
     m.alphaToCoverage = true;
-    const b = new THREE.MeshStandardMaterial({ map, color: "#5a4130", roughness: 0.95, metalness: 0, alphaTest: 0.5, side: THREE.DoubleSide, envMapIntensity: 0.3 });
+    const b = new THREE.MeshLambertMaterial({ map, color: "#6b4e3a", alphaTest: 0.5, side: THREE.DoubleSide });
     b.alphaToCoverage = true;
     return [m, b];
   }, [map, height, normal, size]);
-  useFrame(({ clock }) => {
-    if (!ref.current || hi) return;
+  useFrame(({ clock, camera }) => {
+    if (!ref.current) return;
+    // Skip frames already behind the visitor, or so far off that the fog hides them.
+    const away = camera.position.z - pos[2];
+    ref.current.visible = away > -0.6 && away < 14.6;
+    if (hi || !ref.current.visible) return;
     const t = clock.elapsedTime * 0.5 + i * 1.7;
     ref.current.position.y = pos[1] + Math.sin(t) * 0.035;
     ref.current.rotation.z = rot[2] + Math.sin(t * 0.8) * 0.012;
@@ -152,41 +157,14 @@ function Env() {
   return null;
 }
 
-/** Reports a sustained low frame rate so the page can drop to 2D. */
-function Watch({ onSlow }: { onSlow: () => void }) {
-  const s = useRef({ t: 0, n: 0, warm: 0, bad: 0, gap: false });
-  useFrame((_, dt) => {
-    const w = s.current;
-    // One long gap is a tab switch. Two in a row is a slow device.
-    const gap = dt > 1;
-    if (gap && !w.gap) { w.gap = true; return; }
-    w.gap = gap;
-    w.warm += dt;
-    if (w.warm < 2.5) return;
-    w.t += dt;
-    w.n++;
-    if (w.t >= 1.5) {
-      w.bad = w.n / w.t < 22 ? w.bad + 1 : 0;
-      w.t = w.n = 0;
-      if (w.bad >= 2) onSlow();
-    }
-  });
-  return null;
-}
-
-function Ready({ onReady }: { onReady: () => void }) {
-  useEffect(() => {
-    const t = setTimeout(onReady, 120);
-    return () => clearTimeout(t);
-  }, [onReady]);
-  return null;
-}
-
 export default function Scene({ active, onReady, onSlow }: { active: boolean; onReady: () => void; onSlow: () => void }) {
+  const [warm, setWarm] = useState(false);
+  const [dpr, setDpr] = useState(1);
+  const done = useCallback(() => { setWarm(true); setTimeout(onReady, 120); }, [onReady]);
   return (
     <Canvas
-      frameloop={active ? "always" : "never"}
-      dpr={[1, 1.75]}
+      frameloop={warm && active ? "always" : "never"}
+      dpr={dpr}
       gl={{ antialias: true, powerPreference: "high-performance", preserveDrawingBuffer: false }}
       camera={{ position: [0, 0, HOLD], fov: 44, near: 0.03, far: 40 }}
       onCreated={({ gl }) => {
@@ -199,12 +177,12 @@ export default function Scene({ active, onReady, onSlow }: { active: boolean; on
       <directionalLight position={[-3, 4, 5]} intensity={0.85} color="#fff4de" />
       <Env />
       <Rig />
-      <Watch onSlow={onSlow} />
+      <Pace onSlow={onSlow} dpr={dpr} setDpr={setDpr} />
       <Suspense fallback={null}>
         {PATH.map((p, i) => <Frame key={`p${i}`} put={p} hi i={i} />)}
         {AROUND.map((p, i) => <Frame key={`a${i}`} put={p} i={i} />)}
         <Shopfront />
-        <Ready onReady={onReady} />
+        <Warm onReady={done} setDpr={setDpr} />
       </Suspense>
     </Canvas>
   );
