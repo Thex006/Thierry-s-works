@@ -7,14 +7,14 @@ export const shop = {
 };
 
 /** Plate prices from the 2025 dine in menu. Which food rides on which colour is our own guess. */
-export type Plate = { key: string; name: string; price: number; clay: string; rim: string; metal: boolean; food: string; what: string; w: number; ratio: number };
+export type Plate = { key: string; name: string; price: number; clay: string; rim: string; metal: boolean; what: string };
 export const plates: Plate[] = [
-  { key: "orange", name: "Orange", price: 2.5, clay: "#dd5f0c", rim: "#fff1dc", metal: false, food: "hoso", what: "Hosomaki rolls", w: 0.86, ratio: 0.742 },
-  { key: "blue", name: "Blue", price: 3, clay: "#2d62ab", rim: "#eef4fa", metal: false, food: "salmon", what: "Salmon nigiri", w: 1.14, ratio: 0.5 },
-  { key: "cream", name: "Cream", price: 3.85, clay: "#eadbb6", rim: "#b98d4a", metal: false, food: "ura", what: "Uramaki with roe", w: 1.0, ratio: 0.688 },
-  { key: "red", name: "Red", price: 4.4, clay: "#a80f12", rim: "#ffe9e0", metal: false, food: "prawn", what: "Prawn nigiri", w: 1.12, ratio: 0.523 },
-  { key: "black", name: "Black Gold", price: 5.2, clay: "#17130f", rim: "#d9a441", metal: true, food: "tuna", what: "Tuna and salmon nigiri", w: 0.88, ratio: 0.827 },
-  { key: "pink", name: "Silver Pink", price: 6.05, clay: "#e08f9d", rim: "#d7dade", metal: true, food: "sear", what: "Seared nigiri", w: 0.76, ratio: 1.007 },
+  { key: "orange", name: "Orange", price: 2.5, clay: "#ee6407", rim: "#f58a3c", metal: false, what: "Grilled nigiri with chives" },
+  { key: "blue", name: "Blue", price: 3, clay: "#5257a3", rim: "#b9c0e2", metal: false, what: "Sardine nigiri" },
+  { key: "cream", name: "Cream", price: 3.85, clay: "#d8c69c", rim: "#e9dcbc", metal: false, what: "Salmon belly nigiri" },
+  { key: "red", name: "Red", price: 4.4, clay: "#a8130c", rim: "#c8402c", metal: false, what: "Prawn nigiri" },
+  { key: "black", name: "Black Gold", price: 5.2, clay: "#17130f", rim: "#d9a441", metal: true, what: "Salmon nigiri" },
+  { key: "pink", name: "Silver Pink", price: 6.05, clay: "#e58ea4", rim: "#d7dade", metal: true, what: "Horse mackerel nigiri" },
 ];
 /** The order they come round in. */
 export const ORDER = [3, 0, 5, 2, 1, 4, 0, 3, 2, 5, 1, 0, 4, 3, 1, 2];

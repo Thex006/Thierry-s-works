@@ -15,7 +15,7 @@ type Slot = { taken: boolean; fly: number; x: number; from: number };
 export default function Flat({ active }: { active: boolean }) {
   const root = useRef<HTMLDivElement>(null), slats = useRef<HTMLDivElement>(null), refs = useRef<(HTMLButtonElement | null)[]>([]), pile = useRef<(HTMLImageElement | null)[]>([]);
   const slots = useRef<Slot[]>(ORDER.map(() => ({ taken: false, fly: -1, x: 0, from: 0 }))), tray = useTray();
-  const spot = (n: number) => { const u = unit(), wide = box.w / box.h > 1.15; return [box.w / u / 2 - (wide ? 1.55 : 1.05) - Math.floor(n / 12) * 1.66, -(wide ? 1.52 : 1.98) * 0.485 + (n % 12) * 0.066]; };
+  const spot = (n: number) => { const u = unit(), wide = box.w / box.h > 1.15; return [box.w / u / 2 - (wide ? 1.55 : 1.05) - Math.floor(n / 12) * 1.66, -(wide ? 1.52 : 1.98) * 0.616 + (n % 12) * 0.059]; };
   const grab = useCallback((i: number) => {
     const s = slots.current[i]; if (s.taken || getTray().length >= MAX) return false;
     s.taken = true; s.fly = 0; s.from = s.x; take(ORDER[i]); return true;

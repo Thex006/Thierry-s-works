@@ -9,7 +9,7 @@ import { plates } from "@/lib/content";
 import { stage } from "@/lib/stage";
 
 /** Sizes are in decimetres. The belt runs left to right at height 0, the linen curtain hangs behind it, the counter is in front. */
-export const PITCH = 0.6, TILT = (29 * Math.PI) / 180, CLOTH = { z: -1.55, y: 0.36, h: 7.6 };
+export const PITCH = 0.6, TILT = (38 * Math.PI) / 180, CLOTH = { z: -1.55, y: 0.36, h: 8.2 };
 const srgb = (t: THREE.Texture, x = 1, y = 1) => { t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(x, y); t.anisotropy = 8; return t; };
 
 /** How far the linen stands forward at a point, u across the panel and v up from its hem. */
@@ -149,45 +149,40 @@ function dish() {
   g.setAttribute("color", new THREE.BufferAttribute(c, 3));
   return g;
 }
-/** Shapes and materials for the six plates and the sushi on them. */
+/** Width of a plate photo. The plate fills 660 of its 720 pixels. */
+const PHOTO = (0.79 * 2 * 720) / 660;
+/** Shapes and materials for the six plates and the photos on them. */
 export function useDishes() {
-  const tex = useLoader(THREE.TextureLoader, plates.map((p) => `/tex/${p.food}.webp`));
+  const tex = useLoader(THREE.TextureLoader, plates.map((p) => `/tex/${p.key}.webp`));
   return useMemo(() => {
     const c = document.createElement("canvas"); c.width = c.height = 64;
-    const x = c.getContext("2d")!, r = x.createRadialGradient(32, 32, 4, 32, 32, 32); r.addColorStop(0, "rgba(10,4,0,.62)"); r.addColorStop(0.55, "rgba(10,4,0,.3)"); r.addColorStop(1, "rgba(10,4,0,0)"); x.fillStyle = r; x.fillRect(0, 0, 64, 64);
+    const x = c.getContext("2d")!, r = x.createRadialGradient(32, 32, 4, 32, 32, 32); r.addColorStop(0, "rgba(10,4,0,.86)"); r.addColorStop(0.6, "rgba(10,4,0,.5)"); r.addColorStop(1, "rgba(10,4,0,0)"); x.fillStyle = r; x.fillRect(0, 0, 64, 64);
     const kept = document.createElement("canvas"); kept.width = kept.height = 64; kept.getContext("2d")!.drawImage(c, 0, 0);
     const blob = new THREE.CanvasTexture(kept); blob.colorSpace = THREE.SRGBColorSpace;
     const y = c.getContext("2d")!; y.clearRect(0, 0, 64, 64); const w = y.createRadialGradient(32, 32, 2, 32, 32, 32); w.addColorStop(0, "rgba(255,255,255,1)"); w.addColorStop(0.5, "rgba(255,255,255,.5)"); w.addColorStop(1, "rgba(255,255,255,0)"); y.fillStyle = w; y.fillRect(0, 0, 64, 64);
     const soft = new THREE.CanvasTexture(c); soft.colorSpace = THREE.SRGBColorSpace;
     return {
-      body: dish(), rim: new THREE.TorusGeometry(0.758, 0.014, 6, 72).rotateX(Math.PI / 2), card: new THREE.PlaneGeometry(1, 1).translate(0, 0.5, 0), hit: new THREE.CylinderGeometry(0.8, 0.8, 0.7, 10).translate(0, 0.35, 0),
+      body: dish(), rim: new THREE.TorusGeometry(0.758, 0.014, 6, 72).rotateX(Math.PI / 2), photo: new THREE.PlaneGeometry(PHOTO, PHOTO).rotateX(-Math.PI / 2), hit: new THREE.CylinderGeometry(0.8, 0.8, 0.7, 10).translate(0, 0.35, 0),
       shade: new THREE.MeshBasicMaterial({ map: blob, transparent: true, depthWrite: false }),
       clay: plates.map((p) => new THREE.MeshStandardMaterial({ color: p.clay, vertexColors: true, roughness: 0.09, metalness: 0, envMapIntensity: 0.85 })),
       edge: plates.map((p) => new THREE.MeshStandardMaterial({ color: p.rim, roughness: p.metal ? 0.22 : 0.3, metalness: p.metal ? 1 : 0, envMapIntensity: p.metal ? 1.5 : 0.9 })),
-      cast: tex.map((t) => new THREE.MeshBasicMaterial({ map: t, color: "#000000", transparent: true, opacity: 0.5, depthWrite: false, alphaTest: 0.02, side: THREE.DoubleSide })),
       glow: plates.map((p) => new THREE.MeshBasicMaterial({ map: soft, color: p.clay, transparent: true, opacity: 0.55, depthWrite: false })),
-      food: tex.map((t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.3, side: THREE.DoubleSide, toneMapped: false }); }),
+      food: tex.map((t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false }); }),
     };
   }, [tex]);
 }
 export type Dishes = ReturnType<typeof useDishes>;
 
 export function Dish({ d, i, food = true, foodRef }: { d: Dishes; i: number; food?: boolean; foodRef?: (g: THREE.Group | null) => void }) {
-  const p = plates[i], h = p.w * p.ratio, z = Math.min(0.44, h / 2 / Math.sin(TILT) + 0.02);
   return (
     <>
       <mesh geometry={d.body} material={d.clay[i]} />
       <mesh geometry={d.rim} material={d.edge[i]} position={[0, 0.212, 0]} />
       <mesh material={d.glow[i]} rotation={[-Math.PI / 2, 0, 0]} position={[0.05, 0.011, 0.5]} renderOrder={1}><planeGeometry args={[1.7, 0.95]} /></mesh>
       <mesh material={d.shade} rotation={[-Math.PI / 2, 0, 0]} position={[0.14, 0.012, -0.04]} renderOrder={1}><planeGeometry args={[2.1, 1.98]} /></mesh>
-      <mesh material={d.shade} rotation={[-Math.PI / 2, 0, 0]} position={[0.03, 0.013, 0.02]} renderOrder={1}><planeGeometry args={[1.62, 1.6]} /></mesh>
-      {food && (
-        <group ref={foodRef}>
-          <mesh material={d.shade} rotation={[-Math.PI / 2, 0, 0]} position={[0.02, 0.075, z - 0.2]} renderOrder={2}><planeGeometry args={[p.w * 1.18, 0.86]} /></mesh>
-          <mesh geometry={d.card} material={d.cast[i]} position={[0.07, 0.078, z - 0.03]} rotation={[-1.32, 0.12, -0.42]} scale={[p.w * 0.96, h * 0.8, 1]} renderOrder={2} />
-          <mesh geometry={d.card} material={d.food[i]} position={[0, 0.062, z]} rotation={[-TILT, 0, 0]} scale={[p.w, h, 1]} renderOrder={3} />
-        </group>
-      )}
+      <mesh material={d.shade} rotation={[-Math.PI / 2, 0, 0]} position={[0.05, 0.013, 0.1]} renderOrder={1}><planeGeometry args={[1.62, 1.6]} /></mesh>
+      {/* A photo of the real plate with its food, laid over the empty one. Same angle as the camera, so the food stands up by itself. */}
+      {food && <group ref={foodRef}><mesh geometry={d.photo} material={d.food[i]} position={[0, 0.228, 0]} renderOrder={3} /></group>}
     </>
   );
 }

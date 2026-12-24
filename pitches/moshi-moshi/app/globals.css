@@ -62,12 +62,12 @@ p { text-wrap: pretty; }
   .foot { padding: 28px 40px; border-top: 2px solid #16204a26; }
 
   /* The 2D picture. One --u is a decimetre. */
-  .flat { --h: clamp(440px, 100svh - var(--bar), 1100px); --foot: calc(var(--h) * .255); --u: min(var(--h) / 4.5, 100vw / 3.5); position: absolute; inset: 0; overflow: hidden; background: #0d0f16; }
+  .flat { --h: clamp(440px, 100svh - var(--bar), 1100px); --foot: calc(var(--h) * .227); --u: min(var(--h) / 4.5, 100vw / 3.5); position: absolute; inset: 0; overflow: hidden; background: #0d0f16; }
   .flat > * { position: absolute; max-width: none; }
   .flat .frame { left: 50%; bottom: calc(var(--foot) - 2.9 * var(--u)); width: max(100vw, 14 * var(--u)); height: calc(4.6 * var(--u)); max-width: none; translate: -50% 0; }
-  .flat .slats { inset: auto 0 calc(var(--foot) - .62 * var(--u)); height: calc(1.24 * var(--u)); background: #0d0f16; overflow: hidden; }
+  .flat .slats { inset: auto 0 calc(var(--foot) - .62 * var(--u)); height: calc(1.24 * var(--u)); z-index: 1; clip-path: inset(calc(.05 * var(--u)) 0 calc(.07 * var(--u))); overflow: hidden; }
   .flat .slats div { height: 100%; width: calc(100% + 1.2 * var(--u)); background: url(/pics/belt.webp) 0 0 / calc(3.6 * var(--u)) 100%; will-change: transform; }
-  .flat .linen { left: 0; bottom: calc(var(--foot) + .87 * var(--u)); width: 100%; height: 100%; background: url(/pics/print.webp) 0 100% / 100% auto repeat-x; }
+  .flat .linen { left: 0; bottom: calc(var(--foot) + 1.04 * var(--u)); width: 100%; height: 100%; background: url(/pics/print.webp) 0 100% / 100% auto repeat-x; }
   .dish { left: calc(50% - 1.2 * var(--u)); bottom: calc(var(--foot) - .62 * var(--u)); width: calc(2.4 * var(--u)); height: calc(1.48 * var(--u)); will-change: transform; }
   button.dish { cursor: pointer; }
   button.dish img { position: absolute; inset: 0; width: 100%; height: 100%; transition: translate .35s var(--ease-settle); }
