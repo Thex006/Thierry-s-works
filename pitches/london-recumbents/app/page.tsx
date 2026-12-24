@@ -106,7 +106,7 @@ export default function Page() {
 
       <footer className="bg-deep py-10">
         <div className={wrap}>
-          <p className="body-6 max-w-[760px]">Unofficial demo by Kitebright Studio, a Punctum company. It is not run by or affiliated with London Recumbents Ltd. Photos and facts come from the company&apos;s own website and belong to their owners. Prices may have changed. The page is hidden from search engines and will be taken down on request.</p>
+          <p className="body-6 max-w-[760px]">Unofficial demo by Kitebright Studio, a Punctum company. It is not run by or affiliated with London Recumbents Ltd. Photos and facts come from the company&apos;s own website and belong to their owners. Prices may have changed. The park behind the 3D bikes is a free photo of Greenwich Park from Poly Haven. The page is hidden from search engines and will be taken down on request.</p>
           <p className="body-6 mt-4 flex flex-wrap gap-6"><a className="underline underline-offset-4" href="/about-this-demo/">About this demo and privacy</a><a className="underline underline-offset-4" href="mailto:kitebright.hq@gmail.com">kitebright.hq@gmail.com</a></p>
         </div>
       </footer>

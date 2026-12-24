@@ -24,12 +24,21 @@ function Intro() {
 function Flat() {
   return (
     <>
-      <section id="top" className="mx-auto grid min-h-svh max-w-[1400px] items-center gap-6 px-4 pb-12 pt-28 sm:px-10 lg:grid-cols-[1fr_1.15fr]">
-        <div><Intro /></div>
-        <img src="/torta.webp" alt="Csokoládés, karamellás torta, egy szelettel kihúzva" width={1280} height={693} className="w-full" />
+      <section id="top" className="relative h-svh min-h-[580px] overflow-hidden">
+        <picture>
+          <source media="(min-width: 640px) and (orientation: landscape)" srcSet="/torta.webp" width={1800} height={1000} />
+          <img src="/torta-allo.webp" alt="Csokoládés, karamellás torta aranyszélű tányéron, vászonterítőn" width={900} height={1500} fetchPriority="high" className="absolute inset-0 size-full object-cover object-top sm:landscape:object-right" />
+        </picture>
+        <div aria-hidden className="shade" />
+        <div className="absolute inset-x-4 bottom-8 sm:inset-x-10 sm:landscape:bottom-auto sm:landscape:top-1/2 xl:landscape:inset-x-16"><div className="sm:landscape:-translate-y-1/2"><Intro /></div></div>
       </section>
-      <section aria-label="A Nosztalgia torta" className="mx-auto grid max-w-[1400px] gap-x-12 gap-y-10 px-4 pb-24 sm:grid-cols-2 sm:px-10 lg:grid-cols-4">
-        {stops.map((s) => <div key={s.title}><h2 className="heading-5">{s.title}</h2><p className="body-3 mt-3">{s.text}</p></div>)}
+      <section aria-label="A Nosztalgia torta" className="mx-auto grid max-w-[1400px] gap-x-6 gap-y-14 px-4 py-24 sm:px-10 md:grid-cols-3">
+        {stops.slice(0, 3).map((s, i) => (
+          <figure key={s.title}>
+            <img src={`/reteg-${i + 1}.webp`} alt="" width={1000} height={750} loading="lazy" className="w-full rounded-3xl" />
+            <figcaption className="mt-5"><h2 className="heading-5">{s.title}</h2><p className="body-3 mt-2">{s.text}</p></figcaption>
+          </figure>
+        ))}
       </section>
     </>
   );
@@ -69,6 +78,7 @@ function Deep() {
         <div aria-hidden className={`absolute inset-0 transition-opacity duration-1000 ease-settle ${ready ? "opacity-100" : "opacity-0"}`}>
           <Scene active={active} onReady={onReady} onSlow={fallback} />
         </div>
+        <div aria-hidden className="shade" />
         <div data-stop={0} className="absolute inset-x-4 bottom-8 sm:inset-x-10 sm:landscape:bottom-auto sm:landscape:top-1/2 xl:landscape:inset-x-16"><div className="sm:landscape:-translate-y-1/2"><Intro /></div></div>
         {stops.map((s, i) => (
           <div key={s.title} data-stop={i + 1} style={{ opacity: 0 }} className="absolute inset-x-4 bottom-10 sm:left-10 sm:right-auto sm:w-[320px] sm:landscape:bottom-auto sm:landscape:top-1/2 xl:left-16 xl:w-[380px]">

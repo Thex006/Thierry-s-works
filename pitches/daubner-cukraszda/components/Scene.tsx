@@ -1,32 +1,38 @@
 "use client";
 
 import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { HDRLoader } from "three/examples/jsm/loaders/HDRLoader.js";
 import { rest, smooth, stage } from "@/lib/stage";
-import { DIR, H, HALF, LAYERS, R, at, body, layer, plate, rosette, wedge } from "./cake";
+import { DIR, H, HALF, LAYERS, R, at, body, cloth, fork, layer, plate, rosette, wedge } from "./cake";
 import { Pace, Warm } from "./Pace";
 
-const PINK = "#f9c4cf";
-const FILES = ["cut", "cut-n", "crumb", "caramel", "nuts", "nuts-n"].map((n) => `/tex/${n}.webp`);
+const TABLE = -0.135; // the cloth, just under the foot of the plate
+const FILES = ["cut", "cut-n", "crumb", "caramel", "nuts", "nuts-n", "linen", "linen-n", "choc-n", "cafe"].map((n) => `/tex/${n}.webp`);
 const rng = (seed: number) => { let a = seed; return () => { a = (a * 16807) % 2147483647; return a / 2147483647; }; };
 
 function useMats() {
   const t = useLoader(THREE.TextureLoader, FILES);
   return useMemo(() => {
-    const [cut, cutN, crumb, caramel, nuts, nutsN] = t;
+    const [cut, cutN, crumb, caramel, nuts, nutsN, linen, linenN, chocN, cafe] = t;
     for (const x of t) { x.wrapS = x.wrapT = THREE.RepeatWrapping; x.anisotropy = 4; }
-    for (const x of [cut, crumb, caramel, nuts]) x.colorSpace = THREE.SRGBColorSpace;
+    for (const x of [linen, linenN]) x.repeat.set(6.2, 4);
+    for (const x of [cut, crumb, caramel, nuts, linen, cafe]) x.colorSpace = THREE.SRGBColorSpace;
     const std = (o: THREE.MeshStandardMaterialParameters) => new THREE.MeshStandardMaterial(o);
+    const glazed = (o: THREE.MeshPhysicalMaterialParameters) => new THREE.MeshPhysicalMaterial(o);
     return {
-      cut: std({ map: cut, normalMap: cutN, normalScale: new THREE.Vector2(0.7, 0.7), roughness: 0.78, envMapIntensity: 0.55 }),
-      crumb: std({ map: crumb, roughness: 0.9, envMapIntensity: 0.5 }),
-      choc: std({ color: "#54291a", roughness: 0.46, envMapIntensity: 0.7 }),
-      caramel: std({ map: caramel, roughness: 0.12, envMapIntensity: 0.95 }),
-      nuts: std({ map: nuts, normalMap: nutsN, roughness: 0.72, envMapIntensity: 0.55 }),
-      bit: std({ roughness: 0.6, envMapIntensity: 0.6 }),
-      china: std({ color: "#ffffff", roughness: 0.16, envMapIntensity: 0.62 }),
+      cut: std({ map: cut, color: "#ffe6cf", normalMap: cutN, normalScale: new THREE.Vector2(0.9, 0.9), roughness: 0.82 }),
+      crumb: std({ map: crumb, color: "#ffe8d2", roughness: 0.95 }),
+      choc: std({ color: "#4d2113", roughness: 0.46, envMapIntensity: 0.55, normalMap: chocN, normalScale: new THREE.Vector2(0.35, 0.35) }),
+      caramel: glazed({ map: caramel, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.05 }),
+      nuts: std({ map: nuts, color: "#ffe2c6", normalMap: nutsN, roughness: 0.75 }),
+      bit: std({ color: "#ffe6cf", roughness: 0.62 }),
+      china: glazed({ color: "#efebe4", roughness: 0.4, clearcoat: 1, clearcoatRoughness: 0.04 }),
+      gilt: std({ color: "#d8a955", roughness: 0.26, metalness: 1 }),
+      silver: std({ color: "#dcdbd8", roughness: 0.2, metalness: 1 }),
+      linen: std({ map: linen, normalMap: linenN, normalScale: new THREE.Vector2(3, 3), color: "#ffcdd6", envMapIntensity: 0.8, roughness: 0.95 }),
+      cafe: new THREE.MeshBasicMaterial({ map: cafe, toneMapped: false, side: THREE.BackSide, color: new THREE.Color(1.5, 1.38, 1.3) }),
     };
   }, [t]);
 }
@@ -67,12 +73,49 @@ function Topping({ i, m, g }: { i: number; m: Mats; g: { w: ReturnType<typeof we
   );
 }
 
+/** Crumbs that fell when the cake was cut. */
+function Crumbs({ m }: { m: Mats }) {
+  const ref = useRef<THREE.InstancedMesh>(null);
+  const g = useMemo(() => new THREE.IcosahedronGeometry(0.04, 0), []);
+  useLayoutEffect(() => {
+    const r = rng(23), o = new THREE.Object3D(), c = new THREE.Color(), pal = ["#e3c88f", "#cfa05c", "#a96f35", "#f3e3bd", "#dcb878"];
+    for (let i = 0; i < 44; i++) {
+      const plate = i < 26, a = DIR + (r() - 0.5) * (plate ? 1.5 : 1.1), d = plate ? 1.75 + r() * 1.2 : 3.7 + r() * 1.3;
+      o.position.set(Math.cos(a) * d, plate ? 0.035 : TABLE + 0.03, Math.sin(a) * d); o.rotation.set(r() * 6, r() * 6, r() * 6); o.scale.set(0.3 + r() * 0.8, 0.3 + r() * 0.5, 0.3 + r() * 0.7); o.updateMatrix();
+      ref.current!.setMatrixAt(i, o.matrix); ref.current!.setColorAt(i, c.set(pal[Math.floor(r() * 5)]));
+    }
+    ref.current!.instanceMatrix.needsUpdate = true;
+  }, []);
+  return <instancedMesh ref={ref} castShadow args={[g, m.bit, 44]} frustumCulled={false} />;
+}
+
+/** A laid table in a real café: photographed light, a linen cloth and the room out of focus behind. */
+function Table({ m }: { m: Mats }) {
+  const { scene, gl } = useThree();
+  const sky = useLoader(HDRLoader, "/tex/cafe.hdr");
+  const g = useMemo(() => ({ cloth: cloth(), fork: fork() }), []);
+  useLayoutEffect(() => {
+    sky.mapping = THREE.EquirectangularReflectionMapping;
+    scene.environment = sky; scene.environmentIntensity = 0.9;
+    gl.shadowMap.autoUpdate = false; gl.shadowMap.needsUpdate = true;
+    return () => { scene.environment = null; };
+  }, [sky, scene, gl]);
+  return (
+    <>
+      <mesh receiveShadow geometry={g.cloth} material={m.linen} position={[0, TABLE, 0]} />
+      <mesh castShadow receiveShadow geometry={g.fork} material={m.silver} position={[4.3, TABLE + 0.01, 3.0]} rotation={[0, 1.95, 0]} />
+      <mesh material={m.cafe} position={[0, -0.8, 0]} scale={[-1, 1, 1]}><cylinderGeometry args={[24, 24, 24, 48, 1, true, Math.PI - 1.4, 2.8]} /></mesh>
+      <Crumbs m={m} />
+    </>
+  );
+}
+
 const pose = { t: -1 };
 const GAP = 0.15;
 function Cake() {
   const m = useMats();
   const { gl } = useThree();
-  const g = useMemo(() => ({ b: body(), l: Array.from({ length: LAYERS }, (_, i) => layer(i)), w: wedge(), r: rosette(), p: plate() }), []);
+  const g = useMemo(() => ({ gilt: new THREE.TorusGeometry(3.465, 0.02, 8, 120), b: body(), l: Array.from({ length: LAYERS }, (_, i) => layer(i)), w: wedge(), r: rosette(), p: plate() }), []);
   const slice = useRef<THREE.Group>(null), parts = useRef<(THREE.Group | null)[]>([]), hat = useRef<THREE.Group>(null);
   const open = useRef(0);
   const lift = useCallback((y: number) => { const i = g.l.findIndex((l) => y < l.y1); return (i < 0 ? LAYERS - 1 : i) * GAP * open.current; }, [g]);
@@ -92,7 +135,9 @@ function Cake() {
   });
   return (
     <>
+      <Table m={m} />
       <mesh receiveShadow castShadow geometry={g.p} material={m.china} />
+      <mesh geometry={g.gilt} material={m.gilt} rotation={[Math.PI / 2, 0, 0]} position={[0, 0.143, 0]} />
       <group position={[0, 0.03, 0]}>
         <mesh castShadow receiveShadow geometry={g.b.side} material={m.nuts} /><mesh receiveShadow geometry={g.b.cuts} material={m.cut} /><mesh receiveShadow geometry={g.b.top} material={m.choc} />
         <Bits a0={DIR + HALF} a1={DIR - HALF + Math.PI * 2} n={1500} seed={3} m={m} />
@@ -140,31 +185,17 @@ function Rig() {
   return null;
 }
 
-function Env() {
-  const { gl, scene } = useThree();
-  useEffect(() => {
-    const pm = new THREE.PMREMGenerator(gl), rt = pm.fromScene(new RoomEnvironment(), 0.03);
-    scene.environment = rt.texture;
-    gl.shadowMap.autoUpdate = false; gl.shadowMap.needsUpdate = true;
-    return () => { scene.environment = null; rt.dispose(); pm.dispose(); };
-  }, [gl, scene]);
-  return null;
-}
-
 export default function Scene({ active, onReady, onSlow }: { active: boolean; onReady: () => void; onSlow: () => void }) {
   const [warm, setWarm] = useState(false);
   const [dpr, setDpr] = useState(1);
   const done = useCallback(() => { setWarm(true); setTimeout(onReady, 120); }, [onReady]);
   return (
-    <Canvas shadows="percentage" frameloop={warm && active ? "always" : "never"} dpr={dpr} gl={{ antialias: true, powerPreference: "high-performance" }} camera={{ position: [2.2, 4.3, 8.4], fov: 34, near: 0.5, far: 40 }}
-      onCreated={({ gl }) => { gl.toneMapping = THREE.NeutralToneMapping; gl.toneMappingExposure = 0.9; }}>
-      <color attach="background" args={[PINK]} />
-      <Env />
-      <directionalLight position={[4.5, 7.5, 3.2]} intensity={2.3} color="#fff1de" castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.012} shadow-radius={4}>
-        <orthographicCamera attach="shadow-camera" args={[-4.6, 4.6, 4.6, -4.6, 1, 18]} />
+    <Canvas shadows="percentage" frameloop={warm && active ? "always" : "never"} dpr={dpr} gl={{ antialias: true, powerPreference: "high-performance" }} camera={{ position: [2.2, 4.3, 8.4], fov: 34, near: 0.5, far: 90 }}
+      onCreated={({ gl }) => { gl.toneMapping = THREE.NeutralToneMapping; gl.toneMappingExposure = 1.12; }}>
+      <color attach="background" args={["#d8b3ad"]} />
+      <directionalLight position={[5.8, 7, 2.6]} intensity={2.3} color="#ffedd6" castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.012} shadow-radius={5}>
+        <orthographicCamera attach="shadow-camera" args={[-6, 6, 6, -6, 1, 20]} />
       </directionalLight>
-      <directionalLight position={[-6, 3, 4]} intensity={0.55} color="#ffd9e2" />
-      <mesh receiveShadow rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.135, 0]}><planeGeometry args={[40, 40]} /><shadowMaterial color="#8c1f3c" opacity={0.3} /></mesh>
       <Suspense fallback={null}>
         <Cake />
         <Rig />
