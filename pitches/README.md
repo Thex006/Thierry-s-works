@@ -18,6 +18,7 @@ Unofficial website concepts by Kitebright Studio, one folder per company. Each i
 | `husseys-butchers` | 3022 | A long sheet of pink butcher's paper seen from above, real photos cut out and scanned vegetables that roll in, a roast planner and live opening hours |
 | `moshi-moshi` | 3023 | The page moves sideways like a sushi belt: linen curtain, steel belt, menu at the bottom, take plates off the belt and the bill adds up, booking email |
 | `dream-xian` | 3024 | One screen, your seat at a round table: a red lacquer turntable with real plate photos that you spin, and a paper order sheet on the side that is the menu bar, the bill and the booking email |
+| `szatmarkert` | 3025 | Hungarian. A scanned apple hangs from its own peel down the middle of the page and is peeled as you scroll, with the words on both sides like leaves on a stem. The menu is a round fruit sticker, and picking a variety changes the apple. 3D geometry in `lib/peel.ts` |
 
 Every demo must: say it is unofficial, send `X-Robots-Tag: noindex` (see `vercel.json`), use only facts from public sources, have a 3D/2D switch that refreshes the page into the chosen version and drops to 2D on slow devices, and look clearly different from the others.
 
