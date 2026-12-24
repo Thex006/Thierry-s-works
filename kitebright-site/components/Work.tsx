@@ -1,5 +1,4 @@
 import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
-import Image from "next/image";
 import type { Copy } from "@/lib/copy";
 import { Rise } from "./Rise";
 
@@ -26,12 +25,15 @@ export function Work({ copy }: { copy: Copy["work"] }) {
               </a>
             </div>
             <a href={item.url} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true" className="group block overflow-hidden rounded-2xl bg-night lg:col-span-8">
-              <Image
+              <img
                 src={`/work/${item.id}.webp`}
-                alt={item.alt}
-                width={2160}
-                height={1350}
+                srcSet={`/work/${item.id}-1080.webp 1080w, /work/${item.id}.webp ${item.id === "handyman" ? 1440 : 2160}w`}
                 sizes="(min-width: 1024px) 870px, 92vw"
+                alt={item.alt}
+                width={1440}
+                height={900}
+                loading="lazy"
+                decoding="async"
                 className="h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
             </a>

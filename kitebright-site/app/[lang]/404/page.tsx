@@ -1,11 +1,15 @@
-"use client";
-
-import { usePathname } from "next/navigation";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { KiteMark } from "@/components/Logo";
 import { COPY } from "@/lib/copy";
+import { isLang } from "@/lib/lang";
 
-export default function NotFound() {
-  const lang = usePathname().startsWith("/hu") ? "hu" : "en";
+export const metadata: Metadata = { robots: { index: false } };
+
+/** Exported as hu/404.html and en/404.html, which the host serves for unknown addresses in each language. */
+export default async function Missing({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  if (!isLang(lang)) notFound();
   const copy = COPY[lang].missing;
   return (
     <main id="main" className="wrap flex min-h-svh flex-col items-start justify-center py-24">

@@ -4,10 +4,11 @@
   "description": "Official website of Kitebright Studio",
   "scripts": {
     "dev": "next dev -p 3013",
-    "build": "next build",
-    "start": "next start -H 0.0.0.0 -p 3013",
+    "build": "next build && node -e \"require('fs').copyFileSync('out/en/404.html','out/404.html')\"",
+    "start": "wrangler pages dev --ip 0.0.0.0 --port 3013",
     "lint": "tsc --noEmit",
-    "test": "node --test --experimental-strip-types tests/*.test.ts"
+    "test": "node --test --experimental-strip-types tests/*.test.ts",
+    "deploy": "npm run build && wrangler pages deploy --branch main --commit-dirty=true"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
@@ -21,7 +22,8 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "tailwindcss": "^4.3.5",
-    "typescript": "5.9"
+    "typescript": "5.9",
+    "wrangler": "^4.177.0"
   },
   "private": true
 }
