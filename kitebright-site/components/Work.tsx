@@ -27,7 +27,7 @@ export function Work({ copy }: { copy: Copy["work"] }) {
             <a href={item.url} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true" className="group block overflow-hidden rounded-2xl bg-night lg:col-span-8">
               <img
                 src={`/work/${item.id}.webp`}
-                srcSet={`/work/${item.id}-1080.webp 1080w, /work/${item.id}.webp ${item.id === "handyman" ? 1440 : 2160}w`}
+                srcSet={`/work/${item.id}-1080.webp 1080w, /work/${item.id}.webp 2160w`}
                 sizes="(min-width: 1024px) 870px, 92vw"
                 alt={item.alt}
                 width={1440}

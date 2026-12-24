@@ -42,8 +42,8 @@ export type Copy = {
 };
 
 const LINKS = {
+  orrin: "https://orrin-vale-kitchens.vercel.app",
   alte: "https://alte-bistro-punctum.vercel.app",
-  handyman: "https://handyman-columbus-3d.vercel.app",
   ledgerline: "https://ledgerline-demo-punctum.vercel.app",
 };
 
@@ -94,8 +94,8 @@ const hu: Copy = {
     text: "Ezek saját koncepciók, nem ügyfeleink oldalai. Azért készültek, hogy lásd, mit tudunk.",
     open: "Oldal megnyitása",
     items: [
+      { id: "orrin-vale", title: "Orrin Vale Kitchens", kind: "Konyhabútor, 2D és 3D koncepció", text: "Egy kitalált konyhakészítő oldala. A ceruzarajz kész konyhává változik, a látogató pedig maga választja ki az ajtót, a követ és a padlót.", url: LINKS.orrin, alt: "Az Orrin Vale Kitchens koncepció nyitóképe: félig ceruzarajz, félig kész konyha" },
       { id: "alte-bistro", title: "Alte Bistro", kind: "Étterem, 2D koncepció", text: "Sötét, hangulatos oldal egy kitalált budapesti bisztrónak. Görgetésre tányérról tányérra mutatja be az étlapot.", url: LINKS.alte, alt: "Az Alte Bistro koncepció nyitóképe egy tálaló séffel" },
-      { id: "handyman", title: "Handyman in Columbus", kind: "Ezermester, 3D koncepció", text: "A szerszámok a levegőből rendeződnek a munkapadra, majd mindegyik bemutat egy szolgáltatást.", url: LINKS.handyman, alt: "Rendezett szerszámok egy fa munkapadon a Handyman in Columbus koncepcióban" },
       { id: "ledgerline", title: "Ledgerline", kind: "Szoftver, 2D koncepció", text: "Kitalált könyvelőszoftver oldala megtakarítás kalkulátorral és bemutató foglalásával.", url: LINKS.ledgerline, alt: "A Ledgerline koncepció nyitóoldala egyeztetési táblázattal" },
     ],
   },
@@ -176,8 +176,8 @@ const en: Copy = {
     text: "These are our own concepts, not client sites. We made them so you can see what we do.",
     open: "Open the site",
     items: [
+      { id: "orrin-vale", title: "Orrin Vale Kitchens", kind: "Kitchens, 2D and 3D concept", text: "The site of an invented kitchen maker. A pencil drawing turns into the finished kitchen, and visitors pick the doors, stone and floor themselves.", url: LINKS.orrin, alt: "Opening screen of the Orrin Vale Kitchens concept, half pencil drawing and half finished kitchen" },
       { id: "alte-bistro", title: "Alte Bistro", kind: "Restaurant, 2D concept", text: "A dark, atmospheric site for an invented Budapest bistro. Scrolling serves the menu plate by plate.", url: LINKS.alte, alt: "Opening screen of the Alte Bistro concept with a chef plating food" },
-      { id: "handyman", title: "Handyman in Columbus", kind: "Handyman, 3D concept", text: "Tools drop out of the air onto a workbench, then each one introduces a service.", url: LINKS.handyman, alt: "Tools laid out on a wooden workbench in the Handyman in Columbus concept" },
       { id: "ledgerline", title: "Ledgerline", kind: "Software, 2D concept", text: "The site of an invented bookkeeping product, with a savings calculator and demo booking.", url: LINKS.ledgerline, alt: "Opening screen of the Ledgerline concept with a reconciliation table" },
     ],
   },
