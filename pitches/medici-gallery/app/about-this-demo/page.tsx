@@ -16,7 +16,7 @@ export default function About() {
       <p>The five cards on the mantelpiece are examples, not the gallery&apos;s own cards. The page sets no cookies and stores nothing. The buttons only open your own email app.</p>
       <p>The paintings are in the public domain, from Wikimedia Commons:</p>
       <ul>{pictures.map(([name, page]) => <li key={name}><a href={page}>{name}</a></li>)}</ul>
-      <p>The marble bust and the wall fabric are free models from Poly Haven, and the marble is from ambientCG (all CC0). We dyed the fabric red.</p>
+      <p>The marble bust, the gold frames and the wall fabric are free models from Poly Haven, and the marble and the envelope paper are from ambientCG (all CC0). We dyed the fabric red, and cut Bruegel&apos;s painting into layers so you can walk into it.</p>
       <p>If you work at the Medici Gallery and want this changed or removed, email <a href="mailto:kitebright.hq@gmail.com">kitebright.hq@gmail.com</a> and it will come down.</p>
       <p><a className="btn" href="/">Back to the mantelpiece</a></p>
     </main>

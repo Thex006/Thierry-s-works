@@ -27,6 +27,7 @@ h1, h2, p, li { text-wrap: pretty; }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 24px; background: var(--color-crimson); color: #fff; font-weight: 600; cursor: pointer; transition: background-color .2s, scale .2s; }
   .btn:hover { background: var(--color-deep); }
   .btn:active { scale: .98; }
+  .btn:disabled { background: #6f5e5f; cursor: default; }
 
   /* Not fully solid: Chrome can cut the bottom off a canvas that sits under a solid bar. */
   .bar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 30px; height: var(--bar); padding: 0 var(--edge); background: rgb(255 255 255 / .995); }
@@ -43,11 +44,22 @@ h1, h2, p, li { text-wrap: pretty; }
   .mode-note.is-on { opacity: 1; }
 
   .hero { position: relative; min-height: max(460px, calc(100svh - var(--bar))); padding: clamp(20px, 6svh, 84px) var(--edge) 0; overflow: hidden; color: #fff; background: #5a0f17 url(/set/damask.webp) 50% 0 / 380px; background-blend-mode: multiply; touch-action: pan-y pinch-zoom; user-select: none; }
+  /* In 3D the first screen stays put while the page scrolls, and the scrolling walks the visitor into a painting. */
+  html[data-view="3d"] .track { height: 640svh; }
+  html[data-view="3d"] .hero { position: sticky; top: var(--bar); }
+  .label { position: absolute; left: var(--edge); bottom: clamp(24px, 7svh, 64px); display: grid; gap: 4px; width: min(21rem, calc(100vw - 2 * var(--edge))); padding: 16px 20px 18px; background: var(--color-paper); color: var(--color-ink); box-shadow: 0 1px 2px rgb(20 10 8 / .4), 0 10px 24px rgb(20 10 8 / .22); font-size: 1.1rem; line-height: 1.4; }
+  .label[data-at="1"] { left: auto; right: var(--edge); }
+  .label strong { font-family: var(--font-head), serif; font-size: 1.5rem; line-height: 1.15; font-weight: 600; } .label .small { margin-bottom: 6px; }
+  .hung { position: absolute; left: var(--edge); top: 50%; width: min(33vw, 34rem); display: grid; gap: clamp(14px, 3svh, 26px); translate: 0 -50%; }
+  .hung p { font-size: 1.15rem; max-width: 34ch; }
+  .label, .hung { opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .35s, transform .5s var(--ease-settle), visibility 0s .35s; }
+  .hero[data-say="1"] .label[data-at="1"], .hero[data-say="2"] .label[data-at="2"], .hero[data-say="3"] .hung { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
   .fill { position: absolute; inset: 0; }
   .fill canvas { display: block; }
   .room { position: absolute; inset: 0; opacity: 0; transition: opacity .5s; }
   .room[data-ready] { opacity: 1; }
-  .words { position: relative; display: grid; gap: clamp(12px, 2.6svh, 24px); justify-items: start; width: min(43vw, 44rem); pointer-events: none; }
+  .words { position: relative; display: grid; gap: clamp(12px, 2.6svh, 24px); justify-items: start; width: min(43vw, 44rem); pointer-events: none; opacity: var(--words, 1); }
+  .hero:not([data-say="0"], :not([data-say])) .words { visibility: hidden; }
   .words a { pointer-events: auto; }
   .hero .btn { background: var(--color-paper); color: var(--color-deep); }
   .hero .btn:hover { background: #fff; }
@@ -68,7 +80,31 @@ h1, h2, p, li { text-wrap: pretty; }
   .spread img { width: 100%; height: 100%; aspect-ratio: var(--w) / var(--h); object-fit: cover; }
   .inside { aspect-ratio: var(--w) / var(--h); display: grid; place-content: center; padding: 8%; overflow: hidden; background: linear-gradient(90deg, #ddd8cf, #f6f3ec 7%, var(--color-paper) 30%); color: var(--color-ink); font-style: italic; font-weight: 500; font-size: 4.3cqw; line-height: 1.3; text-align: center; white-space: pre-wrap; overflow-wrap: anywhere; }
 
-  @media (min-width: 860px) { .write .spread { position: sticky; top: calc(var(--bar) + 9svh); } }
+  .post { position: relative; perspective: 1600px; }
+  @media (min-width: 860px) { .post { position: sticky; top: calc(var(--bar) + 9svh); } }
+  .post .spread { transition: opacity .25s .35s, transform .6s var(--ease-settle); }
+  .post .inside { transform-origin: 0 50%; transition: transform .55s ease-in; }
+  .post[data-sealed] .inside { transform: rotateY(-172deg); }
+  .post[data-sealed] .spread { opacity: 0; transform: translateX(25%) scale(.96); }
+  .stage { display: grid; align-items: start; } .stage > * { grid-area: 1 / 1; }
+  .envelope { position: relative; margin: 0 6%; aspect-ratio: 1.45; opacity: 0; pointer-events: none; transform: translateY(60px); filter: drop-shadow(0 2px 2px rgb(40 25 20 / .3)) drop-shadow(0 18px 24px rgb(40 25 20 / .28)); transition: opacity .3s, transform .5s var(--ease-settle); }
+  .envelope > * { position: absolute; }
+  .env-in, .env-front, .env-flap { inset: 0; } .env-in, .env-front, .env-flap::before { background: #efe7d8 url(/pics/paper.webp) 0 0 / 420px; background-blend-mode: multiply; }
+  .env-in { background-color: #b9ab93; background-blend-mode: multiply; }
+  .env-card { inset: auto 0 5%; margin-inline: auto; height: 84%; max-width: 88%; transform: translateY(-62%); box-shadow: 0 1px 5px rgb(40 25 20 / .35); }
+  .env-front { clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%); }
+  .env-front::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent 49.85%, rgb(90 70 50 / .35) 50%, transparent 50.6%) 0 100% / 50% 56% no-repeat, linear-gradient(to top left, transparent 49.85%, rgb(90 70 50 / .35) 50%, transparent 50.6%) 100% 100% / 50% 56% no-repeat; }
+  .env-flap { bottom: 38%; transform-origin: 50% 0; transform: rotateX(180deg); filter: drop-shadow(0 1px 1px rgb(60 40 30 / .55)); }
+  .env-flap::before { content: ""; position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 54% 97%, 50% 100%, 46% 97%); }
+  .env-seal { left: 50%; top: 44%; width: 21%; translate: -50% 0; opacity: 0; filter: drop-shadow(0 3px 3px rgb(40 10 8 / .5)); }
+  .post[data-sealed] .envelope { opacity: 1; transform: none; transition-delay: .3s; }
+  .post[data-sealed] .env-card { animation: env-in .75s .65s cubic-bezier(.5, 0, .3, 1) forwards; }
+  .post[data-sealed] .env-flap { animation: env-shut .5s 1.35s ease-in-out forwards; }
+  .post[data-sealed] .env-seal { animation: env-stamp .32s 1.8s cubic-bezier(.3, 0, .2, 1) forwards; }
+  @keyframes env-in { to { transform: none; } }
+  @keyframes env-shut { to { transform: rotateX(0); } }
+  @keyframes env-stamp { from { opacity: 0; transform: scale(1.7) rotate(-9deg); } 60% { opacity: 1; } to { opacity: 1; transform: rotate(-9deg); } }
+  .env-say { min-height: 1.5em; margin-top: 18px; font-weight: 500; } .env-say button { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .kinds, .write, .prints, .story, .find { scroll-margin-top: var(--bar); }
   .kinds { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(28px, 6vw, 110px); padding: clamp(56px, 11svh, 130px) var(--edge); }
   .kinds > div { display: grid; gap: 18px; align-content: start; } .kinds p { max-width: 34ch; }
@@ -76,6 +112,7 @@ h1, h2, p, li { text-wrap: pretty; }
   .kinds li { font-size: clamp(1.35rem, 2.1vw, 2.3rem); line-height: 1.2; padding: .32em 0; border-bottom: 1px solid #cdc6c3; break-inside: avoid; }
 
   .write { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 90px); align-items: start; padding: clamp(48px, 9svh, 110px) var(--edge); background: var(--color-stone) url(/set/marble.webp) 0 0 / 760px; }
+  .write { overflow-x: clip; }
   .write form { display: grid; gap: 20px; }
   .write legend, .write label:not(.chip, .fronts label) { display: block; margin-bottom: 7px; font-weight: 600; }
   .write textarea, .write input[type="number"], .search { border: 1.5px solid #6f5e5f; background: #fff; }
@@ -131,7 +168,9 @@ h1, h2, p, li { text-wrap: pretty; }
   @media (max-width: 860px) and (min-aspect-ratio: 20/21) { .words { width: 44vw; gap: 12px; } h1 { font-size: min(4.6vw, 11svh); } .lead { font-size: 1rem; } }
   @media (max-width: 860px) and (max-aspect-ratio: 21/20) {
     .hero { --edge: 20px; min-height: clamp(610px, calc(100svh - var(--bar)), 720px); padding-top: 26px; }
+    html[data-view="3d"] .hero { min-height: calc(100svh - var(--bar)); }
     .words { width: 100%; gap: 14px; }
+    .hung { top: 26px; translate: 0 0; width: calc(100% - 2 * var(--edge)); gap: 12px; }
     h1 { font-size: clamp(2.1rem, 9.6vw, 4.4rem); }
     .lead { font-size: 1.1rem; }
     .shown { width: 90vw; }
