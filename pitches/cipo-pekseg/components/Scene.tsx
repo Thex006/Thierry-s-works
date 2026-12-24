@@ -6,36 +6,46 @@ import * as THREE from "three";
 import { HDRLoader } from "three/examples/jsm/loaders/HDRLoader.js";
 import type { BreadId } from "@/lib/content";
 import { rest, smooth, stage } from "@/lib/stage";
-import { BREADS, RACK, RACKS, frameGeo, loaves, paperGeo, trayGeo, unpack, wheelGeo, type Spot } from "./rack";
+import { BREADS, RACK, RACKS, frameGeo, loaves, paperGeo, trayGeo, unpack, wheelGeo, type Loaf, type Spot } from "./rack";
 import { Pace, Warm } from "./Pace";
 
 const HAZE = "#dfe1df";
 /** How far out of focus the wall behind the rack is, as in a photo taken from this close. */
 const focus = { value: 2.4 };
-const SHINE: Partial<Record<BreadId, number>> = { croissant: 0.5, taska: 0.52, vizes: 0.62, bagel: 0.7, mak: 0.75 };
+/** Where the camera is between the stops. */
+const view = { t: 0 };
+/** The room's soft light, worked out once from the photographed workshop, so most surfaces don't have to look it up for every pixel. */
+const ROOM = { value: [[1.3714, 1.3910, 1.4211], [0.6612, 0.6896, 0.7188], [0.6008, 0.6243, 0.6443], [1.0800, 1.1267, 1.1852], [0.6801, 0.7057, 0.7441], [0.3896, 0.3988, 0.4111], [-0.0308, -0.0378, -0.0564], [0.5299, 0.5522, 0.5740], [0.7211, 0.7557, 0.8038]].map((c) => new THREE.Vector3(...(c as [number, number, number])).multiplyScalar(1.15)) };
+function matte(o: THREE.MeshLambertMaterialParameters, blur = false) {
+  const m = new THREE.MeshLambertMaterial(o);
+  m.onBeforeCompile = (s) => {
+    s.uniforms.uRoom = ROOM; s.uniforms.uFocus = focus;
+    s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nuniform vec3 uRoom[9]; uniform float uFocus;")
+      .replace("#include <lights_fragment_maps>", "irradiance += max(shGetIrradianceAt(inverseTransformDirection(geometryNormal, viewMatrix), uRoom), vec3(0.0));");
+    if (blur) s.fragmentShader = s.fragmentShader.replace("#include <map_fragment>", "diffuseColor *= texture2D(map, vMapUv, uFocus);")
+      .replace("#include <normal_fragment_maps>", "vec3 mapN = texture2D(normalMap, vNormalMapUv, uFocus).xyz * 2.0 - 1.0; mapN.xy *= normalScale; normal = normalize(tbn * mapN);");
+  };
+  m.customProgramCacheKey = () => `matte${blur}`;
+  return m;
+}
+const SHINE: Partial<Record<BreadId, number>> = { croissant: 0.5, taska: 0.52 };
 
 function useMats() {
-  const files = [...BREADS, ...BREADS.map((b) => `${b}-n`), "tile", "tile-n", "tile-r", "floor", "floor-n", "steel-r", "steel-n"];
+  const files = [...BREADS, ...BREADS.map((b) => `${b}-n`), "tile", "tile-n", "floor", "floor-n", "steel-r", "steel-n"];
   const tex = useLoader(THREE.TextureLoader, files.map((n) => `/tex/${n}.webp`));
   return useMemo(() => {
     const t = Object.fromEntries(files.map((n, i) => [n, tex[i]])) as Record<string, THREE.Texture>, v = (x: number) => new THREE.Vector2(x, x);
     const std = (o: THREE.MeshStandardMaterialParameters) => new THREE.MeshStandardMaterial(o);
     for (const n of [...BREADS, "tile", "floor"]) t[n].colorSpace = THREE.SRGBColorSpace;
     for (const n of files) t[n].anisotropy = 8;
-    for (const [n, x, y] of [["tile", 7, 3], ["tile-n", 7, 3], ["tile-r", 7, 3], ["floor", 7, 4], ["floor-n", 7, 4], ["steel-r", 1, 1], ["steel-n", 1, 1]] as const) { t[n].wrapS = t[n].wrapT = THREE.RepeatWrapping; t[n].repeat.set(x, y); }
-    const wall = std({ map: t.tile, normalMap: t["tile-n"], normalScale: v(0.9), roughnessMap: t["tile-r"], roughness: 1.15, envMapIntensity: 0.9 });
-    wall.onBeforeCompile = (s) => {
-      s.uniforms.uFocus = focus;
-      s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nuniform float uFocus;").replace("#include <map_fragment>", "diffuseColor *= texture2D(map, vMapUv, uFocus);")
-        .replace("#include <normal_fragment_maps>", "vec3 mapN = texture2D(normalMap, vNormalMapUv, uFocus).xyz * 2.0 - 1.0; mapN.xy *= normalScale; normal = normalize(tbn * mapN);");
-    };
+    for (const [n, x, y] of [["tile", 7, 3], ["tile-n", 7, 3], ["floor", 7, 4], ["floor-n", 7, 4], ["steel-r", 1, 1], ["steel-n", 1, 1]] as const) { t[n].wrapS = t[n].wrapT = THREE.RepeatWrapping; t[n].repeat.set(x, y); }
     return {
-      bread: Object.fromEntries(BREADS.map((b) => [b, std({ map: t[b], normalMap: t[`${b}-n`], normalScale: v(1), roughness: SHINE[b] ?? 0.86 })])) as Record<BreadId, THREE.MeshStandardMaterial>,
-      wall,
+      bread: Object.fromEntries(BREADS.map((b) => [b, SHINE[b] ? std({ map: t[b], normalMap: t[`${b}-n`], roughness: SHINE[b] }) : matte({ map: t[b], normalMap: t[`${b}-n`] })])) as unknown as Record<BreadId, THREE.Material>,
+      wall: matte({ map: t.tile, normalMap: t["tile-n"], normalScale: v(0.9) }, true),
       floor: std({ map: t.floor, normalMap: t["floor-n"], normalScale: v(0.5), roughness: 0.42, color: "#e6e3e0" }),
       steel: std({ color: "#eceff0", metalness: 1, roughness: 0.66, roughnessMap: t["steel-r"], normalMap: t["steel-n"], normalScale: v(0.12) }),
       tray: std({ color: "#c4c6c7", metalness: 1, roughness: 0.95, roughnessMap: t["steel-r"], normalMap: t["steel-n"], normalScale: v(0.3), side: THREE.DoubleSide }),
-      paper: std({ color: "#d8c3a2", roughness: 0.78, side: THREE.DoubleSide }),
+      paper: matte({ color: "#d8c3a2" }),
       rubber: std({ color: "#3a3b3d", roughness: 0.7 }),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -61,25 +71,27 @@ function Many({ geo, mat, at, cast = true, tint }: { geo: THREE.BufferGeometry; 
   return <instancedMesh ref={ref} args={[geo, mat, at.length]} castShadow={cast} receiveShadow />;
 }
 
-function Loaves({ id, geo, spots, m, blob }: { id: BreadId; geo: THREE.BufferGeometry; spots: Spot[]; m: Mats; blob: THREE.Material }) {
+function Loaves({ id, loaf, spots, m, blob }: { id: BreadId; loaf: Loaf; spots: Spot[]; m: Mats; blob: THREE.Material }) {
+  const geo = loaf.near, group = useRef<THREE.Group>(null);
+  useFrame(() => { const o = group.current!.children[0] as THREE.InstancedMesh, g = view.t > 3.55 ? loaf.far : loaf.near; if (o.geometry !== g) o.geometry = g; });
   const at = useMemo(() => spots.map((s) => s.m), [spots]);
   const under = useMemo(() => { const f = new THREE.Matrix4(); return spots.map((s) => { const b = geo.boundingBox!, k = (b.max.x - b.min.x), d = (b.max.z - b.min.z); return s.m.clone().multiply(f.makeScale(k * 1.22, 1, d * 1.22).setPosition(0, 0.012, 0)); }); }, [spots, geo]);
   const flat = useMemo(() => new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), []);
   const tint = useCallback((i: number, c: THREE.Color) => { const s = spots[i], w = 0.93 + s.tint * 0.1; c.setRGB(s.shade * w * 1.02, s.shade * w * (0.985 + s.tint * 0.02), s.shade * w * (0.95 + s.tint * 0.05)); }, [spots]);
-  return <><Many geo={geo} mat={m.bread[id]} at={at} tint={tint} /><Many geo={flat} mat={blob} at={under} cast={false} /></>;
+  return <group ref={group}><Many geo={geo} mat={m.bread[id]} at={at} tint={tint} /><Many geo={flat} mat={blob} at={under} cast={false} /></group>;
 }
 
 function Racks({ m }: { m: Mats }) {
   const buf = useLoader(THREE.FileLoader, "/tex/breads.bin", (l) => l.setResponseType("arraybuffer")) as ArrayBuffer;
   const d = useMemo(() => {
-    const geo = unpack(buf), size = Object.fromEntries(BREADS.map((b) => [b, geo[b].boundingBox!.getSize(new THREE.Vector3())])) as Record<BreadId, THREE.Vector3>;
+    const geo = unpack(buf), size = Object.fromEntries(BREADS.map((b) => [b, geo[b].near.boundingBox!.getSize(new THREE.Vector3())])) as Record<BreadId, THREE.Vector3>;
     const levels = RACKS[0].load.map((l) => l[0]), trays: THREE.Matrix4[] = [], frames: THREE.Matrix4[] = [], wheels: THREE.Matrix4[] = [];
     for (const k of RACKS) {
       const b = new THREE.Matrix4().makeRotationY(k.turn).setPosition(...k.at); frames.push(b);
       for (const y of levels) trays.push(new THREE.Matrix4().makeTranslation(0, y, Math.sin(y * 7.7 + k.at[0]) * 0.05).premultiply(b));
       [[-1, -1, 0.5], [1, -1, 1.2], [-1, 1, -0.4], [1, 1, 0.3]].forEach(([x, z, r]) => wheels.push(new THREE.Matrix4().makeRotationY(r).setPosition((x * RACK.w) / 2, 0.62, (z * RACK.d) / 2).premultiply(b)));
     }
-    return { geo, at: loaves(size), trays, frames, wheels, tray: trayGeo(), paper: paperGeo(), frame: frameGeo(levels), wheel: wheelGeo(), blob: new THREE.MeshBasicMaterial({ color: "#2a1405", map: spot(), alphaMap: null, transparent: true, opacity: 0.62, depthWrite: false }) };
+    return { geo, at: loaves(size), trays, frames, wheels, tray: trayGeo(), paper: paperGeo(), frame: frameGeo(levels), wheel: wheelGeo(), blob: new THREE.MeshBasicMaterial({ color: "#2a1405", map: spot(), transparent: true, opacity: 0.62, depthWrite: false }) };
   }, [buf]);
   return (
     <>
@@ -87,7 +99,7 @@ function Racks({ m }: { m: Mats }) {
       <Many geo={d.tray} mat={m.tray} at={d.trays} />
       <Many geo={d.paper} mat={m.paper} at={d.trays} cast={false} />
       <Many geo={d.wheel.tyre} mat={m.rubber} at={d.wheels} /><Many geo={d.wheel.fork} mat={m.steel} at={d.wheels} />
-      {BREADS.map((b) => d.at[b] && <Loaves key={b} id={b} geo={d.geo[b]} spots={d.at[b]!} m={m} blob={d.blob} />)}
+      {d.at.map((b, i) => <Loaves key={i} id={b.id} loaf={d.geo[b.id]} spots={b.spots} m={m} blob={d.blob} />)}
     </>
   );
 }
@@ -106,7 +118,7 @@ function Rig() {
   useFrame((_, dt) => {
     const goal = rest(stage.p), d = Math.min(dt, 0.1), q = s.current;
     q.t = q.t < 0 ? goal : q.t + (goal - q.t) * (1 - Math.exp(-d * 6));
-    const k = 1 - Math.exp(-d * 5), t = Math.max(0, q.t);
+    const k = 1 - Math.exp(-d * 5), t = Math.max(0, q.t); view.t = t;
     q.x += (stage.mx - q.x) * k * 0.4; q.y += (stage.my - q.y) * k * 0.4;
     const i = Math.min(SHOTS.length - 2, Math.floor(t)), f = smooth(t - i), a = SHOTS[i], b = SHOTS[i + 1];
     A.fromArray(a.pos).lerp(B.fromArray(b.pos), f); T.fromArray(a.at).lerp(U.fromArray(b.at), f);

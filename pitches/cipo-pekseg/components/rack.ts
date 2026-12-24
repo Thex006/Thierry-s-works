@@ -3,19 +3,21 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import type { BreadId } from "@/lib/content";
 
-/** One unit is 10 cm, so every loaf keeps the size it was scanned at. Offsets point into breads.bin. */
-const TABLE: [BreadId, number, number, number, number, number, number][] = [["cipo", 1470, 7800, 0, 17640, 23520, 29400], ["rozs", 1405, 7800, 45000, 61860, 67480, 73100], ["vekni", 826, 4494, 88700, 98612, 101916, 105220], ["magvas", 1496, 4494, 114208, 132160, 138144, 144128], ["tok", 1010, 5100, 153116, 165236, 169276, 173316], ["bagel", 941, 4500, 183516, 194808, 198572, 202336], ["bagett", 1058, 4500, 211336, 224032, 228264, 232496], ["vizes", 791, 3900, 241496, 250988, 254152, 257316], ["taska", 768, 3900, 265116, 274332, 277404, 280476], ["mak", 276, 1500, 288276, 291588, 292692, 293796], ["croissant", 1031, 5970, 296796, 309168, 313292, 317416]];
+/** One unit is 10 cm, so every loaf keeps the size it was scanned at. Offsets point into breads.bin: the last two are a light version for far away. */
+const TABLE: [BreadId, number, number, number, number, number, number, number, number][] = [["cipo", 1470, 7800, 0, 17640, 23520, 29400, 1260, 45000], ["rozs", 1405, 7800, 47520, 64380, 70000, 75620, 1260, 91220], ["vekni", 826, 4494, 93740, 103652, 106956, 110260, 1260, 119248], ["magvas", 1496, 4494, 121768, 139720, 145704, 151688, 1254, 160676], ["tok", 1010, 5100, 163184, 175304, 179344, 183384, 1260, 193584], ["bagel", 941, 4500, 196104, 207396, 211160, 214924, 1260, 223924], ["bagett", 1058, 4500, 226444, 239140, 243372, 247604, 1254, 256604], ["vizes", 791, 3900, 259112, 268604, 271768, 274932, 1260, 282732], ["taska", 768, 3900, 285252, 294468, 297540, 300612, 1260, 308412], ["mak", 276, 1500, 310932, 314244, 315348, 316452, 1260, 319452], ["croissant", 1031, 5970, 321972, 334344, 338468, 342592, 1260, 354532]];
 export const BREADS = TABLE.map((t) => t[0]);
+export type Loaf = { near: THREE.BufferGeometry; far: THREE.BufferGeometry };
 export function unpack(buf: ArrayBuffer) {
-  return Object.fromEntries(TABLE.map(([id, v, i, p, n, u, x]) => {
-    const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(buf, p, v * 3), 3));
-    g.setAttribute("normal", new THREE.BufferAttribute(new Int8Array(buf, n, v * 4), 4, true));
-    g.setAttribute("uv", new THREE.BufferAttribute(new Uint16Array(buf, u, v * 2), 2, true));
-    g.setIndex(new THREE.BufferAttribute(new Uint16Array(buf, x, i), 1));
-    g.computeBoundingBox(); g.computeBoundingSphere();
-    return [id, g];
-  })) as Record<BreadId, THREE.BufferGeometry>;
+  return Object.fromEntries(TABLE.map(([id, v, i, p, n, u, x, fi, fx]) => {
+    const near = new THREE.BufferGeometry(), far = new THREE.BufferGeometry();
+    near.setAttribute("position", new THREE.BufferAttribute(new Float32Array(buf, p, v * 3), 3));
+    near.setAttribute("normal", new THREE.BufferAttribute(new Int8Array(buf, n, v * 4), 4, true));
+    near.setAttribute("uv", new THREE.BufferAttribute(new Uint16Array(buf, u, v * 2), 2, true));
+    for (const k of ["position", "normal", "uv"]) far.setAttribute(k, near.getAttribute(k));
+    near.setIndex(new THREE.BufferAttribute(new Uint16Array(buf, x, i), 1)); far.setIndex(new THREE.BufferAttribute(new Uint16Array(buf, fx, fi), 1));
+    for (const g of [near, far]) { g.computeBoundingBox(); g.computeBoundingSphere(); }
+    return [id, { near, far }];
+  })) as Record<BreadId, Loaf>;
 }
 
 export const RACK = { w: 6.5, d: 4.3, top: 16.3 };
@@ -36,19 +38,20 @@ export const RACKS: { at: [number, number, number]; turn: number; load: [number,
 export function rng(seed: number) { let s = seed; return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; }
 
 export type Spot = { m: THREE.Matrix4; shade: number; tint: number; size: [number, number] };
+/** One batch per tray, so trays outside the picture cost nothing. */
 export function loaves(sizes: Record<BreadId, THREE.Vector3>) {
-  const r = rng(20001984), all: Partial<Record<BreadId, Spot[]>> = {}, q = new THREE.Quaternion(), e = new THREE.Euler(), p = new THREE.Vector3(), s = new THREE.Vector3(), base = new THREE.Matrix4();
+  const r = rng(20001984), all: { id: BreadId; spots: Spot[] }[] = [], q = new THREE.Quaternion(), e = new THREE.Euler(), p = new THREE.Vector3(), s = new THREE.Vector3(), base = new THREE.Matrix4();
   for (const k of RACKS) {
     base.makeRotationY(k.turn).setPosition(...k.at);
-    for (const [y, [id, nx, nz, size, turn]] of k.load) for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {
+    for (const [y, [id, nx, nz, size, turn]] of k.load) { const spots: Spot[] = []; all.push({ id, spots }); for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {
       const gx = (TRAY.w - 0.5) / nx, gz = (TRAY.d - 0.5) / nz, f = size * (0.96 + r() * 0.08);
       p.set((i - (nx - 1) / 2) * gx + (r() - 0.5) * 0.12, y + 0.045, (j - (nz - 1) / 2) * gz + (r() - 0.5) * 0.12);
       e.set((r() - 0.5) * 0.04, (turn * Math.PI) / 2 + (r() < 0.5 ? Math.PI : 0) + (r() - 0.5) * 0.3, (r() - 0.5) * 0.04);
       const m = new THREE.Matrix4().compose(p, q.setFromEuler(e), s.set(f, f, f)).premultiply(base), b = sizes[id];
       // Loaves at the back of a full rack get less light than the ones by the edge.
       const open = Math.min(1, 0.62 + 0.38 * ((p.z + TRAY.d / 2) / TRAY.d)) * (y > 15 ? 1 : 0.9 + 0.1 * Math.abs(p.x) / 3);
-      (all[id] ??= []).push({ m, shade: y > 15 ? 1 : open, tint: r(), size: [b.x * f, b.z * f] });
-    }
+      spots.push({ m, shade: y > 15 ? 1 : open, tint: r(), size: [b.x * f, b.z * f] });
+    } }
   }
   return all;
 }

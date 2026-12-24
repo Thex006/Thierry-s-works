@@ -76,7 +76,7 @@ p, li, dd { text-wrap: pretty; }
   .rise.in { opacity: 1; translate: 0 0; }
 }
 /* Chrome's own translation makes the headline longer */
-html.translated-ltr .display { font-size: 4.5rem; }
+html.translated-ltr .display { font-size: 4.25rem; }
 
 @media (prefers-reduced-motion: reduce) {
   .rise { opacity: 1; translate: 0 0; transition: none; }
