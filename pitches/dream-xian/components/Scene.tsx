@@ -80,7 +80,7 @@ function Table() {
       edge: new THREE.MeshStandardMaterial({ color: "#7d140b", roughness: 0.24 }),
       wood: new THREE.MeshStandardMaterial({ map: wood, color: "#5b3a26", roughness: 0.55 }),
       shade: new THREE.MeshBasicMaterial({ map: spot, transparent: true, depthWrite: false, toneMapped: false, opacity: 0.8 }),
-      plates: dishes.map((d, i) => ({ g: relief(d, d.key === "steam" ? 1.5 : 900 / 704), m: new THREE.MeshStandardMaterial({ color: "#000", emissive: "#fff", emissiveMap: pics[i], map: pics[i], transparent: true, alphaTest: 0.02, toneMapped: false, roughness: 0.42, envMapIntensity: 0.22 }) })),
+      plates: dishes.map((d, i) => ({ g: relief(d, d.key === "steam" ? 1.5 : 900 / 704), m: new THREE.MeshStandardMaterial({ color: "#000", emissive: "#fff", emissiveMap: pics[i], map: pics[i], transparent: true, alphaTest: 0.02, toneMapped: false, roughness: 0.42, envMapIntensity: 0.09 }) })),
     };
   }, [map, rm, wood, pics]);
   useFrame(() => { disc.current!.rotation.y = -turn.at * STEP; }, -1);
@@ -94,7 +94,8 @@ function Table() {
         {dishes.map((d, i) => (
           <group key={d.key} rotation={[0, i * STEP, 0]}>
             <group position={[0, 0, RING]}>
-              <mesh geometry={m.pad} material={m.shade} position={[0, 0.002, 0.03]} scale={(1.24 + d.tall) * d.size} renderOrder={1} />
+              {/* The lamp hangs over the middle of the table, so every shadow falls outwards. */}
+              <mesh geometry={m.pad} material={m.shade} position={[0, 0.002, 0.02 + (0.1 + d.tall * 0.4) * d.size]} scale={(1.5 + d.tall) * d.size} renderOrder={1} />
               <mesh geometry={m.plates[i].g} material={m.plates[i].m} position={[0, 0.004, 0]} renderOrder={2 + i} />
             </group>
           </group>
