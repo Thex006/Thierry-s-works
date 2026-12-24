@@ -85,7 +85,7 @@ export default function Scene({ active, onReady, onSlow }: { active: boolean; on
   const [warm, setWarm] = useState(false), [dpr, setDpr] = useState(1);
   const done = useCallback(() => { setWarm(true); setTimeout(onReady, 120); }, [onReady]);
   return (
-    <Canvas className="canvas" shadows={{ type: THREE.PCFShadowMap }} frameloop={warm && active ? "always" : "never"} dpr={dpr} gl={{ antialias: true, powerPreference: "high-performance" }} camera={{ position: [0, 9, 16], fov: FOV, near: 2, far: 60 }}
+    <Canvas className="canvas" frameloop={warm && active ? "always" : "never"} dpr={dpr} gl={{ antialias: true, powerPreference: "high-performance" }} camera={{ position: [0, 9, 16], fov: FOV, near: 2, far: 60 }}
       onCreated={({ gl }) => { gl.toneMapping = THREE.NeutralToneMapping; gl.toneMappingExposure = 1; }}>
       <color attach="background" args={["#0d0f16"]} />
       <Suspense fallback={null}>

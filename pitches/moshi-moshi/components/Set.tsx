@@ -57,8 +57,8 @@ export function Curtain({ wide, view, still = false, print = true }: { wide: boo
       {Array.from({ length: n }, (_, i) => (
         <group key={i} position={[i * w, CLOTH.y + CLOTH.h, 0]} ref={(g) => { refs.current[i] = g; }}>
           <group position={[0, -CLOTH.h, 0]}>
-            <mesh geometry={cloth[i % 4]} material={mat} receiveShadow />
-            {print && signs.filter((s) => s.p === i).map((s) => <mesh key={s.c} geometry={s.g} material={ink[s.c]} renderOrder={1} receiveShadow />)}
+            <mesh geometry={cloth[i % 4]} material={mat} />
+            {print && signs.filter((s) => s.p === i).map((s) => <mesh key={s.c} geometry={s.g} material={ink[s.c]} renderOrder={1} />)}
           </group>
         </group>
       ))}
@@ -100,7 +100,7 @@ export function Belt({ length = 34 }: { length?: number }) {
   const shade = useShade();
   return (
     <>
-      <instancedMesh ref={ref} args={[geo, mat, n]} receiveShadow frustumCulled={false} />
+      <instancedMesh ref={ref} args={[geo, mat, n]} frustumCulled={false} />
       <mesh material={shade} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.008, 0]}><planeGeometry args={[48, 1.96]} /></mesh>
     </>
   );
@@ -125,9 +125,9 @@ export function Frame({ hole = false }: { hole?: boolean }) {
   return (
     <>
       {!hole && <mesh material={m.dark} rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.1, 0]}><planeGeometry args={[48, 2.1]} /></mesh>}
-      {[-1.05, 1.05].map((z) => <mesh key={z} geometry={rail} material={m.rail} position={[0, -0.04, z]} castShadow receiveShadow />)}
-      <mesh geometry={board[0]} material={m.wood} position={[0, -0.13, 3.64]} receiveShadow />
-      <mesh geometry={board[1]} material={m.wood} position={[0, -0.13, -1.39]} receiveShadow />
+      {[-1.05, 1.05].map((z) => <mesh key={z} geometry={rail} material={m.rail} position={[0, -0.04, z]} />)}
+      <mesh geometry={board[0]} material={m.wood} position={[0, -0.13, 3.64]} />
+      <mesh geometry={board[1]} material={m.wood} position={[0, -0.13, -1.39]} />
       <mesh material={m.back} position={[0, 0.5, -2.6]}><planeGeometry args={[26, 2.6]} /></mesh>
     </>
   );
@@ -163,13 +163,13 @@ export function Dish({ d, i, food = true, foodRef }: { d: Dishes; i: number; foo
   const p = plates[i], h = p.w * p.ratio, z = Math.min(0.44, h / 2 / Math.sin(TILT) + 0.02);
   return (
     <>
-      <mesh geometry={d.body} material={d.clay[i]} castShadow receiveShadow />
+      <mesh geometry={d.body} material={d.clay[i]} />
       <mesh geometry={d.rim} material={d.edge[i]} position={[0, 0.212, 0]} />
       <mesh material={d.shade} rotation={[-Math.PI / 2, 0, 0]} position={[0.13, 0.012, -0.05]} renderOrder={1}><planeGeometry args={[2.05, 1.95]} /></mesh>
       {food && (
         <group ref={foodRef}>
           <mesh material={d.shade} rotation={[-Math.PI / 2, 0, 0]} position={[0.02, 0.075, z - 0.2]} renderOrder={2}><planeGeometry args={[p.w * 1.18, 0.86]} /></mesh>
-          <mesh geometry={d.card} material={d.food[i]} position={[0, 0.062, z]} rotation={[-TILT, 0, 0]} scale={[p.w, h, 1]} castShadow renderOrder={3} />
+          <mesh geometry={d.card} material={d.food[i]} position={[0, 0.062, z]} rotation={[-TILT, 0, 0]} scale={[p.w, h, 1]} renderOrder={3} />
         </group>
       )}
     </>
@@ -177,7 +177,7 @@ export function Dish({ d, i, food = true, foodRef }: { d: Dishes; i: number; foo
 }
 
 /** The blurred room from the photo, with two long soft lamps hung over the counter for the plates and steel to reflect. */
-export function Light({ still = false }: { still?: boolean }) {
+export function Light() {
   const sky = useLoader(HDRLoader, "/tex/room.hdr"), { scene, gl } = useThree();
   useLayoutEffect(() => {
     sky.mapping = THREE.EquirectangularReflectionMapping;
@@ -194,7 +194,7 @@ export function Light({ still = false }: { still?: boolean }) {
   return (
     <>
       <hemisphereLight args={["#ffffff", "#c9b8a4", 0.5]} />
-      <directionalLight position={[-6.5, 8.5, 5.5]} castShadow intensity={3} color="#fff1dd" shadow-mapSize={still ? [4096, 2048] : [2048, 1024]} shadow-bias={-0.0008} shadow-normalBias={0.02} shadow-radius={4} shadow-camera-left={-8} shadow-camera-right={8} shadow-camera-top={4.5} shadow-camera-bottom={-3} shadow-camera-near={2} shadow-camera-far={20} />
+      <directionalLight position={[-6.5, 8.5, 5.5]} intensity={3} color="#fff1dd" />
     </>
   );
 }
