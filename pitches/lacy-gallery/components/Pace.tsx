@@ -38,26 +38,30 @@ export function Warm({ onReady, setDpr }: { onReady: () => void; setDpr: (d: num
   return null;
 }
 
-/** Keeps 3D smooth: lowers the resolution first, and asks for the 2D page only if that is not enough. */
+const LOW = 0.8;
+
+/** Keeps 3D smooth: lowers the resolution first, tries once to raise it again, and asks for the 2D page last. */
 export function Pace({ onSlow, dpr, setDpr }: { onSlow: () => void; dpr: number; setDpr: (d: number) => void }) {
-  const s = useRef({ wait: 1.5, t: 0, n: 0, bad: 0 });
+  const s = useRef({ wait: 2, t: 0, n: 0, bad: 0, good: 0, tried: false });
   useFrame((_, dt) => {
     const w = s.current;
     // Browsers slow down pages nobody is looking at, so only measure while this one has focus.
-    if (!document.hasFocus()) { w.wait = 1; w.t = w.n = w.bad = 0; return; }
+    if (!document.hasFocus()) { w.wait = 1; w.t = w.n = w.bad = w.good = 0; return; }
     if (w.wait > 0) { w.wait -= Math.min(dt, 0.5); return; }
     w.t += dt; w.n++;
-    if (w.t < 0.9) return;
+    if (w.t < 0.8) return;
     const fps = w.n / w.t;
     w.t = w.n = 0;
-    const low = 0.8;
-    if (fps < 32 && dpr > low + 0.01) {
-      setDpr(fps < 14 ? low : dpr > 1.01 ? 1 : low);
+    w.good = fps > 55 ? w.good + 1 : 0;
+    w.bad = fps < 34 ? w.bad + 1 : 0;
+    if (w.bad >= 2 && dpr > LOW) {
+      const next = fps > 14 && dpr > 1 ? 1 : LOW;
+      setDpr(next);
       w.wait = 0.5; w.bad = 0;
-      return;
-    }
-    w.bad = fps < 22 ? w.bad + 1 : 0;
-    if (w.bad >= 2) onSlow();
+    } else if (w.good >= 4 && dpr < 1 && !w.tried) {
+      w.tried = true; w.good = 0; w.wait = 0.3;
+      setDpr(1);
+    } else if (w.bad >= 2 && fps < 22) onSlow();
   });
   return null;
 }
