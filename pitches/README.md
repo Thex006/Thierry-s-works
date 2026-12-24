@@ -15,6 +15,7 @@ Unofficial website concepts by Kitebright Studio, one folder per company. Each i
 | `mark-nicholas-design` | 3019 | A pencil drawing turns into a finished kitchen, then pick the finishes, look around and check if an island fits |
 | `orrin-vale-kitchens` | 3020 | The same kitchen site under a made-up brand, as an example for the Kitebright website. Not a pitch, so it has no real company in it |
 | `sinai-and-sons` | 3021 | Four scanned antiques on a marble shelf in front of a real William Morris textile. Drag to turn each one, then get a list of photos to send |
+| `husseys-butchers` | 3022 | A long sheet of pink butcher's paper seen from above, real photos cut out and scanned vegetables that roll in, a roast planner and live opening hours |
 
 Every demo must: say it is unofficial, send `X-Robots-Tag: noindex` (see `vercel.json`), use only facts from public sources, have a 3D/2D switch that refreshes the page into the chosen version and drops to 2D on slow devices, and look clearly different from the others.
 

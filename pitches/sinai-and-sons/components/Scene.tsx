@@ -60,7 +60,7 @@ function Room() {
     cloth.wrapS = THREE.MirroredRepeatWrapping; cloth.repeat.set(80 / 2.66, 1);
     for (const t of [a, r, k]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(80 / 9, 0.55); }
     return {
-      wall: new THREE.MeshLambertMaterial({ map: cloth, bumpMap: cloth, bumpScale: 0.6 }),
+      wall: new THREE.MeshLambertMaterial({ map: cloth }),
       top: new THREE.MeshStandardMaterial({ map: a, roughnessMap: r, normalMap: k, roughness: 0.55, color: "#f3efe9" }),
       under: new THREE.MeshLambertMaterial({ color: "#12383a" }),
     };
