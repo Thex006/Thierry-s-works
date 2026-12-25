@@ -127,16 +127,19 @@ export function make(gl: THREE.WebGLRenderer, kit: Kit) {
   const LEVEL = /* glsl */ `uniform sampler2D tLevel; uniform float uPile; float pile(vec2 q, float lod) { return min(textureLod(tLevel, vec2((268.0 - q.y / 0.0003125) / 512.0, 1.0 - (q.x + 0.026) / 0.32), lod).r * 12.75, uPile); }`;
   const fg = new THREE.BufferGeometry(); fg.setAttribute("aP", new THREE.BufferAttribute(kit.get(H.foam.p), 4, false)); fg.setAttribute("aN", new THREE.BufferAttribute(kit.get(H.foam.n), 4, true)); fg.setIndex(new THREE.BufferAttribute(kit.get(H.foam.i), 1));
   const FOAMV = /* glsl */ `attribute vec4 aP, aN; uniform float uPile; varying vec3 vN, vAt; varying float vL, vY; void main() { vec3 q = vec3(${H.foam.box.map((x) => x.toFixed(4)).slice(0, 3).join(",")}) + vec3(${H.foam.box.map((x) => x.toFixed(4)).slice(3).join(",")}) * aP.xyz / 65535.0; vL = aP.w; vY = q.y; float t = clamp((uPile - vL) / 1.7, 0.0, 1.0), k = 1.0 - t; k = k * k; q.y = (vL + q.y) * ${TH} + k * 0.34 + 0.0004; float s = mod(vL, 2.0) * 2.0 - 1.0; q.x += s * k * 0.34 * (0.6 + 0.4 * sin(vL * 2.4)); q.z += cos(vL * 1.7) * k * 0.12; float a = s * k * 0.9; vec2 c = q.xz - vec2(0.13, 0.0); q.xz = vec2(cos(a) * c.x - sin(a) * c.y, sin(a) * c.x + cos(a) * c.y) + vec2(0.13, 0.0); vec3 n = aN.xyz; n.xz = vec2(cos(a) * n.x - sin(a) * n.z, sin(a) * n.x + cos(a) * n.z); if (t <= 0.0) q.y = -50.0; vN = n; vAt = q; gl_Position = projectionMatrix * viewMatrix * vec4(q, 1.0); }`;
-  const foam = new THREE.Mesh(fg, new THREE.ShaderMaterial({ uniforms: { ...lit, uPile, uMill, tLevel: val(T.level), uTint: val(tint) }, vertexShader: FOAMV, fragmentShader: `precision highp float; varying vec3 vN, vAt; varying float vL, vY; uniform vec3 uTint[12]; uniform float uMill; ${LIGHT}${LIT}${LEVEL}
+  const foamU = { ...lit, uPile, uMill, tLevel: val(T.level), tGrain: val(T.grain), uTint: val(tint) };
+  const [foamAll, foamCut] = [{}, { CUT: "1" }].map((defines) => new THREE.ShaderMaterial({ defines: defines as Record<string, string>, uniforms: foamU, vertexShader: FOAMV, fragmentShader: `precision highp float; varying vec3 vN, vAt; varying float vL, vY; uniform vec3 uTint[12]; uniform float uMill; uniform sampler2D tGrain; ${LIGHT}${LIT}${LEVEL}
     void main() {
-      if (vAt.x < uMill + 0.012 * (noise(vAt.xz * 160.0) - 0.5)) discard;
+      #ifdef CUT
+        if (vAt.x < uMill + 0.012 * (noise(vAt.xz * 160.0) - 0.5)) discard;
+      #endif
       vec3 N = normalize(vN), V = normalize(uEye - vAt), a = uTint[int(vL + 0.5)]; float far = length(uEye - vAt), h = vL + vY; vec2 q = vAt.xz;
-      float cell = noise(q * 2600.0 + vAt.y * 900.0) * 0.6 + noise(q * 1100.0 + vAt.y * 2100.0) * 0.4, fine = smoothstep(0.55, 0.12, far); a *= 1.0 + (cell - 0.5) * 0.34 * fine; N = normalize(N + (vec3(noise(q * 1500.0), noise(q * 1500.0 + 9.0), noise(q * 1500.0 + 21.0)) - 0.5) * 0.24 * fine);
-      float o = 1.0; for (int i = 1; i < 6; i++) { float l = float(i) + 0.6; o -= max(0.0, pile(q + N.xz * 0.0008 * exp2(l), l) - h) * 0.17 / l; } o = clamp(o, 0.12, 1.0); o *= mix(1.0, 0.55 + 0.45 * vY, step(N.y, 0.5));
-      float s = 1.0; vec2 dir = uSun.xz / uSun.y; for (int i = 1; i < 9; i++) { float t = float(i) * 0.55; s = min(s, 1.0 - smoothstep(0.0, 0.7, pile(q + dir * t * ${TH}, 1.0) - (h + t) - 0.12)); }
+      float fine = smoothstep(0.6, 0.12, far); vec3 pore = texture2D(tGrain, (q + vAt.y * vec2(0.7, 1.3)) * 17.0).rgb - 0.5; a *= 1.0 + (pore.r + pore.g) * 0.55 * fine; N = normalize(N + vec3(pore.r, 0.0, pore.g) * 0.5 * fine);
+      float o = 1.0; for (int i = 1; i < 5; i++) { float l = float(i) * 1.2 + 0.5; o -= max(0.0, pile(q + N.xz * 0.0008 * exp2(l), l) - h) * 0.21 / l; } o = clamp(o, 0.12, 1.0); o *= mix(1.0, 0.55 + 0.45 * vY, step(N.y, 0.5));
+      float s = 1.0; vec2 dir = uSun.xz / uSun.y; float j = hash(gl_FragCoord.xy) * 0.8; for (int i = 1; i < 6; i++) { float t = (float(i) - j) * 0.95; s = min(s, 1.0 - smoothstep(0.0, 0.7, pile(q + dir * t * ${TH}, 1.0) - (h + t) - 0.12)); }
       float l = max(dot(N, uSun), 0.0) * s, rim = pow(1.0 - max(dot(N, V), 0.0), 3.0); vec3 c = a * (sky(uSh, yaw(N)) * o * 1.25 + uSunC * l) + (sky(uSh, yaw(N)) * o * 0.25 + uSunC * l * 0.10) * rim + uSunC * PI * shine(N, V, uSun, 0.62) * 0.035 * s;
       gl_FragColor = show(c * uExpo);
-    }` })); foam.frustumCulled = false; foam.renderOrder = 1; stage.add(foam);
+    }` })), foam = new THREE.Mesh(fg, foamAll); foam.frustumCulled = false; foam.renderOrder = 1; stage.add(foam);
   const foamDark = new THREE.Mesh(fg, new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: { uPile, uMill }, vertexShader: FOAMV, fragmentShader: "varying vec3 vAt; uniform float uMill; void main() { if (vAt.x < uMill) discard; gl_FragColor = vec4(1.0); }" })); foamDark.frustumCulled = false; night.add(foamDark);
 
   // ---- the floor: two places at once while the wave runs through it
@@ -144,53 +147,77 @@ export function make(gl: THREE.WebGLRenderer, kit: Kit) {
   for (let z = 0; z <= NZ; z++) for (let x = 0; x <= NX; x++) { gp[o++] = (x / NX) * 2 - 1; gp[o++] = (z / NZ) * 2 - 1; }
   o = 0; for (let z = 0; z < NZ; z++) for (let x = 0; x < NX; x++) { const a = z * (NX + 1) + x; gi.set([a, a + NX + 1, a + 1, a + 1, a + NX + 1, a + NX + 2], o); o += 6; }
   const floorG = new THREE.BufferGeometry(); floorG.setAttribute("aQ", new THREE.BufferAttribute(gp, 2)); floorG.setIndex(new THREE.BufferAttribute(gi, 1));
-  const BARE = 5, two = (n: string) => `${n}A, ${n}B`;
-  const land = { uGrid: val(new V4(0.13, 0, 0.16, 5)), uGrid2: val(0.12), uSteps: val(Array.from({ length: 9 }, () => new V3(0, 0, 0))), uBare: val(Array.from({ length: BARE }, (_, i) => { const k = i - 1; return new V3(k * 0.5, Math.abs(k % 2) * 0.17, k % 2 ? -1 : 1); })), uBareOn: val(1), uSlip: val(0),
+  const two = (n: string) => `${n}A, ${n}B`;
+  const land = { uGrid: val(new V4(0.13, 0, 0.16, 5)), uGrid2: val(0.12), uSteps: val(Array.from({ length: 9 }, () => new V3(0, 0, 0))), uBareOn: val(1), uSlip: val(0),
     uTileA: val(new V4()), uTileB: val(new V4()), uFinA: val(new V4()), uFinB: val(new V4()), uShA: val<THREE.Vector3[]>([]), uShB: val<THREE.Vector3[]>([]), uSunA: val(new V3()), uSunB: val(new V3()), uSunCA: val(new V3()), uSunCB: val(new V3()), uGainA: val(new V3(1, 1, 1)), uGainB: val(new V3(1, 1, 1)), uYawA: val(0), uYawB: val(0), uExpoA: val(1), uExpoB: val(1), uVeilA: val(new V3(1, 1, 1)), uVeilB: val(new V3(1, 1, 1)),
     tGA: val<THREE.Texture>(G.beach.g), tGB: val<THREE.Texture>(G.shop.g), tNA: val<THREE.Texture>(G.beach.n), tNB: val<THREE.Texture>(G.shop.n), tBA: val<THREE.Texture>(G.beach.b), tBB: val<THREE.Texture>(G.shop.b), tEA: lit.tEnv, tEB: lit.tEnvB };
-  const PRINT = /* glsl */ `uniform sampler2D tBare, tStep; uniform vec3 uSteps[9], uBare[${BARE}]; uniform float uBareOn;
-    float dent(vec2 q) { float h = 0.0;
-      if (uBareOn > 0.5) for (int i = 0; i < ${BARE}; i++) { vec2 r = q - uBare[i].xy; r.y *= uBare[i].z; vec2 u = vec2((268.0 - r.y / 0.0003125) / 512.0, 1.0 - (r.x + 0.026) / 0.32); if (u.x > 0.0 && u.x < 1.0 && u.y > 0.0 && u.y < 1.0) h += textureLod(tBare, u, 0.0).r; }
-      for (int i = 0; i < 9; i++) if (uSteps[i].z != 0.0) { vec2 r = q - uSteps[i].xy; r.y *= sign(uSteps[i].z); vec2 u = vec2((0.0629 - r.y) / 0.1258, (r.x + 0.02) / 0.343); if (u.x > 0.0 && u.x < 1.0 && u.y > 0.0 && u.y < 1.0) h += textureLod(tStep, u, 0.0).r * abs(uSteps[i].z); }
-      return h; }`;
+  /* No two prints overlap, so the place itself says which print to look up. */
+  const PRINT = /* glsl */ `uniform sampler2D tBare, tStep; uniform vec3 uSteps[9]; uniform float uBareOn;
+    float dent(vec2 q) {
+      if (uBareOn > 0.5) { float k = clamp(floor((q.x - 0.134) / 0.5 + 0.5), -1.0, 3.0), odd = mod(abs(k), 2.0); vec2 r = vec2(q.x - k * 0.5, (q.y - odd * 0.17) * (1.0 - 2.0 * odd)), u = vec2((268.0 - r.y / 0.0003125) / 512.0, 1.0 - (r.x + 0.026) / 0.32); return u.x > 0.0 && u.x < 1.0 && u.y > 0.0 && u.y < 1.0 ? textureLod(tBare, u, 0.0).r : 0.0; }
+      float k = q.y > 0.075 ? 2.0 * floor((q.x - 0.55) / 0.8 + 0.5) + 1.0 : q.x > 2.76 ? 8.0 : 2.0 * floor((q.x - 0.15) / 0.8 + 0.5); if (k < 1.0 || k > 8.0) return 0.0;
+      vec3 s = uSteps[int(k) - 1]; if (s.z == 0.0) return 0.0; vec2 r = q - s.xy; r.y *= sign(s.z); vec2 u = vec2((0.0629 - r.y) / 0.1258, (r.x + 0.02) / 0.343); return u.x > 0.0 && u.x < 1.0 && u.y > 0.0 && u.y < 1.0 ? textureLod(tStep, u, 0.0).r * abs(s.z) : 0.0; }`;
   const BACKDROP = /* glsl */ `float veil(vec3 d) { return smoothstep(0.0, 2.6, uWave.z - 5.0 - max(0.0, d.y + 0.12) * 24.0 - abs(atan(d.x, -d.z)) * 1.6); } vec3 view(sampler2D t, vec3 d, float w, float lod) { float c = cos(w), s = sin(w); vec3 e = vec3(c * d.x + s * d.z, d.y, c * d.z - s * d.x); vec2 u = vec2(atan(e.x, -e.z) / 3.9085 + 0.5, 1.0 - (asin(clamp(e.y, -1.0, 1.0)) + 0.7624) / 1.6413); vec3 k = textureLod(t, clamp(u, 0.004, 0.996), lod).rgb; return k * k * 4.0; }`;
-  const ground = new THREE.Mesh(floorG, new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: { ...land, uWave, uEye: lit.uEye, uPile, uMill, uTime, tBare: val(T.bare), tStep: val(T.step), tPress: val(T.press), tLevel: val(T.level), tTouch: val(T.touch), tShade: val(shade.depthTexture!), uFrom: val(new THREE.Matrix4()), uFoot: val([new V4(), new V4()]), uShadeOn: val(1), uLaser: val(new V4(-1, 0, 0, 0)) },
-    vertexShader: `attribute vec2 aQ; uniform vec4 uGrid, ${two("uTile")}; uniform float uGrid2; uniform sampler2D ${two("tN")}; varying vec3 vAt; varying float vD; ${WAVE}${PRINT}
-      void main() { vec2 e = aQ * aQ * aQ * aQ * aQ, q = uGrid.xy + aQ * vec2(uGrid.z, uGrid2) + e * uGrid.w; if (uWave.z > 90.0 && uTileB.w > 0.5) q.y = max(q.y, ${BACK.toFixed(3)}); float l = max(0.0, log2(length(q - uGrid.xy) * 3.0 + 0.7) + 1.4), m = wave(q), hA = (textureLod(tNA, q / uTileA.x, l).b - 1.0) * uTileA.y, hB = (textureLod(tNB, q / uTileB.x, l).b - 1.0) * uTileB.y, d = dent(q); if (uBareOn > 0.5) { vec2 o = vec2(0.0007, -0.0007); d = d * 0.3 + (dent(q + o.xx) + dent(q + o.xy) + dent(q + o.yx) + dent(q + o.yy)) * 0.175; } vD = d; vAt = vec3(q.x, mix(hA + d * uTileA.z, hB + d * uTileB.z, m) + 0.012 * m * (1.0 - m) * 4.0 * step(uWave.z, 3.0), q.y); gl_Position = projectionMatrix * viewMatrix * vec4(vAt, 1.0); }`,
-    fragmentShader: `precision highp float; varying vec3 vAt; varying float vD; uniform vec3 uEye; uniform vec4 ${two("uTile")}, ${two("uFin")}; uniform vec3 uShA[9], uShB[9], ${two("uSun")}, ${two("uSunC")}, ${two("uGain")}, ${two("uVeil")}; uniform float ${two("uYaw")}, ${two("uExpo")}, uShadeOn, uTime, uMill; uniform sampler2D ${two("tG")}, ${two("tN")}, ${two("tB")}, ${two("tE")}, tShade, tTouch, tPress; uniform mat4 uFrom; uniform vec4 uFoot[2], uLaser;
+  const floorU = { ...land, uWave, uEye: lit.uEye, uPile, uMill, uTime, tBare: val(T.bare), tStep: val(T.step), tPress: val(T.press), tLevel: val(T.level), tTouch: val(T.touch), tShade: val(shade.depthTexture!), uFrom: val(new THREE.Matrix4()), uFoot: val([new V4(), new V4()]), uShadeOn: val(1), uLaser: val(new V4(-1, 0, 0, 0)) };
+  const FLOORV = `attribute vec2 aQ; uniform vec4 uGrid, ${two("uTile")}; uniform float uGrid2; uniform sampler2D ${two("tN")}; varying vec3 vAt; varying float vD; ${WAVE}${PRINT}
+      void main() { vec2 e = aQ * aQ * aQ * aQ * aQ, q = uGrid.xy + aQ * vec2(uGrid.z, uGrid2) + e * uGrid.w; float m = 1.0, hA = 0.0, l = max(0.0, log2(length(q - uGrid.xy) * 3.0 + 0.7) + 1.4);
+      #ifdef ONE
+        if (uTileB.w > 0.5) q.y = max(q.y, ${BACK.toFixed(3)});
+      #else
+        m = wave(q); hA = (textureLod(tNA, q / uTileA.x, l).b - 1.0) * uTileA.y;
+      #endif
+      float hB = (textureLod(tNB, q / uTileB.x, l).b - 1.0) * uTileB.y, d = dent(q); if (uBareOn > 0.5) { vec2 o = vec2(0.0007, -0.0007); d = d * 0.3 + (dent(q + o.xx) + dent(q + o.xy) + dent(q + o.yx) + dent(q + o.yy)) * 0.175; } vD = d; vAt = vec3(q.x, mix(hA + d * uTileA.z, hB + d * uTileB.z, m) + 0.012 * m * (1.0 - m) * 4.0 * step(uWave.z, 3.0), q.y); gl_Position = projectionMatrix * viewMatrix * vec4(vAt, 1.0); }`;
+  const FLOORF = `precision highp float; varying vec3 vAt; varying float vD; uniform vec3 uEye; uniform vec4 ${two("uTile")}, ${two("uFin")}; uniform vec3 uShA[9], uShB[9], ${two("uSun")}, ${two("uSunC")}, ${two("uGain")}, ${two("uVeil")}; uniform float ${two("uYaw")}, ${two("uExpo")}, uShadeOn, uTime, uMill; uniform sampler2D ${two("tG")}, ${two("tN")}, ${two("tB")}, ${two("tE")}, tShade, tTouch, tPress; uniform mat4 uFrom; uniform vec4 uFoot[2], uLaser;
       ${LIGHT}${WAVE}${PRINT}${LEVEL}${BACKDROP}
-      float lee() { vec4 s = uFrom * vec4(vAt, 1.0); vec3 k = s.xyz * 0.5 + 0.5; if (k.x < 0.0 || k.x > 1.0 || k.y < 0.0 || k.y > 1.0) return 1.0; float r = 0.0, a = hash(gl_FragCoord.xy) * 6.28; for (int i = 0; i < 8; i++) { float w = a + float(i) * 2.4, d = 0.0010 + 0.0022 * sqrt(float(i)); r += step(k.z - 0.003, texture2D(tShade, k.xy + vec2(cos(w), sin(w)) * d).r); } return mix(1.0, r / 8.0, uShadeOn); }
+      float lee() { if (uShadeOn <= 0.0) return 1.0; vec4 s = uFrom * vec4(vAt, 1.0); vec3 k = s.xyz * 0.5 + 0.5; if (k.x < 0.0 || k.x > 1.0 || k.y < 0.0 || k.y > 1.0) return 1.0; float r = 0.0, a = hash(gl_FragCoord.xy) * 6.28; for (int i = 0; i < 8; i++) { float w = a + float(i) * 2.4, d = 0.0010 + 0.0022 * sqrt(float(i)); r += step(k.z - 0.003, texture2D(tShade, k.xy + vec2(cos(w), sin(w)) * d).r); } return mix(1.0, r / 8.0, uShadeOn); }
       float touch() { float o = 1.0; for (int i = 0; i < 2; i++) if (uFoot[i].w > 0.0) { vec2 r = vAt.xz - uFoot[i].xy; r.y *= sign(uFoot[i].w); float k = clamp(uFoot[i].z / 0.09, 0.0, 1.0), g = 1.0 + 0.5 * k; vec2 u = vec2((0.0839 - r.y / g) / 0.1677, (r.x + 0.02) / 0.343); u.y = (u.y - 0.5) / g + 0.5; if (u.x > 0.0 && u.x < 1.0 && u.y > 0.0 && u.y < 1.0) o *= 1.0 - 0.86 * textureLod(tTouch, u, 1.0 + 4.6 * k).r * (1.0 - 0.6 * k); } return o; }
       vec3 paint(vec4 tile, vec4 fin, vec3 sh[9], vec3 sun, vec3 sunc, vec3 gain, sampler2D tG, sampler2D tN, sampler2D tE, vec2 gx, vec2 gy, float w, float lee, float tch, float far) {
         vec2 q = vAt.xz, u = q / tile.x; gx /= tile.x; gy /= tile.x;
         vec3 a = textureGrad(tG, u, gx, gy).rgb, k = textureGrad(tN, u, gx, gy).rgb; a *= a; a *= gain; vec2 s = (k.rg * 2.0 - 1.0) * fin.z; float near = smoothstep(1.4, 0.25, far), grit = 0.0, inn = 1.0, d = 0.0, cave = 1.0;
         if (tile.z > 0.5) {
           a *= 0.86 + 0.3 * noise(q * 9.0); float e = 0.0009; d = dent(q); vec2 g = vec2(dent(q + vec2(e, 0.0)) - d, dent(q + vec2(0.0, e)) - d) / e; s += vec2(-g.x, g.y);
-          float n0 = noise(q * 1500.0), n1 = noise(q * 3300.0); grit = near * smoothstep(0.75, 0.25, far); a *= 1.0 + (n0 * 0.6 + n1 * 0.4 - 0.5) * 0.7 * grit; s += (vec2(noise(q * 1700.0 + 3.0), noise(q * 1700.0 + 17.0)) - 0.5) * 0.9 * grit;
-          if (d < 0.02 && abs(d) > 0.0001 || length(g) > 0.02) { vec2 dir = sun.xz / sun.y; for (int i = 1; i < 11; i++) { float t = float(i) * float(i) * 0.00042; inn = min(inn, 1.0 - smoothstep(0.0, 0.0016, dent(q + dir * t) - (d + t))); } cave = clamp(1.0 + d * 34.0, 0.42, 1.0); }
+          grit = near * smoothstep(0.75, 0.25, far); if (grit > 0.01) { a *= 1.0 + (noise(q * 1500.0) * 0.6 + noise(q * 3300.0) * 0.4 - 0.5) * 0.7 * grit; s += (vec2(noise(q * 1700.0 + 3.0), noise(q * 1700.0 + 17.0)) - 0.5) * 0.9 * grit; }
+          if (d < 0.02 && abs(d) > 0.0001 || length(g) > 0.02) { vec2 dir = sun.xz / sun.y; for (int i = 1; i < 8; i++) { float t = float(i) * float(i) * 0.00086; inn = min(inn, 1.0 - smoothstep(0.0, 0.0016, dent(q + dir * t) - (d + t))); } cave = clamp(1.0 + d * 34.0, 0.42, 1.0); }
           a *= mix(1.0, 0.74, smoothstep(-0.002, -0.011, d) * fin.w);
         }
         vec3 N = normalize(vec3(s.x, 1.0, -s.y)), V = normalize(uEye - vAt); float o = mix(1.0, smoothstep(0.0, 0.75, k.b) * 0.75 + 0.25, step(0.005, tile.y)) * cave * tch, c0 = cos(w), s0 = sin(w); vec3 Nw = vec3(c0 * N.x + s0 * N.z, N.y, c0 * N.z - s0 * N.x);
         float l = max(dot(N, sun), 0.0) * lee * inn; vec3 c = a * (sky(sh, Nw) * o + sunc * l * (0.4 + 0.6 * o)), R = reflect(-V, N); R.y = abs(R.y); vec3 Rw = vec3(c0 * R.x + s0 * R.z, R.y, c0 * R.z - s0 * R.x);
         float f = (0.035 + 0.6 * pow(1.0 - max(dot(N, V), 0.0), 5.0) * (1.0 - fin.x)) * fin.y; c += mirror(tE, Rw, fin.x * 6.0 + 0.5) * f * o * o * mix(0.35, 1.0, lee) + sunc * PI * shine(N, V, sun, fin.x + 0.06) * f * lee * inn;
-        if (tile.z > 0.5) c += sunc * 26.0 * lee * inn * grit * step(0.992, hash(floor(q * 2100.0))) * pow(max(0.0, 1.0 - abs(dot(normalize(V + sun), normalize(vec3(hash(floor(q * 2100.0) + 3.0) - 0.5, 0.7, hash(floor(q * 2100.0) + 7.0) - 0.5))) - 0.93) * 14.0), 2.0) * fin.y;
+        if (grit > 0.01) c += sunc * 26.0 * lee * inn * grit * step(0.992, hash(floor(q * 2100.0))) * pow(max(0.0, 1.0 - abs(dot(normalize(V + sun), normalize(vec3(hash(floor(q * 2100.0) + 3.0) - 0.5, 0.7, hash(floor(q * 2100.0) + 7.0) - 0.5))) - 0.93) * 14.0), 2.0) * fin.y;
         return c;
       }
       void main() {
-        vec2 q = vAt.xz, gx = dFdx(q), gy = dFdy(q); vec3 v = vAt - uEye; float far = length(v), m = wave(q), L = lee(), t = touch(); vec3 A = vec3(0.0), B = vec3(0.0);
+        vec2 q = vAt.xz, gx = dFdx(q), gy = dFdy(q); vec3 v = vAt - uEye; float far = length(v), L = lee(), t = touch(); vec3 A = vec3(0.0), B = vec3(0.0);
+        #ifdef ONE
+          #define SAND B
+        #else
+          #define SAND A
+          float m = wave(q);
+        #endif
         // foam and insole darken the bench around them
         if (uPile > 0.0) { float o = 0.0; for (int i = 3; i < 7; i++) o += pile(q, float(i)) * 0.045; t *= 1.0 - min(0.75, o) * step(0.01, uPile); }
-        float hz = smoothstep(1.5, 4.2, length(vAt.xz - uEye.xz)); m = mix(m, veil(v / far), smoothstep(0.3, 1.0, hz));
+        float hz = smoothstep(1.5, 4.2, length(vAt.xz - uEye.xz));
+        #ifdef ONE
+          if (hz < 1.0 || uTileB.w > 0.5) B = paint(uTileB, uFinB, uShB, uSunB, uSunCB, uGainB, tGB, tNB, tEB, gx, gy, uYawB, L, t, far); if (uTileB.w < 0.5) B = mix(B, view(tBB, v / far, uYawB, 0.0) * uVeilB, hz); B *= uExpoB;
+        #else
+        m = mix(m, veil(v / far), smoothstep(0.3, 1.0, hz));
         if (m < 0.999) { if (uTileA.w > 0.5 && q.y < ${(BACK - 0.0001).toFixed(4)}) { if (m < 0.5) discard; } A = paint(uTileA, uFinA, uShA, uSunA, uSunCA, uGainA, tGA, tNA, tEA, gx, gy, uYawA, L, t, far); if (uTileA.w < 0.5) A = mix(A, view(tBA, v / far, uYawA, 0.0) * uVeilA, hz); A *= uExpoA; }
         if (m > 0.001) { if (uTileB.w > 0.5 && q.y < ${(BACK - 0.0001).toFixed(4)}) { if (m > 0.5) discard; } B = paint(uTileB, uFinB, uShB, uSunB, uSunCB, uGainB, tGB, tNB, tEB, gx, gy, uYawB, L, t, far); if (uTileB.w < 0.5) B = mix(B, view(tBB, v / far, uYawB, 0.0) * uVeilB, hz); B *= uExpoB; }
+        #endif
         if (uLaser.w > 0.0) { // a line of light reads the print, the colours of the pressure stay behind it
           vec2 u = vec2((268.0 - q.y / 0.0003125) / 512.0, 1.0 - (q.x + 0.026) / 0.32); float in_ = step(0.0, u.x) * step(u.x, 1.0) * step(0.0, u.y) * step(u.y, 1.0), P = textureLod(tPress, clamp(u, 0.0, 1.0), 0.0).r * in_, x = q.x - uLaser.x - vD * 1.9, done = smoothstep(0.0, -0.012, x) * uLaser.w;
           float k = P * 12.0, w = fwidth(k), ln = smoothstep(w * 1.6, 0.0, abs(fract(k - 0.5) - 0.5)) * smoothstep(0.03, 0.08, P); vec3 r = clamp(vec3(1.7 * P - 0.45 + 1.1 * smoothstep(0.45, 0.62, P), 1.35 - abs(P - 0.5) * 2.9, 1.25 - 2.6 * P), 0.0, 1.0); r = mix(vec3(0.12, 0.08, 0.75), r, smoothstep(0.0, 0.2, P)); r *= r;
-          float g = dot(A, vec3(0.33)); A = mix(A, (r * 1.5 + 0.02) * (g * 1.5 + 0.03) + r * ln * 0.75, done * smoothstep(0.03, 0.07, P) * 0.92); A = mix(A, A * 0.42, uLaser.w * (1.0 - smoothstep(0.03, 0.07, P) * done) * uLaser.z);
-          A += vec3(1.0, 0.05, 0.03) * (exp(-x * x * 9.0e5) * 5.0 + exp(-x * x * 9.0e3) * 0.35) * uLaser.w * uLaser.y * smoothstep(0.17, 0.12, abs(q.y));
+          float g = dot(SAND, vec3(0.33)); SAND = mix(SAND, (r * 1.5 + 0.02) * (g * 1.5 + 0.03) + r * ln * 0.75, done * smoothstep(0.03, 0.07, P) * 0.92); SAND = mix(SAND, SAND * 0.42, uLaser.w * (1.0 - smoothstep(0.03, 0.07, P) * done) * uLaser.z);
+          SAND += vec3(1.0, 0.05, 0.03) * (exp(-x * x * 9.0e5) * 5.0 + exp(-x * x * 9.0e3) * 0.35) * uLaser.w * uLaser.y * smoothstep(0.17, 0.12, abs(q.y));
         }
-        gl_FragColor = show(mix(A, B, m));
-      }` })); ground.frustumCulled = false; ground.renderOrder = 2; stage.add(ground);
+        #ifdef ONE
+          gl_FragColor = show(B);
+        #else
+          gl_FragColor = show(mix(A, B, m));
+        #endif
+      }`;
+  /* One place needs half the work of two, and without discard the shoes hide the floor behind them for free. */
+  const [floorOne, floorTwo] = [{ ONE: "1" }, {}].map((defines) => new THREE.ShaderMaterial({ defines: defines as Record<string, string>, side: THREE.DoubleSide, uniforms: floorU, vertexShader: FLOORV, fragmentShader: FLOORF })), ground = new THREE.Mesh(floorG, floorTwo); ground.frustumCulled = false; ground.renderOrder = 2; stage.add(ground);
 
   // ---- what is behind it all
   const uInv = val(new THREE.Matrix4()), uTurn = val(new THREE.Matrix3()), uBlur = val(3);
@@ -217,7 +244,7 @@ export function make(gl: THREE.WebGLRenderer, kit: Kit) {
     `uniform vec3 uTint[12]; void main() { if (vA < 0.01) discard; vec2 q = gl_PointCoord * 2.0 - 1.0; if (abs(q.x) + 0.6 * abs(q.y) > 0.9) discard; vec3 c = uTint[int(vC.y * 11.9)] * (sky(uSh, vec3(0.0, 1.0, 0.0)) * 1.2 + uSunC * 0.7) * vC.z; gl_FragColor = vec4(show(c * uExpo).rgb, vA); }`, { uMill, uGo: val(0), uTint: val(tint) });
   bits(520, `uniform float uSnow; void main() { vec3 b = vec3(2.6, 1.6, 2.6), q = mod(position * b + vec3(0.12 * sin(uTime * 0.4 + position.y * 20.0) - uTime * 0.08, -uTime * (0.16 + 0.14 * position.x), 0.0) - uEye, b) - b * 0.5 + uEye; vec4 c = viewMatrix * vec4(q, 1.0); vA = uSnow * step(0.0, q.y) * smoothstep(0.15, 0.5, -c.z); vC = vec3(0.0); float d = -c.z; gl_PointSize = vA > 0.0 ? clamp(uTall * (0.006 + 0.007 * abs(1.0 / d - 1.0)) / d, 1.0, 34.0) : 0.0; vA *= 0.9 / (1.0 + 2.5 * abs(1.0 / d - 1.0)); gl_Position = projectionMatrix * c; }`,
     `void main() { if (vA < 0.01) discard; float r = length(gl_PointCoord - 0.5) * 2.0; gl_FragColor = vec4(show(vec3(0.95) * (sky(uSh, vec3(0.0, 1.0, 0.0)) * 1.6 + uSunC * 0.6) * uExpo).rgb, smoothstep(1.0, 0.55, r) * vA); }`, { uSnow });
-  const crumbs = (stage.children[stage.children.length - 2] as THREE.Points).material as THREE.ShaderMaterial, floorM = ground.material as THREE.ShaderMaterial;
+  const crumbs = (stage.children[stage.children.length - 2] as THREE.Points).material as THREE.ShaderMaterial, floorM = floorTwo;
 
   /* our floor under its own light should be as bright as the floor in the panorama */
   const gain = Object.fromEntries(SPOTS.map((s) => {
@@ -225,7 +252,7 @@ export function make(gl: THREE.WebGLRenderer, kit: Kit) {
     const t = w.l.tint ?? [1, 1, 1]; return [s, new V3(...(s === "shop" ? [1.5, 1.7, 2.1] : [0, 1, 2].map((c) => Math.min(2.4, (w.ground[c] * t[c]) / (mean[c] * (up[c] + w.sunc.getComponent(c) * w.sun.y))))) as [number, number, number])];
   })) as Record<Spot, THREE.Vector3>;
 
-  return { stage, night, eye, from, shade, lit, land, uWave, uTime, uPile, uMill, uInv, uTurn, uBlur, uPuff, uKind, uSnow, uTall, crumbs, floorM, last, insole, left, right, foam, foamDark, place, gain, G, all: [...Object.values(G).flatMap((x) => Object.values(x)), ...Object.values(T)] };
+  return { stage, night, eye, from, shade, lit, land, uWave, uTime, uPile, uMill, uInv, uTurn, uBlur, uPuff, uKind, uSnow, uTall, crumbs, ground, floorOne, floorTwo, floorM, last, insole, left, right, foam, foamAll, foamCut, foamDark, place, gain, G, all: [...Object.values(G).flatMap((x) => Object.values(x)), ...Object.values(T)] };
 }
 
 /* the camera: place, x y z, looks at x y z, lens. From the walk on, x is counted from the shoes. */
@@ -253,7 +280,7 @@ export function act(F: Film, gl: THREE.WebGLRenderer, p: number, time: number, w
   let A: Spot = "beach", B: Spot = "shop", wx = 0.13, wz = 0, r = 19 * Math.pow(lin(p, AT.bench, AT.bench + 0.035), 2);
   if (f >= 1) { let i = 0; while (i < ROUTE.length - 1 && f >= ROUTE[i + 1][0]) i++; B = ROUTE[i][1]; A = i ? ROUTE[i - 1][1] : "shop"; wx = LAND(ROUTE[i][0]) + 0.1; wz = LANE; r = 19 * Math.pow(lin(f, ROUTE[i][0], ROUTE[i][0] + 1.3), 2); }
   else if (p > AT.bench + 0.035) { A = B = "shop"; r = 99; }
-  F.uWave.value.set(wx, wz, r, 0);
+  const single = r <= 0 || r >= 19; if (single) { A = B = r <= 0 ? A : B; r = 99; } F.ground.material = single ? F.floorOne : F.floorTwo; F.uWave.value.set(wx, wz, r, 0);
   const L = F.land, a = F.place[A], b = F.place[B], near = part(r, 0.05, 1.6);
   const fill = (s: "A" | "B", n: Spot, k: typeof a) => {
     const u = L as unknown as Record<string, { value: unknown }>, l = k.l, g = F.G[n];
@@ -278,7 +305,7 @@ export function act(F: Film, gl: THREE.WebGLRenderer, p: number, time: number, w
   for (let i = 0; i < 9; i++) { const k = i + 1, on = f > 4 ? (k <= STEPS ? part(f, k - 0.04, k + 0.16) : 0) : 0; L.uSteps.value[i].set(LAND(k), k % 2 ? LANE : 0, k % 2 ? -on : on); }
 
   // foam, insole
-  const pile = 13.8 * lin(p, AT.stack[0], AT.stack[1]), cut = lin(p, AT.mill[0], AT.mill[1]), there = p > AT.stack[0] && p < AT.shoe[1] + 0.01; F.uPile.value = there && cut < 1 ? pile : 0; F.uMill.value = cut > 0 ? mix(-0.05, 0.29, cut) : -1; F.foam.visible = F.foamDark.visible = there && cut < 1; F.crumbs.uniforms.uGo.value = cut > 0.02 && cut < 0.98 ? 1 : 0;
+  const pile = 13.8 * lin(p, AT.stack[0], AT.stack[1]), cut = lin(p, AT.mill[0], AT.mill[1]), there = p > AT.stack[0] && p < AT.shoe[1] + 0.01; F.uPile.value = there && cut < 1 ? pile : 0; F.uMill.value = cut > 0 ? mix(-0.05, 0.29, cut) : -1; F.foam.visible = F.foamDark.visible = there && cut < 1; F.foam.material = cut > 0 ? F.foamCut : F.foamAll; F.crumbs.uniforms.uGo.value = cut > 0.02 && cut < 0.98 ? 1 : 0;
   const slide = part(p, AT.shoe[0] - 0.02, AT.shoe[0] + 0.03); F.insole.on = there && cut > 0 && slide < 1; F.insole.own.uCut.value = mix(-0.05, 0.29, cut); F.insole.own.uM.value.compose(v.set(0, 0.0005 + 0.05 * slide, 0), q0.setFromAxisAngle(v2.set(1, 0, 0), 0), one); F.insole.own.uM.value.multiply(M.makeScale(1 - 0.02 * slide, 1 - 0.5 * slide, 1 - 0.1 * slide));
 
   // the last: comes down on the insole, goes to its peg on the wall, comes back, gets its shoe, is pulled out again
