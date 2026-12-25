@@ -50,12 +50,13 @@ export function make(gl: THREE.WebGLRenderer, land: Land, pics: THREE.Texture[],
     : [[0, ...first, ...look, fov, 0], [0.03, ...first, ...look, fov, 0], [0.085, ...w(-0.16, 0.98, 0.5), ...w(0, 0.95, 0), 34, 0.55], [0.115, ...w(-0.022, 0.8, 0.27), ...w(0.013, 0.8, 0), 33, 1], [0.21, ...w(0.034, 1.08, 0.24), ...w(0.012, 1.08, 0), 33, 1], [0.3, ...w(-0.008, 0.88, 0.25), ...w(0.012, 0.9, 0), 33, 1], [0.355, ...w(0.004, 0.98, 0.2), ...w(0.004, 0.98, 0), 33, 1], [CUT, ...w(0, 1.02, 0.085), ...w(0, 1.02, 0), 33, 1]];
   const view = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }), far = new THREE.PerspectiveCamera(50, 1, 0.3, 60000); cloth.own.tView.value = view.texture;
   // close up, everything behind the ski goes out of focus, as in a macro photo
-  const soft = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }), lens = { tBack: { value: soft.texture }, uR: { value: new THREE.Vector2() }, uL: { value: 0 } };
-  const back = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: lens, vertexShader: "varying vec2 vQ; void main(){ vQ=uv; gl_Position=vec4(position.xy,1.,1.); }", fragmentShader: `varying vec2 vQ; uniform sampler2D tBack; uniform vec2 uR; uniform float uL; void main(){ vec3 c=vec3(0.); float w=0.; for(int i=0;i<30;i++){ float f=float(i)+.5,r=sqrt(f/30.),a=f*2.39996; vec3 s=min(textureLod(tBack,vQ+vec2(cos(a),sin(a))*r*uR,uL).rgb,vec3(3.)); float k=1.+dot(s,s)*.25; c+=s*k; w+=k; } gl_FragColor=vec4(c/w,1.);
+  const soft = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }), calm = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType }), lens = { tBack: { value: soft.texture }, tCalm: { value: null as THREE.Texture | null }, uR: { value: new THREE.Vector2() }, uL: { value: 0 }, uCalm: { value: 0 } };
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: lens, vertexShader: "varying vec2 vQ; void main(){ vQ=uv; gl_Position=vec4(position.xy,1.,1.); }", fragmentShader: `varying vec2 vQ; uniform sampler2D tBack,tCalm; uniform vec2 uR; uniform float uL,uCalm; void main(){ vec3 c=vec3(0.); float w=0.; if(uCalm>.5){ c=texture2D(tCalm,vQ).rgb; w=1.; } else for(int i=0;i<30;i++){ float f=float(i)+.5,r=sqrt(f/30.),a=f*2.39996; vec3 s=min(textureLod(tBack,vQ+vec2(cos(a),sin(a))*r*uR,uL).rgb,vec3(3.)); float k=1.+dot(s,s)*.25; c+=s*k; w+=k; } gl_FragColor=vec4(c/w,1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }` })); back.frustumCulled = false; back.renderOrder = -10; back.visible = false; scene.add(back);
-  return { gl, scene, land, u, mine, row, pair, cloth: cloth.own, snow, puff, fire, film, view, far, mats, tall, hills, blue, back, soft, lens, drawn: false, turn: 0 };
+  const desk = new THREE.Scene(); desk.add(new THREE.Mesh(back.geometry, back.material)); desk.children[0].frustumCulled = false;
+  return { gl, scene, land, u, mine, row, pair, cloth: cloth.own, snow, puff, fire, film, view, far, mats, tall, hills, blue, back, soft, calm, desk, lens, drawn: false, turn: 0 };
 }
 export type Set3D = ReturnType<typeof make>;
 
@@ -119,8 +120,12 @@ export function act(s: Set3D, cam: THREE.PerspectiveCamera, p: number, time: num
   if (blur > 0 || !warmed) {
     const pr = s.gl.getPixelRatio() / 2, W = Math.round(w * pr), H = Math.round(h * pr), fresh = s.soft.width !== W || s.soft.height !== H || !warmed || blur < 1; if (fresh) s.soft.setSize(W, H);
     // once it is fully out of focus, every second frame will do
-    if (fresh || ++s.turn % 2) { const fire = s.fire.visible; s.mine.visible = s.fire.visible = s.back.visible = false; s.gl.setRenderTarget(s.soft); s.gl.render(s.scene, cam); s.gl.setRenderTarget(null); s.mine.visible = true; s.fire.visible = fire; }
-    s.lens.uR.value.set(0.05 / a, 0.05).multiplyScalar(blur); s.lens.uL.value = Math.max(0, Math.log2((0.05 * blur * H) / 3.2)); s.back.visible = true; if (warmed) s.row.visible = s.hills.visible = s.blue.visible = s.snow.visible = false;
+    if (fresh || ++s.turn % 2) { const fire = s.fire.visible; s.mine.visible = s.fire.visible = s.back.visible = false; s.gl.setRenderTarget(s.soft); s.gl.render(s.scene, cam);
+      s.lens.uR.value.set(0.05 / a, 0.05).multiplyScalar(blur); s.lens.uL.value = Math.max(0, Math.log2((0.05 * blur * H) / 3.2)); s.lens.uCalm.value = 0;
+      // the blur itself is so soft that a small picture of it is enough
+      if (blur === 1 || !warmed) { s.calm.setSize(W >> 1, H >> 1); s.lens.tCalm.value = null; s.gl.setRenderTarget(s.calm); s.gl.render(s.desk, cam); s.lens.tCalm.value = s.calm.texture; s.lens.uCalm.value = 1; }
+      s.gl.setRenderTarget(null); s.mine.visible = true; s.fire.visible = fire; }
+    s.back.visible = true; if (warmed) s.row.visible = s.hills.visible = s.blue.visible = s.snow.visible = false;
   }
 }
 export { LONG };
