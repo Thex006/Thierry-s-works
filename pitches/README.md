@@ -34,6 +34,7 @@ Unofficial website concepts by Kitebright Studio, one folder per company. Each i
 | `musicland` | 3038 | A turntable's needle lands, you ride inside the groove past a hair like a log, then flick a crate and 7,319 sleeves make one record |
 | `chelsea-fishmonger` | 3039 | The ice on a fishmonger's counter opens and you fall into the sea: a mackerel shoal, a flatfish in the sand, up past a boat to St Michael's Mount, and a wave freezes back into the counter |
 | `sensitiv` | 3040 | Orthopaedic shoemaker in Budapest, in Hungarian. Every scroll is a step: a footprint in the sand is scanned, becomes foam, an insole and a last on a wall of a thousand, then the finished shoes walk through a street, a park, snow and back to the beach |
+| `tower-ceramics` | 3041 | Tile merchant in Camden Town. One tile is missing from a glazed wall: the camera flies through the gap into a hall where a Victorian floor lays itself, dives through a gap in that floor into a pool where a mosaic sea bass wakes up, drops into a warehouse and finds the missing tile. Floor planner in a real room with real light, and a wall that turns into the visitor's own tile |
 
 Every demo must: say it is unofficial, send `X-Robots-Tag: noindex` (see `vercel.json`), use only facts from public sources, have a 3D/2D switch that refreshes the page into the chosen version and drops to 2D on slow devices, and look clearly different from the others.
 
