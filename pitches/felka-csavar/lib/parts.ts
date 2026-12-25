@@ -69,7 +69,7 @@ export function workshop(gl: THREE.WebGLRenderer, kit: Kit, spots: { at: number;
       if (vW.y > -0.22 && length(vW.xz) < min(0.48, 0.5 + vW.y * 0.9) * uSunk) discard; // where the head has gone in
       vec2 a, b; float x = seen(mA, dA, a) * (1.0 - uMix), y = seen(mB, dB, b) * uMix;
       vec3 p1 = texture2D(tA, a).rgb, p2 = texture2D(tB, b).rgb;
-      gl_FragColor = vec4(mix(vW.y < -0.15 ? mix(textureLod(tA, 1.0 - abs(1.0 - mod(a, 2.0)), 0.5).rgb, textureLod(tB, 1.0 - abs(1.0 - mod(b, 2.0)), 0.5).rgb, uMix) : min(p1, p2) * (length(vW) > 99.0 ? 1.0 : 0.6), (p1 * x + p2 * y) / max(x + y, 1e-6), smoothstep(0.004, 0.06, x + y)), 1.0); // seen from neither place: a dark gap, or plain wood on the boards
+      gl_FragColor = vec4(mix(vW.y < -0.15 ? mix(textureLod(tA, 1.0 - abs(1.0 - mod(a, 2.0)), 0.5).rgb, textureLod(tB, 1.0 - abs(1.0 - mod(b, 2.0)), 0.5).rgb, uMix) : mix(mix(p1, p2, uMix), min(p1, p2) * (length(vW) > 99.0 ? 1.0 : 0.6), smoothstep(0.0, 0.4, min(uMix, 1.0 - uMix))), (p1 * x + p2 * y) / max(x + y, 1e-6), smoothstep(0.004, 0.06, x + y)), 1.0); // seen from neither place: a dark gap, or plain wood on the boards. Standing where a picture was taken, that picture is right everywhere
       #include <colorspace_fragment>
     }` });
   const quad = (p: number[]) => { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); g.setIndex([0, 1, 2, 0, 2, 3]); return g; };
