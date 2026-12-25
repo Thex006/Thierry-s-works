@@ -32,6 +32,7 @@ Unofficial website concepts by Kitebright Studio, one folder per company. Each i
 | `suli-si` | 3036 | Suli Sí Bt., Budapest ski hire (Hungarian). A worn ski is ground with sparks, waxed and polished into a mirror; the camera flies in and skis down the real slope above St. Moritz (swisstopo height maps, light worked out beforehand), then over the frozen lake where ski tracks write 35. Ski length finder, service prices. |
 | `lacquer-chest` | 3037 | Antiques fly off a shop shelf and dress a film set, then a ship, then you walk out of the cinema screen |
 | `musicland` | 3038 | A turntable's needle lands, you ride inside the groove past a hair like a log, then flick a crate and 7,319 sleeves make one record |
+| `chelsea-fishmonger` | 3039 | The ice on a fishmonger's counter opens and you fall into the sea: a mackerel shoal, a flatfish in the sand, up past a boat to St Michael's Mount, and a wave freezes back into the counter |
 
 Every demo must: say it is unofficial, send `X-Robots-Tag: noindex` (see `vercel.json`), use only facts from public sources, have a 3D/2D switch that refreshes the page into the chosen version and drops to 2D on slow devices, and look clearly different from the others.
 
