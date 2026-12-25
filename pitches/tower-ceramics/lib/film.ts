@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import { BASE, GLAZE, HALLG, POOL, FLOORL, HALL } from "./glsl";
+import { BASE, GLAZE, HALLG, PEER, POOL, FLOORL, HALL } from "./glsl";
 
 /* One film: a tile is missing from a wall. The visitor flies through the gap into a hall where a floor lays itself,
    dives through a gap in that floor into a pool, follows a mosaic fish through a gap in the pool, and lands in the warehouse,
@@ -110,7 +110,7 @@ export function make(gl: THREE.WebGLRenderer, kit: Kit) {
     if (o.wrap) t.wrapS = t.wrapT = THREE.RepeatWrapping; if (o.pano) t.wrapS = THREE.RepeatWrapping; if (o.aniso) t.anisotropy = Math.min(8, sharp); t.needsUpdate = true; all.push(t); return t;
   };
   const T = { bokeh: tex("b_market", { pano: true }), hall: tex("e_hall", { pano: true }), light: tex("l_hall"), sky: tex("e_pool", { pano: true }), shed: tex("e_shed", { pano: true }), floor: tex("floor", { aniso: true }), screed: tex("screed", { wrap: true }), sea: tex("sea", { near: true }), net: tex("caustic", { wrap: true }), box: tex("box", { aniso: true }) };
-  const eye = new THREE.PerspectiveCamera(36, 1, 0.012, 70), one = { uEye: val(new V3()), uFade: val(0), uVeil: val(new V3(1, 1, 1)), uTime: val(0) };
+  const eye = new THREE.PerspectiveCamera(36, 1, 0.012, 70), one = { uEye: val(new V3()), uFade: val(0), uVeil: val(new V3(1, 1, 1)), uTime: val(0), uRaw: val(0) };
   const glazed = { tMarket: val(T.hall), tShedE: val(T.shed), uPlace: val(0), uTurn: val(0), uDull: val(0) };
   const rooms = { tHall: val(T.hall), uLoH: val(new V3(HALL.x0, 0, HALL.z0)), uHiH: val(new V3(HALL.x1, HALL.top, HALL.z1)) };
   const wet = { tSea: val(T.sea), tNet: val(T.net), tSky: val(T.sky), uBox: val(new V4(OUT[0] - 3.2, GAP[0] + 3.4, GAP[1], 4.6)), uGap2: val(new V4(OUT[0], OUT[1], SEA[0], SEA[1])) };
@@ -203,12 +203,13 @@ export function make(gl: THREE.WebGLRenderer, kit: Kit) {
   ]), mat(PLAIN, `varying vec3 vP, vN; uniform vec3 uEye; ${POOL}
     void main() { float d = distance(uEye, vP); vec2 q = abs(vN.y) > 0.5 ? vP.xz : abs(vN.x) > 0.5 ? vP.zy : vP.xy; float w = max(length(dFdx(q)), length(dFdy(q))); vec3 c = pool(vP, vN, w);
       vec2 g = max(abs(vP.xz - uGap2.xy) - 0.15, 0.0); if (vN.y > 0.5) c += vec3(1.0, 0.72, 0.42) * exp(-length(g) * 5.0) * 0.30; gl_FragColor = show(water(c, d)); }`, wet)));
-  /* The top of the water: from above it shows the pool, from below the sky in a bright round window and a mirror around it. Two small shaders, because one big one crashed the driver of Intel laptops. */
-  const top_ = sheets([[[b.x, TOP, s0], [b.y, TOP, s0], [b.y, TOP, s1], [b.x, TOP, s1], Y]]), SEEN = `varying vec3 vP, vN; uniform vec3 uEye; ${POOL}${SKYF} void main() { vec3 d = vP - uEye; float far = length(d); d /= far; vec2 s = swell(vP.xz) * mix(1.0, 0.35, smoothstep(2.0, 9.0, far));`;
+  /* The top of the water: from above it shows the pool, from below the sky in a bright round window and a mirror around it. The pool in it comes from a small picture (see glass), because working it out twice per pixel crashed the driver of Intel laptops. */
+  const pane = new THREE.WebGLRenderTarget(1024, 512, { samples: 4 }), paneU = { ...wet, tPane: val(pane.texture), uPane: val(new THREE.Matrix4()) }, top_ = sheets([[[b.x, TOP, s0], [b.y, TOP, s0], [b.y, TOP, s1], [b.x, TOP, s1], Y]]);
+  const SEEN = `varying vec3 vP, vN; uniform vec3 uEye; ${POOL}${SKYF}${PEER} void main() { vec3 d = vP - uEye; float far = length(d); d /= far; vec2 s = swell(vP.xz) * mix(1.0, 0.35, smoothstep(2.0, 9.0, far));`;
   const lid = still(new THREE.Mesh(top_, mat(PLAIN, `${SEEN} vec3 n = normalize(vec3(-s.x, 1.0, -s.y)); float f = fresnel(-dot(n, d), 0.03);
-      gl_FragColor = show(inside(vP, refract(d, n, 0.75), 0.003) * 1.25 + sky(reflect(d, n), 1.0) * f * 1.1 + vec3(1.0, 0.95, 0.85) * shine(n, -d, normalize(vec3(-0.1, 1.0, 0.2)), 0.12) * 0.4); }`, wet)));
+      gl_FragColor = show(peer(vP, refract(d, n, 0.75)) * 1.25 + sky(reflect(d, n), 1.0) * f * 1.1 + vec3(1.0, 0.95, 0.85) * min(shine(normalize(n - vec3(s.x, 0.0, s.y) * 4.0), -d, normalize(vec3(-0.1, 1.0, 0.2)), 0.10) * 0.12, 1.2)); }`, paneU)));
   const under = still(new THREE.Mesh(top_, mat(PLAIN, `${SEEN} vec3 n = normalize(vec3(s.x, -1.0, s.y)), r = refract(d, n, 1.333); float shut = step(dot(r, r), 0.5), f = mix(fresnel(max(dot(r, -n), 0.0), 0.03), 1.0, shut);
-      vec3 out_ = (sky(mix(r, vec3(0, 1, 0), shut), 1.0) * 1.25 + vec3(7.0, 6.4, 5.0) * smoothstep(0.965, 0.997, dot(r, LAMP / length(LAMP)))) * (1.0 - shut); gl_FragColor = show(water(mix(out_, inside(vP, reflect(d, n), 0.012), f), far)); }`, wet)));
+      vec3 c = (sky(mix(r, vec3(0, 1, 0), shut), 1.0) * 1.25 + vec3(7.0, 6.4, 5.0) * smoothstep(0.965, 0.997, dot(r, LAMP / length(LAMP)))) * (1.0 - shut); gl_FragColor = show(mix(water(c, far), peer(vP, reflect(d, n)), f)); }`, paneU)));
   /* The bass: every stone of it, both sides. */
   const stones = kit.bass.byteLength / 10, raw = new DataView(kit.bass), place = new Float32Array(stones * 8), tint = new Uint8Array(stones * 8), lean = new Float32Array(stones * 4);
   for (let i = 0; i < stones; i++) for (let side = 0; side < 2; side++) { const o = (i * 2 + side) * 4; place.set([-(raw.getUint16(i * 10, true) - 190) * 0.016, -(raw.getUint16(i * 10 + 2, true) - 235) * 0.016, raw.getUint8(i * 10 + 4) / 255, side ? -1 : 1], o); for (let c = 0; c < 3; c++) tint[o + c] = raw.getUint8(i * 10 + 5 + c); lean.set([-raw.getInt8(i * 10 + 8) / 500 / 0.016, -raw.getInt8(i * 10 + 9) / 500 / 0.016], (i * 2 + side) * 2); }
@@ -239,7 +240,7 @@ export function make(gl: THREE.WebGLRenderer, kit: Kit) {
   const bubU = { uDrop: val(0), uAt: val(new V3()), tSky: val(T.sky) }, foam = still(new THREE.Mesh(bubG, mat(`attribute vec4 aB; uniform float uDrop, uTime; uniform vec3 uAt; varying vec2 vQ; varying float vA, vS;
     void main() { float a = aB.x * 6.2832, r = 0.10 + 0.75 * sqrt(aB.y) * (0.35 + uDrop), up = aB.z * 1.5 - 1.25 + uDrop * (0.5 + 1.2 * aB.w); vec3 c = uAt + vec3(cos(a) * r, up, sin(a) * r); c.xz += 0.03 * vec2(sin(uTime * 3.0 + aB.x * 40.0), cos(uTime * 2.6 + aB.y * 40.0)); float s = 0.008 + 0.05 * aB.w * aB.w * aB.w; vS = aB.w;
       vA = smoothstep(${(TOP + 0.02).toFixed(2)}, ${(TOP - 0.05).toFixed(2)}, c.y) * (1.0 - smoothstep(0.45, 1.0, uDrop)) * smoothstep(0.0, 0.03, uDrop); vQ = position.xy * 2.0; vec4 v = viewMatrix * vec4(c, 1.0); v.xy += position.xy * s * vec2(1.0, 0.88); gl_Position = projectionMatrix * v; }`, `varying vec2 vQ; varying float vA, vS; void main() { float r = length(vQ); if (r > 1.0 || vA < 0.01) discard; float rim = smoothstep(0.55, 0.98, r) * smoothstep(1.0, 0.94, r), top = smoothstep(0.35, 0.0, length(vQ - vec2(-0.30, 0.42))); gl_FragColor = vec4(vec3(0.80, 0.97, 0.98) * (0.35 + 0.65 * top + rim * 0.4), (0.10 + rim * 0.75 + top * 0.9) * vA); }`, bubU, { depthWrite: false, transparent: true })));
-  basin.renderOrder = 1; lid.renderOrder = under.renderOrder = 2; bass.renderOrder = 0; well.renderOrder = 1; shafts.renderOrder = 4; beam.renderOrder = 5; foam.renderOrder = 6; sea.add(basin, lid, under, bass, well, shafts, beam, foam);
+  basin.renderOrder = 1; lid.renderOrder = under.renderOrder = 2; bass.renderOrder = 0; well.renderOrder = 1; shafts.renderOrder = 4; beam.renderOrder = 5; foam.renderOrder = 6; sea.add(basin, lid, under, bass, well, shafts, beam, foam); for (const o of [lid, under, shafts, beam, foam]) o.layers.set(1); eye.layers.enable(1);
 
   /* ---------- 4. the warehouse: 600 pallets ---------- */
   const shed = new THREE.Scene(), roof = [[-9, 0], [-9, 5.2], [-6.4, 7.4], [-2.4, 8.7], [2.6, 8.7], [6.8, 7.4], [9.5, 5.2], [9.5, 0]], W0 = -17.6, W1 = 21, ends: [number[], number[], number[], number[], number[]][] = [];
@@ -286,11 +287,20 @@ export function make(gl: THREE.WebGLRenderer, kit: Kit) {
   const stock = new THREE.InstancedMesh(tileG, mat(TILEV.replaceAll("modelMatrix", "instanceMatrix"), TILEF, tileU, { side: THREE.FrontSide }), 90), mx = new THREE.Matrix4(), qx = new THREE.Quaternion(); stock.frustumCulled = false; { let i = 0; for (const z of [0.5, 0.36]) for (let j = 0; j < 45; j++) { qx.setFromEuler(new THREE.Euler(0, -Math.PI / 2 + (rnd(j, z) - 0.5) * 0.03, 0)); stock.setMatrixAt(i++, mx.compose(new V3(-0.02 + j * 0.0122, 1.092 + 0.0008 * rnd(z, j), z), qx, new V3(1, 1, 1))); } }
   shed.add(barn, pile(crate(true), nearby), pile(crate(false), distant), stock, pick);
 
-  return { eye, one, street, holed, back, set, pick, hall, sea, shed, wallU, tileU, glazed, floorU, wet, bassU, bass, lid, under, beamU, bubU, foam, throat, all };
+  return { eye, one, street, holed, back, set, pick, hall, sea, shed, wallU, tileU, glazed, floorU, wet, bassU, bass, lid, under, pane, paneU, beamU, bubU, foam, throat, all };
 }
 
 const aim = new V3(), up = new V3(0, 1, 0), ray = new THREE.Matrix4(), at = new V3(), next = new V3(), ex = new V3(), ey = new V3(), ez = new V3(), q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion(), mm = new THREE.Matrix4(), unit = new V3(1, 1, 1), old = new V3();
 const way = (p: number, o: THREE.Vector3) => o.set(along(WAY, p, 1), along(WAY, p, 2), along(WAY, p, 3));
+
+/** Draws the pool as the top of the water sees it: mirrored when the camera is under water, straight when it is above. */
+const peek = new THREE.PerspectiveCamera(), ahead = new V3();
+function glass(F: Film, gl: THREE.WebGLRenderer, tall: boolean) {
+  const { eye, one, pane } = F, under = eye.position.y < TOP, was = gl.getRenderTarget(), seen = one.uEye.value; F.under.visible = under; F.lid.visible = !under;
+  eye.getWorldDirection(ahead); peek.position.copy(eye.position); peek.up.copy(eye.up); if (under) { peek.position.y = 2 * TOP - eye.position.y; ahead.y *= -1; } peek.lookAt(ahead.add(peek.position)); peek.near = 0.05; peek.far = 40; peek.fov = Math.min(eye.fov * 1.25, 110); peek.aspect = eye.aspect; peek.updateProjectionMatrix(); peek.updateMatrixWorld(true);
+  F.paneU.uPane.value.multiplyMatrices(peek.projectionMatrix, peek.matrixWorldInverse); seen.set(peek.position.x, under ? peek.position.y : TOP, peek.position.z); one.uRaw.value = 1; pane.setSize(tall ? 512 : 1024, tall ? 1024 : 512);
+  gl.setRenderTarget(pane); gl.clear(); gl.render(F.sea, peek); gl.setRenderTarget(was); one.uRaw.value = 0; seen.copy(eye.position);
+}
 
 /** Sets everything for one place on the scroll and draws it. */
 export function act(F: Film, gl: THREE.WebGLRenderer, p: number, time: number, w: number, hgt: number, sx: number, sy: number) {
@@ -313,8 +323,8 @@ export function act(F: Film, gl: THREE.WebGLRenderer, p: number, time: number, w
     // lying in the floor its head points to +z, its back to -x and its side up; awake it swims upright along its way
     mm.makeBasis(ex.set(0, 0, 1), ey.set(-1, 0, 0), ez.set(0, -1, 0)); q0.setFromRotationMatrix(mm); ex.copy(next).sub(at); if (ex.lengthSq() < 1e-7) ex.set(0, 0, 1); ex.normalize(); ez.crossVectors(ex, up).normalize(); ey.crossVectors(ez, ex); mm.makeBasis(ex, ey, ez); q1.setFromRotationMatrix(mm); q0.slerp(q1, part(p, 0.518, 0.56));
     B.uFrame.value.compose(at, q0, unit); way(p + 0.02, old); old.sub(next).normalize(); B.uSwim.value.set(time * 3.2 + p * 260, part(p, 0.535, 0.6), Math.max(-1, Math.min(1, old.clone().cross(ex).y)) * part(p, 0.55, 0.6)); B.uGone.value = part(p, 0.715, 0.745);
-    F.bass.visible = p > 0.44; F.lid.visible = !(F.under.visible = eye.position.y < TOP); F.beamU.uOn.value = part(p, 0.55, 0.66); F.foam.visible = p > AT.splash - 0.002 && p < 0.53; F.bubU.uDrop.value = lin(p, AT.splash, 0.53); F.bubU.uAt.value.set(along(DEEPCAM, Math.min(p, 0.485), 1) - 0.25, TOP - 0.35, GAP[1]);
-    gl.render(F.sea, eye);
+    F.bass.visible = p > 0.4; F.beamU.uOn.value = part(p, 0.55, 0.66); F.foam.visible = p > AT.splash - 0.002 && p < 0.53; F.bubU.uDrop.value = lin(p, AT.splash, 0.53); F.bubU.uAt.value.set(along(DEEPCAM, Math.min(p, 0.485), 1) - 0.25, TOP - 0.35, GAP[1]);
+    glass(F, gl, tall); gl.render(F.sea, eye);
   }
   if (p >= AT.drop && p < AT.home) {
     F.glazed.uPlace.value = 1; F.tileU.uLight.value = 1.15; const r = part(p, 0.876, 0.9), c = part(p, 0.895, AT.home - 0.001), front = ez.copy(aim).sub(eye.position).normalize();

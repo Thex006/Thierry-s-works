@@ -10,8 +10,8 @@ export const BASE = /* glsl */ `precision highp float; precision highp int;
   float fine(vec3 d, float width) { return max(0.0, log2(max(length(dFdx(d)), length(dFdy(d))) * width / 6.2832 + 1e-6)); }
   float shine(vec3 N, vec3 V, vec3 L, float r) { vec3 h = normalize(V + L); float a = r * r, n = max(dot(N, h), 0.0), l = max(dot(N, L), 0.0), d = n * n * (a * a - 1.0) + 1.0; return min(a * a / (PI * d * d) * 0.25 * l, 40.0); }
   float fresnel(float c, float f0) { return f0 + (1.0 - f0) * pow(1.0 - clamp(c, 0.0, 1.0), 5.0); }
-  uniform float uFade; uniform vec3 uVeil;
-  vec4 show(vec3 c) { c = max(c, vec3(0.0)); c = (c * (2.51 * c + 0.03)) / (c * (2.43 * c + 0.59) + 0.14); c = pow(clamp(c, 0.0, 1.0), vec3(0.4545)); return vec4(mix(c, uVeil, uFade) + (hash(gl_FragCoord.xy) - 0.5) / 200.0, 1.0); }`;
+  uniform float uFade, uRaw; uniform vec3 uVeil;
+  vec4 show(vec3 c) { c = max(c, vec3(0.0)); if (uRaw > 0.5) return vec4(sqrt(c * 0.25), 1.0); /* for a picture that another shader reads */ c = (c * (2.51 * c + 0.03)) / (c * (2.43 * c + 0.59) + 0.14); c = pow(clamp(c, 0.0, 1.0), vec3(0.4545)); return vec4(mix(c, uVeil, uFade) + (hash(gl_FragCoord.xy) - 0.5) / 200.0, 1.0); }`;
 
 /** One glazed tile: m is the place on it in metres from its middle. The glaze runs thin at the edges and is never quite flat. */
 export const GLAZE = /* glsl */ `
@@ -60,9 +60,11 @@ export const POOL = /* glsl */ `uniform sampler2D tSea, tNet; uniform float uTim
     return c * 0.95;
   }
   vec3 water(vec3 c, float d) { return mix(DEEP * 1.05, c, exp(-d * vec3(0.30, 0.105, 0.090))); }
-  vec2 swell(vec2 q) { float t = uTime; vec2 s = vec2(0.0); s += vec2(0.8, 0.6) * cos(dot(q, vec2(0.8, 0.6)) * 3.1 + t * 1.5) * 0.055; s += vec2(-0.5, 0.87) * cos(dot(q, vec2(-0.5, 0.87)) * 5.3 + t * 2.0) * 0.05; s += vec2(0.98, -0.2) * cos(dot(q, vec2(0.98, -0.2)) * 9.1 + t * 2.7) * 0.040; s += vec2(0.2, -0.98) * cos(dot(q, vec2(0.2, -0.98)) * 15.0 + t * 3.4) * 0.028; return s + vec2(noise(q * 7.0 + t * 0.6) - 0.5, noise(q * 7.0 + 9.0 - t * 0.5) - 0.5) * 0.09; }
-  /* A ray inside the pool, to the floor or a wall. */
-  vec3 inside(vec3 p, vec3 r, float rough) {
-    vec3 lo = vec3(uBox.x, BED, uBox.z - uBox.w), hi = vec3(uBox.y, 1e4, uBox.z + uBox.w), t = max((hi - p) / r, (lo - p) / r); float d = min(t.x, min(t.y, t.z)); vec3 n = d == t.y ? vec3(0, 1, 0) : d == t.x ? vec3(-sign(r.x), 0, 0) : vec3(0, 0, -sign(r.z));
-    return water(pool(p + r * d, n, rough * (1.0 + d)), d);
+  vec2 swell(vec2 q) { float t = uTime; vec2 s = vec2(0.0); s += vec2(0.8, 0.6) * cos(dot(q, vec2(0.8, 0.6)) * 3.1 + t * 1.5) * 0.055; s += vec2(-0.5, 0.87) * cos(dot(q, vec2(-0.5, 0.87)) * 5.3 + t * 2.0) * 0.05; s += vec2(0.98, -0.2) * cos(dot(q, vec2(0.98, -0.2)) * 9.1 + t * 2.7) * 0.040; s += vec2(0.2, -0.98) * cos(dot(q, vec2(0.2, -0.98)) * 15.0 + t * 3.4) * 0.028; return s + vec2(noise(q * 7.0 + t * 0.6) - 0.5, noise(q * 7.0 + 9.0 - t * 0.5) - 0.5) * 0.09; }`;
+
+/** What the top of the water shows of the pool: a ray to the floor or a wall, looked up in a small picture of the pool drawn just before (tPane, seen by the camera uPane). */
+export const PEER = /* glsl */ `uniform sampler2D tPane; uniform mat4 uPane;
+  vec3 peer(vec3 p, vec3 r) {
+    vec3 lo = vec3(uBox.x, BED, uBox.z - uBox.w), hi = vec3(uBox.y, 1e4, uBox.z + uBox.w), t = max((hi - p) / r, (lo - p) / r); vec4 k = uPane * vec4(p + r * min(t.x, min(t.y, t.z)), 1.0);
+    vec3 c = textureLod(tPane, clamp(k.xy / k.w * 0.5 + 0.5, 0.002, 0.998), 0.0).rgb; return c * c * 4.0;
   }`;
