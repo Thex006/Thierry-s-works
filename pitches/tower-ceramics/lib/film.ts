@@ -203,12 +203,12 @@ export function make(gl: THREE.WebGLRenderer, kit: Kit) {
   ]), mat(PLAIN, `varying vec3 vP, vN; uniform vec3 uEye; ${POOL}
     void main() { float d = distance(uEye, vP); vec2 q = abs(vN.y) > 0.5 ? vP.xz : abs(vN.x) > 0.5 ? vP.zy : vP.xy; float w = max(length(dFdx(q)), length(dFdy(q))); vec3 c = pool(vP, vN, w);
       vec2 g = max(abs(vP.xz - uGap2.xy) - 0.15, 0.0); if (vN.y > 0.5) c += vec3(1.0, 0.72, 0.42) * exp(-length(g) * 5.0) * 0.30; gl_FragColor = show(water(c, d)); }`, wet)));
-  /* The top of the water: from above it shows the pool, from below the sky in a bright round window and a mirror around it. */
-  const lid = still(new THREE.Mesh(sheets([[[b.x, TOP, s0], [b.y, TOP, s0], [b.y, TOP, s1], [b.x, TOP, s1], Y]]), mat(PLAIN, `varying vec3 vP, vN; uniform vec3 uEye; ${POOL}${SKYF}
-    void main() { vec3 d = vP - uEye; float far = length(d); d /= far; vec2 s = swell(vP.xz) * mix(1.0, 0.35, smoothstep(2.0, 9.0, far)); vec3 c;
-      if (uEye.y > TOP) { vec3 n = normalize(vec3(-s.x, 1.0, -s.y)); float f = fresnel(-dot(n, d), 0.03); c = inside(vP, refract(d, n, 0.75), 0.003) * 1.25 + sky(reflect(d, n), 1.0) * f * 1.1 + vec3(1.0, 0.95, 0.85) * shine(n, -d, normalize(vec3(-0.1, 1.0, 0.2)), 0.12) * 0.4; }
-      else { vec3 n = normalize(vec3(s.x, -1.0, s.y)), r = refract(d, n, 1.333); float f = r == vec3(0.0) ? 1.0 : fresnel(dot(r, -n), 0.03); vec3 m = f > 0.02 ? inside(vP, reflect(d, n), 0.012) : vec3(0.0); c = mix(r == vec3(0.0) ? vec3(0.0) : sky(r, 1.0) * 1.25 + vec3(7.0, 6.4, 5.0) * smoothstep(0.965, 0.997, dot(r, LAMP / length(LAMP))), m, f); c = water(c, far); }
-      gl_FragColor = show(c); }`, wet)));
+  /* The top of the water: from above it shows the pool, from below the sky in a bright round window and a mirror around it. Two small shaders, because one big one crashed the driver of Intel laptops. */
+  const top_ = sheets([[[b.x, TOP, s0], [b.y, TOP, s0], [b.y, TOP, s1], [b.x, TOP, s1], Y]]), SEEN = `varying vec3 vP, vN; uniform vec3 uEye; ${POOL}${SKYF} void main() { vec3 d = vP - uEye; float far = length(d); d /= far; vec2 s = swell(vP.xz) * mix(1.0, 0.35, smoothstep(2.0, 9.0, far));`;
+  const lid = still(new THREE.Mesh(top_, mat(PLAIN, `${SEEN} vec3 n = normalize(vec3(-s.x, 1.0, -s.y)); float f = fresnel(-dot(n, d), 0.03);
+      gl_FragColor = show(inside(vP, refract(d, n, 0.75), 0.003) * 1.25 + sky(reflect(d, n), 1.0) * f * 1.1 + vec3(1.0, 0.95, 0.85) * shine(n, -d, normalize(vec3(-0.1, 1.0, 0.2)), 0.12) * 0.4); }`, wet)));
+  const under = still(new THREE.Mesh(top_, mat(PLAIN, `${SEEN} vec3 n = normalize(vec3(s.x, -1.0, s.y)), r = refract(d, n, 1.333); float shut = step(dot(r, r), 0.5), f = mix(fresnel(max(dot(r, -n), 0.0), 0.03), 1.0, shut);
+      vec3 out_ = (sky(mix(r, vec3(0, 1, 0), shut), 1.0) * 1.25 + vec3(7.0, 6.4, 5.0) * smoothstep(0.965, 0.997, dot(r, LAMP / length(LAMP)))) * (1.0 - shut); gl_FragColor = show(water(mix(out_, inside(vP, reflect(d, n), 0.012), f), far)); }`, wet)));
   /* The bass: every stone of it, both sides. */
   const stones = kit.bass.byteLength / 10, raw = new DataView(kit.bass), place = new Float32Array(stones * 8), tint = new Uint8Array(stones * 8), lean = new Float32Array(stones * 4);
   for (let i = 0; i < stones; i++) for (let side = 0; side < 2; side++) { const o = (i * 2 + side) * 4; place.set([-(raw.getUint16(i * 10, true) - 190) * 0.016, -(raw.getUint16(i * 10 + 2, true) - 235) * 0.016, raw.getUint8(i * 10 + 4) / 255, side ? -1 : 1], o); for (let c = 0; c < 3; c++) tint[o + c] = raw.getUint8(i * 10 + 5 + c); lean.set([-raw.getInt8(i * 10 + 8) / 500 / 0.016, -raw.getInt8(i * 10 + 9) / 500 / 0.016], (i * 2 + side) * 2); }
@@ -226,8 +226,8 @@ export function make(gl: THREE.WebGLRenderer, kit: Kit) {
       vec3 l = t * position.x * sz * wide + u * position.y * sz + n * position.z, m = t * normal.x + u * normal.y + n * normal.z; q += l; q.z += bend; m = normalize(vec3(m.x - m.z * tilt, m.y, m.z));
       vP = (uFrame * vec4(q, 1.0)).xyz; vN = mat3(uFrame) * m; vC = aTint.rgb * aTint.rgb * (0.75 + 0.5 * r) * vec3(1.22, 1.0, 0.84); gl_Position = projectionMatrix * viewMatrix * vec4(vP, 1.0);
     }`, `varying vec3 vP, vN, vC; uniform vec3 uEye; ${POOL}${SKYF}
-    void main() { vec3 n = normalize(vN), v = uEye - vP; float d = length(v); v /= d; vec2 l = vP.xz + LAMP.xz / LAMP.y * (TOP - vP.y); float lit = max(0.0, dot(n, LAMP)); vec3 r = reflect(-v, n);
-      vec3 c = vC * 0.92 * (mix(vec3(0.22, 0.42, 0.45), vec3(0.60, 0.80, 0.82), n.y * 0.5 + 0.5) + vec3(1.9, 1.75, 1.4) * net(l) * lit); c += vec3(0.55, 0.85, 0.85) * fresnel(dot(n, v), 0.06) * (r.y > 0.55 ? 1.3 : 0.25); c += vec3(1.0, 0.95, 0.8) * shine(n, v, LAMP, 0.25) * net(l) * 1.4;
+    void main() { vec3 n = normalize(vN), v = uEye - vP; float d = length(v); v /= d; vec2 l = vP.xz + LAMP.xz / LAMP.y * (TOP - vP.y); float lit = max(0.0, dot(n, LAMP)); vec3 r = reflect(-v, n); float nt = net(l, d * 0.0008);
+      vec3 c = vC * 0.92 * (mix(vec3(0.22, 0.42, 0.45), vec3(0.60, 0.80, 0.82), n.y * 0.5 + 0.5) + vec3(1.9, 1.75, 1.4) * nt * lit); c += vec3(0.55, 0.85, 0.85) * fresnel(dot(n, v), 0.06) * (r.y > 0.55 ? 1.3 : 0.25); c += vec3(1.0, 0.95, 0.8) * shine(n, v, LAMP, 0.25) * nt * 1.4;
       gl_FragColor = show(water(c, d)); }`, bassU, { side: THREE.FrontSide })));
   /* Shafts of light, the glow out of the gap, and bubbles. */
   const rays: [number[], number[], number[], number[], number[]][] = []; for (let i = 0; i < 9; i++) { const x = b.x + 1.2 + i * 1.35, z = GAP[1] - 2.6 + rnd(i, 4) * 4.4, w = 0.9 + rnd(i, 1), dx = -0.33 * 3.3, dz = -0.35 * 3.3; rays.push([[x, TOP, z], [x + w * 0.5, TOP, z + w], [x + w * 0.5 + dx, BED, z + w + dz], [x + dx, BED, z + dz], [i, 0, 0]]); }
@@ -239,7 +239,7 @@ export function make(gl: THREE.WebGLRenderer, kit: Kit) {
   const bubU = { uDrop: val(0), uAt: val(new V3()), tSky: val(T.sky) }, foam = still(new THREE.Mesh(bubG, mat(`attribute vec4 aB; uniform float uDrop, uTime; uniform vec3 uAt; varying vec2 vQ; varying float vA, vS;
     void main() { float a = aB.x * 6.2832, r = 0.10 + 0.75 * sqrt(aB.y) * (0.35 + uDrop), up = aB.z * 1.5 - 1.25 + uDrop * (0.5 + 1.2 * aB.w); vec3 c = uAt + vec3(cos(a) * r, up, sin(a) * r); c.xz += 0.03 * vec2(sin(uTime * 3.0 + aB.x * 40.0), cos(uTime * 2.6 + aB.y * 40.0)); float s = 0.008 + 0.05 * aB.w * aB.w * aB.w; vS = aB.w;
       vA = smoothstep(${(TOP + 0.02).toFixed(2)}, ${(TOP - 0.05).toFixed(2)}, c.y) * (1.0 - smoothstep(0.45, 1.0, uDrop)) * smoothstep(0.0, 0.03, uDrop); vQ = position.xy * 2.0; vec4 v = viewMatrix * vec4(c, 1.0); v.xy += position.xy * s * vec2(1.0, 0.88); gl_Position = projectionMatrix * v; }`, `varying vec2 vQ; varying float vA, vS; void main() { float r = length(vQ); if (r > 1.0 || vA < 0.01) discard; float rim = smoothstep(0.55, 0.98, r) * smoothstep(1.0, 0.94, r), top = smoothstep(0.35, 0.0, length(vQ - vec2(-0.30, 0.42))); gl_FragColor = vec4(vec3(0.80, 0.97, 0.98) * (0.35 + 0.65 * top + rim * 0.4), (0.10 + rim * 0.75 + top * 0.9) * vA); }`, bubU, { depthWrite: false, transparent: true })));
-  basin.renderOrder = 1; lid.renderOrder = 2; bass.renderOrder = 0; well.renderOrder = 1; shafts.renderOrder = 4; beam.renderOrder = 5; foam.renderOrder = 6; sea.add(basin, lid, bass, well, shafts, beam, foam);
+  basin.renderOrder = 1; lid.renderOrder = under.renderOrder = 2; bass.renderOrder = 0; well.renderOrder = 1; shafts.renderOrder = 4; beam.renderOrder = 5; foam.renderOrder = 6; sea.add(basin, lid, under, bass, well, shafts, beam, foam);
 
   /* ---------- 4. the warehouse: 600 pallets ---------- */
   const shed = new THREE.Scene(), roof = [[-9, 0], [-9, 5.2], [-6.4, 7.4], [-2.4, 8.7], [2.6, 8.7], [6.8, 7.4], [9.5, 5.2], [9.5, 0]], W0 = -17.6, W1 = 21, ends: [number[], number[], number[], number[], number[]][] = [];
@@ -286,7 +286,7 @@ export function make(gl: THREE.WebGLRenderer, kit: Kit) {
   const stock = new THREE.InstancedMesh(tileG, mat(TILEV.replaceAll("modelMatrix", "instanceMatrix"), TILEF, tileU, { side: THREE.FrontSide }), 90), mx = new THREE.Matrix4(), qx = new THREE.Quaternion(); stock.frustumCulled = false; { let i = 0; for (const z of [0.5, 0.36]) for (let j = 0; j < 45; j++) { qx.setFromEuler(new THREE.Euler(0, -Math.PI / 2 + (rnd(j, z) - 0.5) * 0.03, 0)); stock.setMatrixAt(i++, mx.compose(new V3(-0.02 + j * 0.0122, 1.092 + 0.0008 * rnd(z, j), z), qx, new V3(1, 1, 1))); } }
   shed.add(barn, pile(crate(true), nearby), pile(crate(false), distant), stock, pick);
 
-  return { eye, one, street, holed, back, set, pick, hall, sea, shed, wallU, tileU, glazed, floorU, wet, bassU, bass, beamU, bubU, foam, throat, all };
+  return { eye, one, street, holed, back, set, pick, hall, sea, shed, wallU, tileU, glazed, floorU, wet, bassU, bass, lid, under, beamU, bubU, foam, throat, all };
 }
 
 const aim = new V3(), up = new V3(0, 1, 0), ray = new THREE.Matrix4(), at = new V3(), next = new V3(), ex = new V3(), ey = new V3(), ez = new V3(), q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion(), mm = new THREE.Matrix4(), unit = new V3(1, 1, 1), old = new V3();
@@ -313,7 +313,7 @@ export function act(F: Film, gl: THREE.WebGLRenderer, p: number, time: number, w
     // lying in the floor its head points to +z, its back to -x and its side up; awake it swims upright along its way
     mm.makeBasis(ex.set(0, 0, 1), ey.set(-1, 0, 0), ez.set(0, -1, 0)); q0.setFromRotationMatrix(mm); ex.copy(next).sub(at); if (ex.lengthSq() < 1e-7) ex.set(0, 0, 1); ex.normalize(); ez.crossVectors(ex, up).normalize(); ey.crossVectors(ez, ex); mm.makeBasis(ex, ey, ez); q1.setFromRotationMatrix(mm); q0.slerp(q1, part(p, 0.518, 0.56));
     B.uFrame.value.compose(at, q0, unit); way(p + 0.02, old); old.sub(next).normalize(); B.uSwim.value.set(time * 3.2 + p * 260, part(p, 0.535, 0.6), Math.max(-1, Math.min(1, old.clone().cross(ex).y)) * part(p, 0.55, 0.6)); B.uGone.value = part(p, 0.715, 0.745);
-    F.bass.visible = p > 0.44; F.beamU.uOn.value = part(p, 0.55, 0.66); F.foam.visible = p > AT.splash - 0.002 && p < 0.53; F.bubU.uDrop.value = lin(p, AT.splash, 0.53); F.bubU.uAt.value.set(along(DEEPCAM, Math.min(p, 0.485), 1) - 0.25, TOP - 0.35, GAP[1]);
+    F.bass.visible = p > 0.44; F.lid.visible = !(F.under.visible = eye.position.y < TOP); F.beamU.uOn.value = part(p, 0.55, 0.66); F.foam.visible = p > AT.splash - 0.002 && p < 0.53; F.bubU.uDrop.value = lin(p, AT.splash, 0.53); F.bubU.uAt.value.set(along(DEEPCAM, Math.min(p, 0.485), 1) - 0.25, TOP - 0.35, GAP[1]);
     gl.render(F.sea, eye);
   }
   if (p >= AT.drop && p < AT.home) {

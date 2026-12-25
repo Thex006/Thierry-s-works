@@ -41,7 +41,8 @@ export const FLOORL = /* glsl */ `uniform sampler2D tLight; vec3 lit(vec2 p, flo
 /** Everything under water. */
 export const POOL = /* glsl */ `uniform sampler2D tSea, tNet; uniform float uTime; uniform vec4 uBox; uniform vec4 uGap2; // lowest x, highest x, middle z, half width
   const float TOP = -0.75, BED = -4.1; const vec3 LAMP = vec3(0.30, 0.90, 0.32); const vec3 DEEP = vec3(0.016, 0.205, 0.255);
-  float net(vec2 q) { float a = texture2D(tNet, q * 0.36 + uTime * vec2(0.011, 0.007)).r, b = texture2D(tNet, q.yx * 0.31 - uTime * vec2(0.008, 0.012) + 0.37).r, c = min(a, b); return c * c * 6.0; }
+  /* The light net on the floor. The blur is worked out by hand: letting the card do it inside an if made an Intel driver crash. */
+  float net(vec2 q, float w) { float k = max(0.0, log2(w * 170.0 + 1e-6)), a = textureLod(tNet, q * 0.36 + uTime * vec2(0.011, 0.007), k).r, b = textureLod(tNet, q.yx * 0.31 - uTime * vec2(0.008, 0.012) + 0.37, k).r, c = min(a, b); return c * c * 6.0; }
   vec3 glassy(vec2 id, float k) { float h = hash(id + k), g = hash(id + k + 3.3); return mix(vec3(0.10, 0.46, 0.50), mix(vec3(0.24, 0.68, 0.64), vec3(0.05, 0.27, 0.42), step(0.62, g)), h); }
   /* p: a place on the floor or a wall, n: which way it looks, w: metres one pixel covers there */
   vec3 pool(vec3 p, vec3 n, float w) {
@@ -55,7 +56,7 @@ export const POOL = /* glsl */ `uniform sampler2D tSea, tNet; uniform float uTim
       else if (p.y > TOP - 0.42) c = mix(c, mix(vec3(0.02, 0.10, 0.24), vec3(0.05, 0.20, 0.36), hash(id)), step(p.y, TOP - 0.12) * step(TOP - 0.30, p.y));
     }
     float g = smoothstep(0.10 + w / cell * 0.5, 0.02, line) * smoothstep(1.1, 0.3, w / cell); c = mix(c, vec3(0.42, 0.47, 0.45), g * 0.8);
-    vec2 l = p.xz + LAMP.xz / LAMP.y * (TOP - p.y); float lit = max(0.0, dot(n, LAMP)); c *= vec3(0.46, 0.60, 0.62) + vec3(1.35, 1.28, 1.05) * net(l) * (0.25 + lit);
+    vec2 l = p.xz + LAMP.xz / LAMP.y * (TOP - p.y); float lit = max(0.0, dot(n, LAMP)); c *= vec3(0.46, 0.60, 0.62) + vec3(1.35, 1.28, 1.05) * net(l, w) * (0.25 + lit);
     return c * 0.95;
   }
   vec3 water(vec3 c, float d) { return mix(DEEP * 1.05, c, exp(-d * vec3(0.30, 0.105, 0.090))); }
