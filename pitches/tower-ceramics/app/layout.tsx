@@ -9,7 +9,7 @@ const title = Hammersmith_One({ subsets: ["latin"], weight: "400", variable: "--
 export const metadata: Metadata = {
   title: "Tower Ceramics, wall and floor tiles in Camden Town since 1973 (unofficial demo)",
   description: "An unofficial website idea for Tower Ceramics, made by Kitebright Studio.",
-  metadataBase: new URL("https://tower-ceramics-concept.vercel.app"),
+  metadataBase: new URL("https://tower-ceramics-kitebright.vercel.app"),
   robots: { index: false, follow: false, noarchive: true },
   icons: { icon: "/favicon.svg" },
   openGraph: { title: "A website idea for Tower Ceramics", description: "Unofficial demo, made by Kitebright Studio.", images: ["/og.jpg"], type: "website", locale: "en_GB" },
