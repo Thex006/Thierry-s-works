@@ -66,15 +66,17 @@ const SURFACE = /* glsl */ `
   /** colour, light that falls on it, where from; own is 0 in the first set, 1 in the second */
   vec3 lit(vec3 at, vec3 n, vec3 bent, vec3 colour, float rough, float metal, vec3 light, vec3 from, int a, int b, float own) {
     vec3 v = normalize(cameraPosition - at); if (dot(n, v) < 0.0) { n = -n; bent = -bent; } bent = normalize(bent + v * max(0.0, 0.04 - dot(bent, v)));
-    vec3 toLive = uLiveAt - at; float d2 = dot(toLive, toLive); vec3 l2 = toLive / sqrt(d2 + 1e-4), live = uLive / (d2 + 0.05);
-    light *= clamp(1.0 + 1.1 * (dot(bent, from) - dot(n, from)), 0.25, 1.8);
+        light *= clamp(1.0 + 1.1 * (dot(bent, from) - dot(n, from)), 0.25, 1.8);
     rough = mix(0.12 + 0.88 * rough, max(rough, 0.32), metal); vec3 f0 = mix(vec3(0.04), colour, metal), dif = colour * (1.0 - metal); float nv = max(dot(bent, v), 0.0), r2 = max(rough * rough, 0.012), a2 = r2 * r2;
-    vec3 f = f0 + (max(vec3(1.0 - rough), f0) - f0) * pow(1.0 - nv, 5.0), o = dif * (light + live * max(dot(bent, l2) * 0.6 + 0.4, 0.0) + uLive * vec3(0.10, 0.17, 0.34) * (0.6 + 0.4 * bent.y));
+    vec3 f = f0 + (max(vec3(1.0 - rough), f0) - f0) * pow(1.0 - nv, 5.0), o = dif * light;
     float open = min(1.0, 0.22 + 1.5 * dot(light, vec3(0.33)));
-    vec3 r = reflect(-v, bent); r.y = abs(r.y) < 2.0 ? r.y : 0.0; vec3 e = b == a ? seen(a, r, rough) : mix(seen(a, r, rough), seen(b, r, rough), own);
+    vec3 r = reflect(-v, bent); r.y = abs(r.y) < 2.0 ? r.y : 0.0; vec3 e; if (b == a || own <= 0.0) e = seen(a, r, rough); else if (own >= 1.0) e = seen(b, r, rough); else e = mix(seen(a, r, rough), seen(b, r, rough), own);
     float gloss = mix(0.6, 1.0, metal); o += f * e * open * gloss * uSeen * smoothstep(-0.1, 0.25, nv);
     vec3 h = normalize(v + from); float nh = max(dot(bent, h), 0.0), k = nh * nh * (a2 - 1.0) + 1.0; o += f * light * min(a2 / (k * k) * 0.25, mix(2.0, 6.0, metal)) * step(0.0, dot(n, from)) * smoothstep(0.02, 0.3, nv);
-    h = normalize(v + l2); nh = max(dot(bent, h), 0.0); k = nh * nh * (a2 - 1.0) + 1.0; o += f * live * min(a2 / (k * k) * 0.25, 9.0) * max(dot(bent, l2), 0.0);
+    if (uLive.r > 0.0) {
+      vec3 toLive = uLiveAt - at; float d2 = dot(toLive, toLive); vec3 l2 = toLive / sqrt(d2 + 1e-4), live = uLive / (d2 + 0.05); o += dif * (live * max(dot(bent, l2) * 0.6 + 0.4, 0.0) + uLive * vec3(0.10, 0.17, 0.34) * (0.6 + 0.4 * bent.y));
+      h = normalize(v + l2); nh = max(dot(bent, h), 0.0); k = nh * nh * (a2 - 1.0) + 1.0; o += f * live * min(a2 / (k * k) * 0.25, 9.0) * max(dot(bent, l2), 0.0);
+    }
     return o;
   }
   vec3 bend(vec3 n, vec3 at, vec2 uv, vec2 s) { vec3 a = dFdx(at), b = dFdy(at); vec2 c = dFdx(uv), d = dFdy(uv); vec3 p = cross(b, n), q = cross(n, a), t = p * c.x + q * d.x, u = p * c.y + q * d.y; float k = max(dot(t, t), dot(u, u)); return k == 0.0 ? n : normalize((t * s.x + u * s.y) * inversesqrt(k) + n * sqrt(max(0.05, 1.0 - dot(s, s)))); }`;
@@ -113,7 +115,7 @@ export function make(gl: THREE.WebGLRenderer, kit: Kit, font: string) {
   const level = new Float32Array(9).fill(1), uLight = val(Array.from({ length: 9 }, () => new V3())), uEnv = val(Array.from({ length: 9 }, () => new V3())), uHouse = val(Array.from({ length: 9 }, () => new V3()));
   const all = { tEnv: val(env), uEnv, uLive: val(new V3()), uLiveAt: val(new V3()), uSeen: val(1) }, uSet = val(0), uLamp = val(LAMPS);
   const mine = new THREE.ShaderMaterial({
-    uniforms: { ...all, tPlace: val(places), tHero: val(hero), tSkin: val(skins), tSlope: val(slope), uLight, uLamp, uSet, uHero: val(skin.hero) }, side: THREE.DoubleSide,
+    uniforms: { ...all, tPlace: val(places), tHero: val(hero), tSkin: val(skins), tSlope: val(slope), uLight, uLamp, uSet, uHero: val(skin.hero) }, side: THREE.FrontSide,
     vertexShader: /* glsl */ `
       attribute vec4 id, l0, l1, l2; uniform highp sampler2D tPlace; uniform vec3 uLight[9], uLamp[9]; uniform int uSet; centroid varying vec3 vAt, vN, vLight, vFrom; centroid varying vec2 vUv; varying float vOwn; flat varying float vLay;
       vec3 sum(vec4 l, int s, vec3 p, inout vec3 from) { l *= l; vec3 o = vec3(0.0); for (int g = 0; g < 3; g++) { vec3 c = l[g] * uLight[s * 3 + g]; o += c; from += normalize(uLamp[s * 3 + g] - p) * dot(c, vec3(0.33)); } return o; }
@@ -125,7 +127,7 @@ export function make(gl: THREE.WebGLRenderer, kit: Kit, font: string) {
     fragmentShader: /* glsl */ `${SURFACE}
       uniform sampler2DArray tHero, tSkin, tSlope; uniform float uHero; uniform int uSet; centroid varying vec3 vAt, vN, vLight, vFrom; centroid varying vec2 vUv; varying float vOwn; flat varying float vLay;
       void main() {
-        vec2 q = vec2(vUv.x, -vUv.y); vec4 s = texture(tSlope, vec3(q, vLay)); vec3 c = vLay < uHero - 0.5 ? texture(tHero, vec3(q, vLay)).rgb : texture(tSkin, vec3(q, vLay - uHero)).rgb;
+        vec2 q = vec2(vUv.x, -vUv.y); vec4 s = texture(tSlope, vec3(q, vLay)); vec2 qx = dFdx(q), qy = dFdy(q); vec3 c; if (vLay < uHero - 0.5) c = textureGrad(tHero, vec3(q, vLay), qx, qy).rgb; else c = textureGrad(tSkin, vec3(q, vLay - uHero), qx, qy).rgb;
         vec3 n = normalize(vN); if (dot(n, cameraPosition - vAt) < 0.0) n = -n; vec3 m = bend(n, vAt, vUv, s.xy * 2.0 - 1.0); float metal = s.a; c = mix(c, min(c * 1.25, vec3(1.0)), metal);
         gl_FragColor = vec4(lit(vAt, n, m, c, clamp(s.b, 0.12, 1.0), metal, vLight, normalize(vFrom), uSet == 2 ? 2 : 0, uSet == 2 ? 2 : 1, vOwn), 1.0); ${END}
       }`,
@@ -142,7 +144,7 @@ export function make(gl: THREE.WebGLRenderer, kit: Kit, font: string) {
     const b = new THREE.BufferGeometry(); b.setAttribute("position", new THREE.BufferAttribute(p, 3)); b.setAttribute("normal", new THREE.BufferAttribute(q, 4, true)); b.setAttribute("uv", new THREE.BufferAttribute(h.get("u"), 2)); b.setAttribute("lm", new THREE.BufferAttribute(h.get("l"), 2, true)); b.setAttribute("tint", new THREE.BufferAttribute(c4, 4, true)); b.setAttribute("about", new THREE.BufferAttribute(t4, 4)); b.setIndex(new THREE.BufferAttribute(ix, 1));
     const l = groups([kit.pic[`light${s}`]]), lm = new THREE.DataTexture(l.out, l.w, l.h); lm.minFilter = lm.magFilter = THREE.LinearFilter; lm.needsUpdate = true;
     const o = new THREE.Mesh(b, new THREE.ShaderMaterial({
-      uniforms: { ...all, tTile: val(tiles), tRelief: val(relief), tLight: val(lm), uHouse, uLamp, uGroup, uRoll }, side: THREE.DoubleSide, defines: { SET: i },
+      uniforms: { ...all, tTile: val(tiles), tRelief: val(relief), tLight: val(lm), uHouse, uLamp, uGroup, uRoll }, side: THREE.FrontSide, defines: { SET: i },
       vertexShader: /* glsl */ `attribute vec4 about, tint; attribute vec2 lm; uniform vec4 uGroup[10]; uniform mat4 uRoll; varying vec3 vAt, vN, vTint; varying vec2 vUv, vLm; flat varying float vLay, vOn;
         void main() { vec4 g = SET == 1 ? uGroup[int(about.y + 0.5)] : vec4(0.0, 0.0, 0.0, 1.0); vec4 p = modelMatrix * vec4(position + g.xyz, 1.0); vN = normal; if (SET == 2 && about.z > 0.5) { p = uRoll * p; vN = mat3(uRoll) * vN; } vAt = p.xyz; vOn = g.w; vTint = tint.rgb * tint.rgb * 1.6; vUv = uv; vLm = lm; vLay = about.x; gl_Position = projectionMatrix * viewMatrix * p; }`,
       fragmentShader: /* glsl */ `${SURFACE}
