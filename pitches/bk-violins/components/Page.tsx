@@ -178,7 +178,7 @@ export default function Page() {
           <div className="head"><h2>Hozza be, <em>megnézzük</em></h2><p className="open" role="status">{open}</p></div>
           <address>
             <div><h3>Budapest</h3><p>1087 Luther utca 1/c</p><p>Hétfőtől péntekig <b>9:00–17:00</b></p><p className="tel"><a href="tel:+3613143526">06 1 314 3526</a><a href="tel:+36208233323">06 20 823 3323</a></p><p><a href={`mailto:${mail}`}>{mail}</a></p><p><a className="btn" href={map("1087 Budapest, Luther utca 1/c")}>Útvonal <MapPin weight="bold" size={20} /></a></p></div>
-            <div><h3>Győr</h3><p>Kisfaludy utca 32.</p><p>Érdemes előbb telefonálni.</p><p className="tel"><a href="tel:+36208233320">06 20 823 3320</a></p><p><a href="mailto:violins@chello.hu">violins@chello.hu</a></p><p><a className="btn ghost" href={map("Győr, Kisfaludy utca 32")}>Útvonal <MapPin weight="bold" size={20} /></a></p></div>
+            <div><h3>Győr</h3><p>Kisfaludy utca 32.</p><p>Érdemes előbb telefonálni.</p><p className="tel"><a href="tel:+36208233320">06 20 823 3320</a></p><p><a className="btn ghost" href={map("Győr, Kisfaludy utca 32")}>Útvonal <MapPin weight="bold" size={20} /></a></p></div>
           </address>
           <p className="small foot">A Kitebright Studio nem hivatalos bemutató oldala. A B&amp;K Violins Bt. nem rendelte meg és nem hagyta jóvá. <a href="/about-this-demo/">Erről a bemutatóról</a></p>
         </section>
