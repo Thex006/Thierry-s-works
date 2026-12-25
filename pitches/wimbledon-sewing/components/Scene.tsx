@@ -69,11 +69,12 @@ let warmed = false;
 function act(set: Set3D, gl: THREE.WebGLRenderer, p: number, time: number) {
   const { u, cloth: c, small: s } = set, shot = p < DOWN ? 0 : p < UP ? 1 : p < HALL ? 2 : 3, sewn = along(SEWN, p, 1), show = (o: THREE.Object3D, on: boolean) => { o.visible = !warmed || on; };
   u.uTime.value = time; u.uS.value = sewn; u.uDim.value = shot === 1 ? 0.62 : 1;
-  show(set.one.o, shot === 0 || shot === 2); show(set.front.o, shot === 3); show(set.back.o, shot === 3); show(set.hook.all, shot === 1); show(s.all, shot === 0 || shot === 2); show(set.dust, shot === 0 || shot === 3); set.dust.u.uTime.value = time;
+  show(set.one.o, shot === 0 || shot === 2);  show(set.hook.all, shot === 1); show(s.all, shot === 0 || shot === 2); show(set.dust, shot === 0 || shot === 3); set.dust.u.uTime.value = time;
   if (shot === 0 || shot === 2) set.one.run(sewn); else if (shot === 1) set.hook.run(sewn); else { const run = sewn + time * 0.45; set.front.run(run); set.back.run(run); }
 
   // the cloth: on the table, then up to the camera, away, and back at the very end
-  const fly = shot === 3 ? 1 : part(p, 0.632, 0.688), end = part(p, 0.925, 0.978), go = shot === 3 ? (p < 0.86 ? part(p, 0.738, 0.79) : 1 - end) : 0; c.own.uFly.value = fly; c.own.uGo.value = go; show(c.o, shot !== 1 && go < 0.999); show(c.st, shot !== 1 && go < 0.999 && p < 0.86);
+  const covered = shot === 3 && p < 0.7385; // nothing behind the cloth needs drawing yet
+  const fly = shot === 3 ? 1 : part(p, 0.632, 0.688), end = part(p, 0.925, 0.978), go = shot === 3 ? (p < 0.86 ? part(p, 0.738, 0.79) : 1 - end) : 0; c.own.uFly.value = fly; c.own.uGo.value = go; show(set.front.o, shot === 3 && !covered); show(set.back.o, shot === 3 && !covered); show(set.hall.o, !covered); show(c.o, shot !== 1 && go < 0.999); show(c.st, shot !== 1 && go < 0.999 && p < 0.86);
   under(Math.min(sewn, DESIGN.list.length), c.own.uAt.value); c.sewn(warmed ? Math.min(sewn, DESIGN.list.length) : DESIGN.list.length); c.own.uFoot.value = 1 - part(p, 0.63, 0.65); c.own.uFlat.value = 0;
   const up = 0.0035 - 0.0165 * Math.cos(sewn * Math.PI * 2); s.needle.position.set(NEEDLE.x, NEEDLE.y - 0.0008 + up + 0.0005, NEEDLE.z);
   set.hall.own.uCrowd.value = shot === 3 ? 1 : 0; set.hall.own.uC.value.set(shot === 3 ? 0 : 1, shot === 3 ? 3.2 : 2.6, shot === 3 ? 0.5 : 1.5);

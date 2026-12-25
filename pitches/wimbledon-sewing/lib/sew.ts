@@ -139,7 +139,7 @@ const CLOTH = /* glsl */ `uniform vec2 uAt; uniform vec3 uN, uO, uX, uY, uZ; uni
   vec3 spread(vec2 c) {
     vec2 d = c - uAt; float near = smoothstep(0.012, 0.09, length(d)); vec3 p = uN + vec3(d.y, 0.0012 + folds(c) * near, -d.x); float off = p.z - 0.312; if (off > 0.0) { p.z = 0.312 + off * 0.25; p.y -= off * 0.9; }
     if (uFly <= 0.0) return p;
-    float t = clamp(uFly * 1.7 - 0.7 * (0.5 - c.y * 2.6 - (0.12 - c.x) * 0.8), 0.0, 1.0); t = t * t * (3.0 - 2.0 * t); vec2 q = vec2(c.x - 0.12, 0.003 - c.y); q.y += sign(q.y) * max(0.0, abs(q.y) - 0.05) * uTall * 1.7;
+    float t = clamp(uFly * 1.7 - 0.7 * (0.5 - c.y * 2.6 - (0.12 - c.x) * 0.8), 0.0, 1.0); t = t * t * (3.0 - 2.0 * t); vec2 q = vec2(c.x - 0.12, 0.003 - c.y); q.y += sign(q.y) * max(0.0, abs(q.y) - 0.05) * uTall * 2.1;
     float w = sin(q.x * 19.0 + q.y * 9.0 - uTime * 1.7) * 0.5 + sin(q.x * 9.0 - q.y * 23.0 + uTime * 1.2) * 0.35 + sin(q.y * 41.0 + q.x * 13.0 + uTime * 2.1) * 0.12, loose = smoothstep(0.03, 0.17, length(q * vec2(0.8, 1.2))) + (1.0 - t) * 2.0 + uGo * 3.0;
     vec3 f = uO + uX * q.x + uY * (q.y - uGo * uGo * 0.62 * (1.0 + 0.25 * sin(q.x * 11.0 + 1.0))) + uZ * w * (0.0035 + 0.009 * loose);
     return mix(p, f, t) + vec3(0.0, sin(3.14159 * t) * 0.07, 0.0);
@@ -149,8 +149,8 @@ export const EDGE = { x: [-0.062, 0.302], y: [-0.15, 0.115] };
 
 /** Yarns of the denim for when the camera is close: one light yarn goes over after every three blue ones, each row one step further. */
 const TWILL = /* glsl */ `vec3 twill(vec2 at) {
-  vec2 g = at / 0.00066; g += 0.09 * vec2(sin(g.y * 0.7 + 3.0 * n3(vec3(g * 0.11, 2.0))), sin(g.x * 0.6)); near_ = 1.0 - smoothstep(0.16, 0.5, max(fwidth(g.x), fwidth(g.y))); vec2 id = floor(g), f = fract(g) - 0.5; float k = mod(id.x + id.y, 4.0), d;
-  weft = 0.0; float hair;
+  vec2 g = at / 0.00066; near_ = 1.0 - smoothstep(0.16, 0.5, max(fwidth(g.x), fwidth(g.y))); weft = 0.0; deep = 1.0; lean = vec2(0.0); if (near_ <= 0.0) return vec3(0.5); g += 0.09 * vec2(sin(g.y * 0.7 + 3.0 * n3(vec3(g * 0.11, 2.0))), sin(g.x * 0.6)); vec2 id = floor(g), f = fract(g) - 0.5; float k = mod(id.x + id.y, 4.0), d;
+  float hair;
   if (k < 0.5) { d = cos(f.y * 2.7) * (0.45 + 0.55 * cos(f.x * 3.0)); weft = smoothstep(0.12, 0.6, d) * 0.8; lean = vec2(-sin(f.x * 3.0) * 0.7, -sin(f.y * 2.7) * 0.9); hair = n3(vec3(g.x * 5.0 + g.y * 9.0, g.y * 26.0, 5.0)); }
   else { float run = (k - 2.0 + f.y) / 1.5; d = cos(f.x * 2.8) * (1.0 - 0.45 * run * run); lean = vec2(-sin(f.x * 2.8) * 0.95, -run * 0.4); hair = n3(vec3(g.x * 26.0, g.y * 5.0 + g.x * 9.0, id.x)); }
   lean += (hair - 0.5) * 0.7; deep = clamp(d, 0.0, 1.0); return vec3(id, hair * (0.6 + 0.4 * n3(vec3(id.x * 0.7, g.y * 0.05, 3.0))) + 0.25); }`;
@@ -163,7 +163,7 @@ export function cloth(t: Maps, u: World) {
     own, vars: `${CLOTH.replace("uTall, uTime;", "uTall;")} varying vec3 vT, vB;`, move: "vec2 c = position.xy; turned = spread(c); objectNormal = facing(c); vT = normalize(spread(c + vec2(0.0016, 0.0)) - turned); vB = normalize(spread(c - vec2(0.0, 0.0016)) - turned);",
     pars: `uniform sampler2D tDenim, tWeave; uniform vec2 uAt; uniform float uSewn, uFoot, uFlat; varying vec3 vT, vB; vec2 q; float near_, weft, deep; vec2 lean; ${TWILL}`,
     body: /* glsl */ `
-      q = vOp.xy * vec2(1.0, -1.0) / 0.34; vec3 c = texture2D(tDenim, q).rgb; float big = f3(vec3(vOp.xy * 26.0, 1.0)); c = vec3(0.0155, 0.042, 0.118) * (0.35 + 0.72 * dot(c, vec3(0.35, 0.4, 0.25)) / 0.1) * (0.82 + 0.36 * big);
+      q = vOp.xy * vec2(1.0, -1.0) / 0.34; vec3 c = texture2D(tDenim, q).rgb; float big = n3(vec3(vOp.xy * 34.0, 1.0)) * 0.6 + 0.2; c = vec3(0.0155, 0.042, 0.118) * (0.35 + 0.72 * dot(c, vec3(0.35, 0.4, 0.25)) / 0.1) * (0.82 + 0.36 * big);
       vec3 yarn = twill(vOp.xy); c = mix(c, vec3(0.0165, 0.044, 0.122) * (0.6 + 0.8 * yarn.z), near_ * 0.75); c = mix(c, vec3(0.36, 0.4, 0.47) * (0.75 + 0.5 * yarn.z), near_ * weft);
       vec2 e = min(vOp.xy - vec2(${EDGE.x[0]}, ${EDGE.y[0]}), vec2(${EDGE.x[1]}, ${EDGE.y[1]}) - vOp.xy); float edge = min(e.x, e.y); // a sewn hem, faded where it rubs
       float hem = smoothstep(0.0105, 0.0095, edge), rub = smoothstep(0.0022, 0.0, edge) + 0.6 * smoothstep(0.0014, 0.0, abs(edge - 0.0098)); c *= 1.0 - 0.12 * hem; c = mix(c, vec3(0.42, 0.5, 0.62), 0.4 * rub * (0.5 + big));
