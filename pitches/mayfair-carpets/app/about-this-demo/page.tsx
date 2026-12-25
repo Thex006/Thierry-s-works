@@ -16,7 +16,7 @@ export default function About() {
       <p>This page uses no cookies and stores nothing. The size finder only opens your own email app.</p>
       <p>The carpets shown are not for sale at the gallery. They are museum carpets, and the rooms are not the gallery’s rooms. All are free to use:</p>
       <ul>{works.map(([what, by, page, name, terms]) => <li key={what}><a href={page}>{what}</a>, {by}, <a href={terms}>{name}</a></li>)}
-        <li><a href="https://commons.wikimedia.org/wiki/File:London_Skyline_(125508655).jpeg">London Skyline</a>, Ilya Grigorik, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. We cropped it and gave it depth, and our version is shared under the same licence.</li></ul>
+        <li>London at night: <a href="https://unsplash.com/photos/tower-bridge-and-river-thames-in-london-q140lHKzXZY">London East Side from The Shard</a>, Giammarco Boscaro, <a href="https://unsplash.com/license">Unsplash Licence</a>, joined with the sunset sky of <a href="https://www.pexels.com/photo/aerial-view-of-the-tower-bridge-over-river-thames-and-cityscape-of-london-at-sunset-16009996/">this photo</a> by Aleksandar Spasojevic, <a href="https://www.pexels.com/license/">Pexels Licence</a>. We changed the colours and gave it depth.</li></ul>
       <p>If you work at Mayfair Carpet Gallery and want something changed or taken down, write to <a href="mailto:kitebright.hq@gmail.com">kitebright.hq@gmail.com</a> and we will do it.</p>
       <p><a className="btn" href="/">Back to the carpet</a></p>
     </main>

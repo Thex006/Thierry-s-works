@@ -63,6 +63,7 @@ h1, h2, h3, p, li { text-wrap: pretty; }
   .sign h2 { font-size: clamp(1.45rem, 2.1vw, 2.1rem); line-height: 1.12; }
   .sign p { line-height: 1.42; } .sign a { font-weight: 700; justify-self: start; }
   .hero[data-say="1"] .sign[data-at="1"], .hero[data-say="2"] .sign[data-at="2"], .hero[data-say="3"] .sign[data-at="3"], .hero[data-say="4"] .sign[data-at="4"] { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  @media (min-aspect-ratio: 1/1) { .sign[data-at="3"] { bottom: auto; top: clamp(18px, 5svh, 44px); } } /* leaves the bridge free */
   .sign[data-at="4"] { width: min(29rem, calc(100vw - 2 * var(--edge))); gap: 14px; }
   .pick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
   .pick button { display: grid; gap: 6px; font-size: .84rem; font-weight: 600; line-height: 1.2; cursor: pointer; align-content: start; }

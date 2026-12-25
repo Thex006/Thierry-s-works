@@ -230,12 +230,27 @@ export function room(u: U, map: THREE.Texture, [u0, u1, e0, e1]: Slice, walls: {
   const o = new THREE.Mesh(g, m); o.frustumCulled = false; return o;
 }
 
-/** London at dusk: a photo with its depth, so towers and bridge slide past each other in flight. */
+/** London at dusk: a photo from the top of the Shard with its depth, set level again, so roofs and bridge slide past each other in flight. */
 export function city(map: THREE.Texture, depth: THREE.Texture) {
-  const g = new THREE.PlaneGeometry(1, 1, 255, 143), m = new THREE.ShaderMaterial({
-    side: THREE.DoubleSide, uniforms: { tMap: { value: map }, tDepth: { value: depth } },
-    vertexShader: "varying vec2 vUv; uniform sampler2D tDepth; void main() { vUv = uv; float d = texture2D(tDepth, uv).r; float a = (uv.x - .5) * 2.5; vec3 way = vec3(sin(a), (uv.y - .69) * 1.406, -cos(a)); gl_Position = projectionMatrix * viewMatrix * vec4(way / (.00042 + .0052 * d), 1.); }",
-    fragmentShader: "varying vec2 vUv; uniform sampler2D tMap; void main() { gl_FragColor = vec4(texture2D(tMap, vUv).rgb * 1.12, 1.);\n#include <colorspace_fragment>\n}",
+  for (const t of [map, depth]) t.wrapS = THREE.MirroredRepeatWrapping; // very wide screens see a little past the edge
+  const g = new THREE.PlaneGeometry(1, 1, 270, 192), m = new THREE.ShaderMaterial({
+    side: THREE.DoubleSide, uniforms: { tMap: { value: map }, tDepth: { value: depth }, uTime: { value: 0 } },
+    vertexShader: `varying vec2 vUv; uniform sampler2D tDepth;
+      void main() {
+        vUv = vec2(uv.x * 1.3 - .15, uv.y);
+        float x = (vUv.x - .5) * 1.1038, y = uv.y * .9702 - .368, w = y * .3397 + .9405; // the photo looks down by 20 degrees
+        vec3 way = vec3(x / w * 2., (y * .9405 - .3397) / w * 2., -1.); // and is shown twice as large
+        way.xz = mat2(.9945, -.1045, .1045, .9945) * way.xz;
+        gl_Position = projectionMatrix * viewMatrix * vec4(way / max(.00042, texture2D(tDepth, vUv).r * .00391) + vec3(0., 12., 62.), 1.);
+      }`,
+    fragmentShader: `varying vec2 vUv; uniform sampler2D tMap; uniform float uTime;
+      void main() {
+        vec3 c = texture2D(tMap, vUv).rgb;
+        vec2 q = floor(vUv * vec2(420., 370.)); float h = fract(sin(dot(q, vec2(12.99, 78.23))) * 43758.5); // far lights twinkle
+        c *= 1. + .5 * sin(uTime * (1.5 + 4. * h) + h * 60.) * smoothstep(.16, .5, c.r) * smoothstep(.5, .66, vUv.y) * step(vUv.y, .75);
+        gl_FragColor = vec4(c * 1.12, 1.);
+        #include <colorspace_fragment>
+      }`,
   });
   const o = new THREE.Mesh(g, m); o.frustumCulled = false; return o;
 }
