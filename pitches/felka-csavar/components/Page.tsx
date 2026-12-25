@@ -119,8 +119,8 @@ export default function Page() {
         {mode === "2d" && (
           <section className="tale" aria-label="Mire jó egy csavar">
             <figure><img src="/flat/wood.webp" width={1280} height={720} loading="lazy" alt="Sárgára horganyzott pozdorjacsavar a kettévágott fában" /><figcaption><h2>Minden menet fog</h2><p>Fordulatonként közel három milliméter. Hat centihez nagyjából húsz fordulat kell.</p></figcaption></figure>
-            <figure><img src="/flat/storm.webp" width={1280} height={720} loading="lazy" alt="Csavarok és anyák ezrei rakják össze a hidat éjjel a Duna fölött" /><figcaption><h2>És ha egyetlen csavar sem volna?</h2><p>Csak a két kőpillér állna a Dunában.</p></figcaption></figure>
-            <figure><img src="/set/bridge.webp" width={2560} height={1173} loading="lazy" alt="A kivilágított Szabadság híd este" /><figcaption><h2>Az utolsó is a helyére került</h2><p>Önnél is hiányzik egy? Mérje le a képernyőn, és írja meg, mi kell.</p></figcaption></figure>
+            <figure><img src="/flat/storm.webp" width={1280} height={720} loading="lazy" alt="Csavarok és anyák kavarognak alkonyatkor a Duna fölött, és összerakják a hidat" /><figcaption><h2>És ha egyetlen csavar sem volna?</h2><p>Csak a két kőpillér állna a Dunában.</p></figcaption></figure>
+            <figure><img src="/set/bridge.webp" width={2560} height={1200} loading="lazy" alt="A Szabadság híd naplementében" /><figcaption><h2>Az utolsó is a helyére került</h2><p>Önnél is hiányzik egy? Mérje le a képernyőn, és írja meg, mi kell.</p></figcaption></figure>
           </section>
         )}
 

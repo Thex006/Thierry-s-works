@@ -63,7 +63,7 @@ h1, h2, h3, p, li { text-wrap: pretty; }
   .sign { position: absolute; left: var(--edge); top: 50%; display: grid; gap: 12px; justify-items: start; width: min(23rem, 34vw); opacity: 0; visibility: hidden; transform: translateY(calc(-50% + 16px)); transition: opacity .35s, transform .5s var(--ease-settle), visibility 0s .35s; text-shadow: 0 0 16px rgb(6 12 20 / .8), 0 0 3px rgb(6 12 20 / .6); }
   .sign h2 { font-size: clamp(2.2rem, min(4.2vw, 10svh), 4.6rem); }
   .sign p { font-size: 1.15rem; line-height: 1.4; }
-  .sign[data-at="2"], .sign[data-at="4"] { left: auto; right: var(--edge); top: 26%; } .sign[data-at="3"] { left: auto; right: var(--edge); top: auto; bottom: 7svh; padding: 16px 20px; background: rgb(12 22 20 / .86); border-radius: 4px; transform: translateY(16px); } .sign[data-at="3"] h2 { font-size: clamp(1.9rem, 3vw, 3.2rem); }
+  .sign[data-at="2"], .sign[data-at="4"] { top: 27%; } .sign[data-at="3"] { left: auto; right: var(--edge); top: auto; bottom: 7svh; padding: 16px 20px; background: rgb(12 22 20 / .86); border-radius: 4px; transform: translateY(16px); } .sign[data-at="3"] h2 { font-size: clamp(1.9rem, 3vw, 3.2rem); }
   .hero[data-say="1"] .sign[data-at="1"], .hero[data-say="2"] .sign[data-at="2"], .hero[data-say="3"] .sign[data-at="3"], .hero[data-say="4"] .sign[data-at="4"] { opacity: 1; visibility: visible; transform: translateY(-50%); transition-delay: 0s; }
   .hero[data-say="3"] .sign[data-at="3"] { transform: none; }
   .sign .btn { text-shadow: none; }
