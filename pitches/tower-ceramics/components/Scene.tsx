@@ -56,7 +56,7 @@ export default function Scene(p: Props) {
   return (
     <div ref={box} className="fill">
       <Canvas frameloop={(there && !warm) || !seen ? "demand" : "always"} dpr={dpr} gl={{ antialias: true, powerPreference: "high-performance" }} camera={{ fov: 36, near: 0.012, far: 70 }}
-        onCreated={({ gl }) => { gl.toneMapping = THREE.NoToneMapping; gl.outputColorSpace = THREE.LinearSRGBColorSpace; gl.setClearColor("#120405"); }}>
+        onCreated={({ gl }) => { gl.toneMapping = THREE.NoToneMapping; gl.outputColorSpace = THREE.LinearSRGBColorSpace; gl.setClearColor("#120405"); gl.domElement.addEventListener("webglcontextlost", () => { if (gl.domElement.isConnected) p.onSlow(); }); }}>
         <Reel onReady={has} onSlow={p.onSlow} />
         {there && <Warm onReady={done} setDpr={setDpr} />}
         {warm && seen && <Pace onSlow={p.onSlow} dpr={dpr} setDpr={setDpr} />}
