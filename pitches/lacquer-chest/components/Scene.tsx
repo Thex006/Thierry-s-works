@@ -41,6 +41,8 @@ function Reel({ onReady }: Pick<Props, "onReady">) {
       if (hero.dataset.cut !== on) hero.dataset.cut = on;
     }
     const hall = act(film, cam, p, state.clock.elapsedTime, size.width, size.height, s.sx, s.sy);
+    // nothing is drawn behind the black bars of the cinema format
+    const bar = Math.floor(innerHeight * 0.085 * part(p, 0.07, 0.12) * (1 - part(p, 0.95, 0.985)) - 1); gl.setScissorTest(bar > 0); if (bar > 0) gl.setScissor(0, bar, size.width, size.height - 2 * bar);
     if (hall) gl.render(film.house2, film.eye); else if (hero?.dataset.cut !== "clap" || p < c0 + 0.015) gl.render(film.scene, cam);
     if (hero?.querySelector(".room[data-ready]")) isWarm();
   }, 1);
