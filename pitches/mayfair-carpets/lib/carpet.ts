@@ -141,7 +141,7 @@ export function pile(u: U) {
   for (let j = 0; j < 2; j++) for (let i = 0; i < S; i++) { const a = j * S + i, b = j * S + ((i + 1) % S); idx.push(a, a + S, b + S, a, b + S, b); }
   for (let i = 0; i < S; i++) idx.push(2 * S + i, 3 * S, 2 * S + ((i + 1) % S));
   g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3)); g.setIndex(idx);
-  const a = new Float32Array(N * N * 2); for (let i = 0; i < N * N; i++) { a[i * 2] = (i % N) - N / 2; a[i * 2 + 1] = Math.floor(i / N) - N / 2; }
+  const a = new Float32Array(N * N * 2); for (let i = 0; i < N * N; i++) { a[i * 2] = (i % N) - N / 2; a[i * 2 + 1] = N / 2 - 1 - Math.floor(i / N); } // nearest row first, so what is hidden behind it costs nothing
   g.setAttribute("aAt", new THREE.InstancedBufferAttribute(a, 2)); g.instanceCount = N * N;
   const m = new THREE.ShaderMaterial({
     uniforms: u,
