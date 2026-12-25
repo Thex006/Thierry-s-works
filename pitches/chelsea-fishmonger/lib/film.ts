@@ -125,7 +125,7 @@ export function make(gl: THREE.WebGLRenderer, kit: Kit) {
     return { g, uLo: val(new V3(...m.box.slice(0, 3))), uSize: val(new V3(...m.box.slice(3))) };
   };
 
-  // ---- the counter: every picture on its own depth, two at a time
+  // ---- the counter: every picture on its own depth, two at a time (the outer row reaches further out, so no gap shows beside it)
   const counter = new THREE.Scene();
   const shots = views.map((v, i) => {
     const W = v.w, H = v.h, g = new THREE.BufferGeometry(), uv = new Float32Array((W + 1) * (H + 1) * 2), id = new Uint32Array(W * H * 6), z = kit.rays.get(v.z) as Uint16Array; let o = 0;
@@ -135,7 +135,7 @@ export function make(gl: THREE.WebGLRenderer, kit: Kit) {
     const c = new THREE.PerspectiveCamera(v.f, v.asp); c.position.set(...(v.p as [number, number, number])); c.lookAt(...(v.t as [number, number, number])); c.updateMatrixWorld();
     const ty = Math.tan((v.f * Math.PI) / 360), map = pic(kit.shots[i]);
     const m = new THREE.ShaderMaterial({ transparent: true, side: THREE.DoubleSide, uniforms: { tMap: val(map), uCam: val(c.matrixWorld.clone()), uK: val(new THREE.Vector4(ty * v.asp, ty, v.lo, v.hi - v.lo)), uIn: val(1), uEdge: val(0) },
-      vertexShader: "attribute vec2 aU; attribute float aZ; uniform mat4 uCam; uniform vec4 uK; varying vec2 vU; void main() { vU = aU; float z = uK.z + uK.w * aZ; gl_Position = projectionMatrix * viewMatrix * (uCam * vec4((aU.x * 2.0 - 1.0) * uK.x * z, (1.0 - aU.y * 2.0) * uK.y * z, -z, 1.0)); }",
+      vertexShader: "attribute vec2 aU; attribute float aZ; uniform mat4 uCam; uniform vec4 uK; varying vec2 vU; void main() { vU = aU; float z = uK.z + uK.w * aZ; vec2 o = vec2(aU.x * 2.0 - 1.0, 1.0 - aU.y * 2.0); o *= 1.0 + 0.3 * step(0.9999, abs(o)); gl_Position = projectionMatrix * viewMatrix * (uCam * vec4(o * uK.xy * z, -z, 1.0)); }",
       fragmentShader: "uniform sampler2D tMap; uniform float uIn, uEdge; varying vec2 vU; void main() { vec2 e = min(vU, 1.0 - vU); float a = mix(1.0, smoothstep(0.0, 0.13, min(e.x, e.y)), uEdge) * uIn; gl_FragColor = vec4(texture2D(tMap, vU, -0.4).rgb, a); }" });
     const q = new THREE.Mesh(g, m); q.frustumCulled = false; q.onBeforeRender = (r) => r.clearDepth(); counter.add(q);
     return { mesh: q, m, map, v, ty };
@@ -257,7 +257,7 @@ export function act(f: Film, gl: THREE.WebGLRenderer, p: number, time: number, w
   const s = Math.min(1, Math.max(0, (p - AT.dive) / (AT.breach + 0.008 - AT.dive)));
 
   if (p < AT.dive || p >= AT.frozen) { // ---- the shop
-    const c = p < AT.dive ? 1 + 4 * Math.pow(part(p, -0.06, AT.dive) * 1.07 - 0.07, 1) * 1 : 5 * (1 - part(p, AT.frozen, AT.shop)), q = Math.min(5, Math.max(p < 0.5 ? 1 : 0, c)), i = Math.min(4, Math.floor(q)), t = q - i, a = f.shots[i], b = f.shots[i + 1];
+    const c = p < AT.dive ? 1 + 4 * part(p, 0, AT.dive) : 5 * (1 - part(p, AT.frozen, AT.shop)), q = Math.min(5, Math.max(p < 0.5 ? 1 : 0, c)), i = Math.min(4, Math.floor(q)), t = q - i, a = f.shots[i], b = f.shots[i + 1];
     const V = a.v, W = b.v, l0 = Math.hypot(V.p[0] - V.t[0], V.p[1] - V.t[1], V.p[2] - V.t[2]), l1 = Math.hypot(W.p[0] - W.t[0], W.p[1] - W.t[1], W.p[2] - W.t[2]), l = l0 * Math.pow(l1 / l0, t), k = l0 === l1 ? t : (l - l0) / (l1 - l0); // the same zoom at every moment
     cam.position.set(mix(V.p[0], W.p[0], k), mix(V.p[1], W.p[1], k), mix(V.p[2], W.p[2], k)); look.set(mix(V.t[0], W.t[0], k), mix(V.t[1], W.t[1], k), mix(V.t[2], W.t[2], k));
     const lean = l * 0.022; cam.position.x += sx * lean; cam.position.y -= sy * lean * 0.6;
