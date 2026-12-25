@@ -55,7 +55,7 @@ export function make(gl: THREE.WebGLRenderer, land: Land, pics: THREE.Texture[],
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }` })); back.frustumCulled = false; back.renderOrder = -10; back.visible = false; scene.add(back);
-  return { gl, scene, land, u, mine, row, pair, cloth: cloth.own, snow, puff, fire, film, view, far, mats, tall, hills, blue, back, soft, lens };
+  return { gl, scene, land, u, mine, row, pair, cloth: cloth.own, snow, puff, fire, film, view, far, mats, tall, hills, blue, back, soft, lens, drawn: false, turn: 0 };
 }
 export type Set3D = ReturnType<typeof make>;
 
@@ -70,7 +70,7 @@ const FLY = [[0.73, 20, 660, 1330, 420, 60, 4200, 48], [0.785, 420, 760, 2850, 7
 /** The camera on the mountain: down the run, then off the edge and over the lake. */
 function mountain(s: Set3D, p: number, cam: THREE.PerspectiveCamera, sway: number) {
   const a = metres(p), wide = s.tall ? 62 : 50, bend = (swing(a + 1) + swing(a - 1) - 2 * swing(a)) * 38, ride = () => { way(s, a, 1.36, P); way(s, a + 9, 0, Q); const turn = (lane(a + 1) - lane(a - 1)) / 2; X.subVectors(way(s, a + 22, 0.1, T3), P); Q.sub(P).normalize().lerp(X.normalize(), 0.6 - Math.abs(turn) * 0.2); Q.y -= 0.13; return bend; };
-  if (p < JUMP) { const k = ride(); cam.position.copy(P); cam.up.copy(Yup).applyAxisAngle(Q, -k * 0.55 + sway * 0.03); cam.lookAt(T3.copy(P).add(Q)); cam.fov = wide; cam.near = 0.12; return k; }
+  if (p < JUMP) { const k = ride(); cam.position.copy(P); cam.up.copy(Yup).applyAxisAngle(Q, -k * 0.55 + sway * 0.03 * part(p, CUT, CUT + 0.03)); cam.lookAt(T3.copy(P).add(Q)); cam.fov = wide; cam.near = 0.12; return k; }
   way(s, 656, 1.36, P); way(s, 665, 0, Q); Q.sub(P).normalize(); X.subVectors(way(s, 678, 0.1, T3), P).normalize(); Q.lerp(X, 0.6).normalize().multiplyScalar(2600).add(P);
   const k = [[JUMP, P.x, P.y, P.z, Q.x, Q.y, Q.z, wide], [JUMP + 0.014, P.x - 6, P.y + 70, P.z + 110, 60, 150, 3600, wide], ...FLY];
   cam.position.set(along(k, p, 1), along(k, p, 2), along(k, p, 3)); cam.up.copy(Yup); cam.lookAt(along(k, p, 4), along(k, p, 5), along(k, p, 6)); cam.fov = along(k, p, 7) * (s.tall ? 1.35 : 1); cam.near = 1; return 0;
@@ -106,18 +106,20 @@ export function act(s: Set3D, cam: THREE.PerspectiveCamera, p: number, time: num
   show(s.snow, p < 0.09 || (p > CUT && p < 0.76)); s.snow.u.uAmount.value = shot === 0 ? 0.8 : 1; s.snow.u.uRush.value.set(0, 0, 0); if (shot === 1 && p < JUMP + 0.03) s.snow.u.uRush.value.set(Math.sin(194 * rad), -0.35, -Math.cos(194 * rad)).multiplyScalar(0.22);
 
   s.gl.toneMappingExposure = p < CUT ? 1.1 : p < JUMP ? 1.13 : mix(1.13, 1.42, part(p, 0.76, 0.84));
-  // while the base turns into a mirror, the other side is drawn into it
-  if (shot === 0 && (p > 0.328 || !warmed)) {
-    const pr = s.gl.getPixelRatio(), W = Math.round(w * pr), H = Math.round(h * pr); if (s.view.width !== W || s.view.height !== H) s.view.setSize(W, H); c.uSize.value.set(W, H);
-    mountain(s, CUT, s.far, sx); s.far.aspect = a; s.far.fov = (Math.atan(Math.tan((s.far.fov * rad) / 2) * (s.tall ? 1 : Math.min(1.35, Math.max(0.94, 2.05 / a)))) * 2) / rad; s.far.far = 60000; s.far.updateProjectionMatrix(); s.far.updateMatrixWorld();
+  // while the base turns into a mirror, the other side is in it. That picture stands still, so it is drawn once
+  const pr1 = s.gl.getPixelRatio(), W1 = Math.round(w * pr1), H1 = Math.round(h * pr1); if (s.view.width !== W1 || s.view.height !== H1) { s.view.setSize(W1, H1); c.uSize.value.set(W1, H1); s.drawn = false; }
+  if (shot === 0 && (!warmed || (p > 0.24 && !s.drawn))) {
+    s.drawn = warmed; mountain(s, CUT, s.far, 0); s.far.aspect = a; s.far.fov = (Math.atan(Math.tan((s.far.fov * rad) / 2) * (s.tall ? 1 : Math.min(1.35, Math.max(0.94, 2.05 / a)))) * 2) / rad; s.far.far = 60000; s.far.updateProjectionMatrix(); s.far.updateMatrixWorld();
     const hide = [s.mine, s.row, s.fire, s.snow, s.back].map((o) => [o, o.visible] as const); hide.forEach(([o]) => (o.visible = false)); s.pair.forEach((o) => { o.visible = true; });
     for (const [i, o] of s.pair.entries()) { const e = i ? 1 : -1, at = 16.2 + (i ? 0.1 : 0); way(s, at, 0, P); way(s, at + 1.6, 0, Q); Y.subVectors(Q, P).normalize(); UP.copy(Yup).addScaledVector(Y, -Y.y).normalize(); X.crossVectors(Y, UP).normalize(); P.addScaledVector(X, e * 0.115).addScaledVector(UP, 0.035); Z.copy(UP).negate(); o.matrix.makeBasis(T3.crossVectors(Y, Z), Y, Z).scale(Q.set(1.12, 1.08, 1.12)).setPosition(P); o.matrixWorldNeedsUpdate = true; }
     s.gl.setRenderTarget(s.view); s.gl.render(s.scene, s.far); s.gl.setRenderTarget(null); hide.forEach(([o, v]) => (o.visible = v)); s.pair.forEach((o) => { o.visible = !warmed; });
   }
   const blur = shot === 0 ? part(p, 0.04, 0.085) : 0;
+  if (!blur) s.turn = 0;
   if (blur > 0 || !warmed) {
-    const pr = s.gl.getPixelRatio() / 2, W = Math.round(w * pr), H = Math.round(h * pr); if (s.soft.width !== W || s.soft.height !== H) s.soft.setSize(W, H);
-    const fire = s.fire.visible; s.mine.visible = s.fire.visible = s.back.visible = false; s.gl.setRenderTarget(s.soft); s.gl.render(s.scene, cam); s.gl.setRenderTarget(null); s.mine.visible = true; s.fire.visible = fire;
+    const pr = s.gl.getPixelRatio() / 2, W = Math.round(w * pr), H = Math.round(h * pr), fresh = s.soft.width !== W || s.soft.height !== H || !warmed || blur < 1; if (fresh) s.soft.setSize(W, H);
+    // once it is fully out of focus, every second frame will do
+    if (fresh || ++s.turn % 2) { const fire = s.fire.visible; s.mine.visible = s.fire.visible = s.back.visible = false; s.gl.setRenderTarget(s.soft); s.gl.render(s.scene, cam); s.gl.setRenderTarget(null); s.mine.visible = true; s.fire.visible = fire; }
     s.lens.uR.value.set(0.05 / a, 0.05).multiplyScalar(blur); s.lens.uL.value = Math.max(0, Math.log2((0.05 * blur * H) / 3.2)); s.back.visible = true; if (warmed) s.row.visible = s.hills.visible = s.blue.visible = s.snow.visible = false;
   }
 }

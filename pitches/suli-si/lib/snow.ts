@@ -70,15 +70,16 @@ void main(){
   c=c*c*1.16;
   float sunny=smoothstep(.22,.62,c.r), snow=smoothstep(.12,.3,c.b);
   // rock and ice keep some detail at any distance
-  float L=log2(max(m,30.)*.011),l=floor(L); vec2 q=vW.xz+vW.y*vec2(.63,.31); vec2 q2=vec2(q.x*.8-q.y*.6,vW.y*1.7); float nz=mix(n2(q*exp2(-l)),n2(q*exp2(-l-1.)),L-l)*.55+mix(n2(q2*exp2(-l)),n2(q2*exp2(-l-1.)),L-l)*.55+n2(q2*exp2(1.-l))*.3-.7, rk=smoothstep(.62,1.,c.r/max(c.b,.001))*(1.-smoothstep(.22,.42,c.r));
-  c*=1.+nz*(1.35*rk+.05*(1.-rk));
+  float rk=smoothstep(.62,1.,c.r/max(c.b,.001))*(1.-smoothstep(.22,.42,c.r));
+  if(rk>.01){ float L=log2(max(m,30.)*.011),l=floor(L); vec2 q=vW.xz+vW.y*vec2(.63,.31); vec2 q2=vec2(q.x*.8-q.y*.6,vW.y*1.7); float nz=mix(n2(q*exp2(-l)),n2(q*exp2(-l-1.)),L-l)*.55+mix(n2(q2*exp2(-l)),n2(q2*exp2(-l-1.)),L-l)*.55+n2(q2*exp2(1.-l))*.3-.7; c*=1.+nz*1.35*rk; }
 #ifdef NEAR
   vec2 s=vec2(0.); float open=1.,shade=1.; vec3 no=normalize(vN);
-  vec2 w1=texture2D(tWind,vW.xz/61.).xy-.5, w2=texture2D(tWind,vW.zx/17.+.3).xy-.5; float f1=1.-smoothstep(120.,900.,m), f2=1.-smoothstep(25.,160.,m), f3=1.-smoothstep(3.,16.,m);
-  s-=w1*vec2(1,-1)*.55*f1+w2*vec2(1,-1)*.34*f2; vec3 gr=texture2D(tGrain,vW.xz/1.7+w1*.2).xyz; s-=(gr.xy-.5)*vec2(1,-1)*.5*f3;
+  // slopes are taken by hand, so a far pixel can really skip what only shows close by
+  vec2 gx=dFdx(vW.xz),gy=dFdy(vW.xz),w1=vec2(0.),w2=vec2(0.); vec3 gr=vec3(.5); if(m<900.) w1=textureGrad(tWind,vW.xz/61.,gx/61.,gy/61.).xy-.5; if(m<160.){ w2=textureGrad(tWind,vW.zx/17.+.3,gx.yx/17.,gy.yx/17.).xy-.5; gr=textureGrad(tGrain,vW.xz/1.7+w1*.2,gx/1.7,gy/1.7).xyz; } float f1=1.-smoothstep(120.,900.,m), f2=1.-smoothstep(25.,160.,m), f3=1.-smoothstep(3.,16.,m);
+  s-=w1*vec2(1,-1)*.55*f1+w2*vec2(1,-1)*.34*f2; s-=(gr.xy-.5)*vec2(1,-1)*.5*f3;
   // two tracks down the run, crossing like a plait
   float a=dot(vW.xz,uDown),b=dot(vW.xz,uSide);
-  if(uTracks>0.&&a>-30.&&a<700.&&abs(b)<14.){ float px=fwidth(b)+fwidth(a)*.4, grow=clamp((a-8.)/60.,0.,1.),A=5.2*grow,on=smoothstep(-26.,-20.,a)*(1.-smoothstep(655.,690.,a));
+  if(uTracks>0.&&a>-30.&&a<700.&&abs(b)<14.){ float px=abs(dot(gx,uSide))+abs(dot(gy,uSide))+(abs(dot(gx,uDown))+abs(dot(gy,uDown)))*.4, grow=clamp((a-8.)/60.,0.,1.),A=5.2*grow,on=smoothstep(-26.,-20.,a)*(1.-smoothstep(655.,690.,a));
     for(int i=0;i<2;i++){ float z=i==0?1.:-1.,t=z*(A*sin(a*.074)+(1.-grow)*.8),k=z*A*.074*cos(a*.074),cs=inversesqrt(1.+k*k),e=(b-t)*cs; vec2 ac=(uSide-uDown*k)*cs; float hw=.27+px*.7;
       float wob=(n2(vec2(a*.9,z*9.))-.5)*.05; e+=wob; float gs=exp(-e*e/(hw*hw)),rim=exp(-pow((abs(e)-hw*1.75)/(hw*.55),2.)); float amp=min(1.,.24/hw)*on;
       s+=ac*(e/hw*gs*.95-sign(e)*(abs(e)-hw*1.75)/(hw*.55)*rim*.3)*amp; open*=1.-.2*gs*amp; float te=(abs(e)-.125)/.05,tg=exp(-te*te)*on*(1.-smoothstep(6.,26.,m)); s+=ac*sign(e)*te*tg*.85+(gr.xy-.5)*vec2(1,-1)*gs*amp*.9*f2; open*=1.-.22*tg; } }
@@ -87,13 +88,15 @@ void main(){
       vec3 N=cross(uRight[i],uUp[i]); float t=dot(-p,N)/dot(uSun,N); if(t>0.){ vec3 h=p+uSun*t; float y=dot(h,uUp[i]),x=dot(h,uRight[i]),y1=y/1.42,wd=mix(.042,.061,smoothstep(.35,.86,y1)); wd*=sqrt(max(0.,1.-pow(max(0.,(y1-.86)/.14),2.))); float so=.004+t*.0055; shade*=1.-.94*(1.-smoothstep(wd-so,wd+so,abs(x)))*smoothstep(-.02,.0,y)*(1.-smoothstep(1.42-so,1.42+so,y)); } } }
   // the big number on the frozen lake, drawn by skis
   vec2 z=vec2(uLake.x-vW.x,vW.z-uLake.z)/vec2(940.,587.5)+.5;
-  if(z.x>0.&&z.x<1.&&z.y>0.&&z.y<1.&&vW.y<-200.){ vec2 zz=vec2(z.x,z.y); float px=fwidth(vW.x)+fwidth(vW.z); float sd=(texture2D(tNum,zz).r-.5)*117.5; vec2 e=vec2(2./1024.,0.),gd=vec2(texture2D(tNum,zz+e.xy).r-texture2D(tNum,zz-e.xy).r,texture2D(tNum,zz+e.yx*1.6).r-texture2D(tNum,zz-e.yx*1.6).r); gd=normalize(gd+1e-5); gd.x=-gd.x;
+  if(z.x>0.&&z.x<1.&&z.y>0.&&z.y<1.&&vW.y<-200.){ vec2 zz=vec2(z.x,z.y),k=vec2(-1./940.,1./587.5),zx=gx*k,zy=gy*k; float px=abs(gx.x)+abs(gy.x)+abs(gx.y)+abs(gy.y); 
+#define NUM(o) textureGrad(tNum,zz+o,zx,zy).r
+    float sd=(NUM(vec2(0.))-.5)*117.5; vec2 e=vec2(2./1024.,0.),gd=vec2(NUM(e.xy)-NUM(-e.xy),NUM(e.yx*1.6)-NUM(-e.yx*1.6)); gd=normalize(gd+1e-5); gd.x=-gd.x;
     float rev=smoothstep(0.,.02,uDraw*1.06-z.x*.86-(1.-z.y)*.14), ins=smoothstep(-1.5,1.,sd)*rev, ph=sd/8.4, e2=(fract(ph)-.5)*8.4, hw=1.15+px*.45, gs=exp(-e2*e2/(hw*hw)), amp=min(1.,1.5/hw)*ins; s+=gd*e2/hw*gs*2.6*amp; open*=1.-(.34*gs*amp+.13*ins); }
   float base=max(dot(no,uSun),.12),now=max(dot(normalize(no-vec3(s.x,0.,s.y)),uSun),0.);
   vec3 amb=c*vec3(.155,.215,.335); c=mix(c,amb*open+(c-amb)*min(now/base,1.4)*mix(open,1.,.4)*shade,sunny*snow); c*=mix(open,1.,sunny*snow);
   c*=mix(1.,.90+.2*gr.z,f3*.6);
   // glitter
-  float gl=floor(log2(max(m,.6))),ce=.0042*exp2(gl); vec2 cp=floor(vW.xz/ce); float hs=h2(cp+floor(d.xz*70.)*7.); c+=vec3(1.,.97,.9)*step(.9977,hs)*sunny*snow*shade*(1.-smoothstep(14.,60.,m))*.9*step(length(fract(vW.xz/ce)-.5),.4);
+  if(m<60.){ float gl=floor(log2(max(m,.6))),ce=.0042*exp2(gl); vec2 cp=floor(vW.xz/ce); float hs=h2(cp+floor(d.xz*70.)*7.); c+=vec3(1.,.97,.9)*step(.9977,hs)*sunny*snow*shade*(1.-smoothstep(14.,60.,m))*.9*step(length(fract(vW.xz/ce)-.5),.4); }
 #endif
   c=air(c,d,m,vW.y); gl_FragColor=vec4(c,1.);${END}`,
     });
