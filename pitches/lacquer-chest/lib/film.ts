@@ -46,7 +46,7 @@ function layers(sheets: { pic: ImageBitmap; cell: number; n: number; cols: numbe
     out.set(d, l * size * size * 4);
   }
   const t = new THREE.DataArrayTexture(out, size, size, total); t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
-  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = srgb ? 4 : 2; t.needsUpdate = true;
   return t;
 }
 /** Three grey pictures under each other become red, green and blue: one colour for each group of lights. */
@@ -69,7 +69,7 @@ const SURFACE = /* glsl */ `
     vec3 toLive = uLiveAt - at; float d2 = dot(toLive, toLive); vec3 l2 = toLive / sqrt(d2 + 1e-4), live = uLive / (d2 + 0.05);
     light *= clamp(1.0 + 1.1 * (dot(bent, from) - dot(n, from)), 0.25, 1.8);
     rough = mix(0.12 + 0.88 * rough, max(rough, 0.32), metal); vec3 f0 = mix(vec3(0.04), colour, metal), dif = colour * (1.0 - metal); float nv = max(dot(bent, v), 0.0), r2 = max(rough * rough, 0.012), a2 = r2 * r2;
-    vec3 f = f0 + (max(vec3(1.0 - rough), f0) - f0) * pow(1.0 - nv, 5.0), o = dif * (light + live * max(dot(bent, l2), 0.0));
+    vec3 f = f0 + (max(vec3(1.0 - rough), f0) - f0) * pow(1.0 - nv, 5.0), o = dif * (light + live * max(dot(bent, l2) * 0.6 + 0.4, 0.0) + uLive * vec3(0.10, 0.17, 0.34) * (0.6 + 0.4 * bent.y));
     float open = min(1.0, 0.22 + 1.5 * dot(light, vec3(0.33)));
     vec3 r = reflect(-v, bent); r.y = abs(r.y) < 2.0 ? r.y : 0.0; vec3 e = b == a ? seen(a, r, rough) : mix(seen(a, r, rough), seen(b, r, rough), own);
     float gloss = mix(0.6, 1.0, metal); o += f * e * open * gloss * uSeen * smoothstep(-0.1, 0.25, nv);
@@ -130,7 +130,9 @@ export function make(gl: THREE.WebGLRenderer, kit: Kit, font: string) {
         gl_FragColor = vec4(lit(vAt, n, m, c, clamp(s.b, 0.12, 1.0), metal, vLight, normalize(vFrom), uSet == 2 ? 2 : 0, uSet == 2 ? 2 : 1, vOwn), 1.0); ${END}
       }`,
   });
-  const things = new THREE.Mesh(g, mine); things.frustumCulled = false; scene.add(things);
+  const runs: [number, number, number][] = []; for (let i = 0; i < H.m; i += 3) { const k = ids[idx[i]], r = runs[runs.length - 1]; if (r && r[0] === k) r[2] += 3; else runs.push([k, i, 3]); }
+  const ball = H.box.map((b) => new THREE.Sphere(new V3(b[0] + b[3] / 2, b[1] + b[4] / 2, b[2] + b[5] / 2), Math.hypot(b[3], b[4], b[5]) / 2));
+  const things = new THREE.Mesh(g, [mine]); things.frustumCulled = false; scene.add(things);
 
   /* walls, shelves, floors */
   const uGroup = val(Array.from({ length: 10 }, () => new THREE.Vector4(0, 0, 0, 1))), uRoll = val(new THREE.Matrix4()), house = Object.fromEntries(GREY.map((s, i) => {
@@ -197,7 +199,7 @@ export function make(gl: THREE.WebGLRenderer, kit: Kit, font: string) {
       }`.replace("1.0); #include", "1.0);\n#include").replace("fragment>\n      }", "fragment>\n}") }));
   wall.frustumCulled = false; house2.add(wall);
 
-  return { gl, scene, u: { ...all, uSet, uLight, uHouse, uGroup, uRoll }, level, kit, ways, places, house, things, flame, halo, lens, beam, pane, cinema, film, house2, eye, lantern: H.names.indexOf("lantern"), loose: new Set(["camera", "ladder"].map((x) => H.names.indexOf(x))) };
+  return { gl, scene, u: { ...all, uSet, uLight, uHouse, uGroup, uRoll }, level, kit, ways, places, house, things, runs, ball, flame, halo, lens, beam, pane, cinema, film, house2, eye, lantern: H.names.indexOf("lantern"), loose: new Set(["camera", "ladder"].map((x) => H.names.indexOf(x))) };
 }
 export type Film = ReturnType<typeof make>;
 
@@ -212,7 +214,7 @@ export const CUT = { page: [0.525, 0.6], clap: [0.6, 0.655], sea: 0.655, hall: 0
 //  scroll, camera x y z, looks at x y z, opening
 const SHOP = [[0, 0.25, 1.45, 3.9, 0.25, 1.28, -1, 36], [0.035, 0.25, 1.45, 3.8, 0.25, 1.28, -1, 36], [0.105, 0.75, 1.62, 0.75, 0.62, 1.52, -1, 34], [0.15, 0.1, 1.58, 0.15, 0.22, 1.5, -1, 34], [0.2, 0.3, 1.6, 1.7, 0.05, 1.5, -0.4, 36], [0.27, 2.3, 2.3, 4.1, -0.1, 1.2, 0, 38], [0.335, 4.1, 3.0, 4.7, -0.25, 0.95, -0.1, 36], [0.375, 3.9, 2.8, 4.6, -0.25, 0.95, -0.1, 36], [0.43, 1.2, 1.72, 2.6, -0.15, 0.95, -0.3, 38], [0.47, 0.15, 1.55, 1.55, -0.05, 0.86, -0.12, 36], [0.52, 0.0, 2.35, 0.06, 0, 0.8, 0, 34], [0.61, 0.0, 2.2, 0.06, 0, 0.8, 0, 34]];
 const SHIP = [[0.655, 0.0, 1.5, 1.25, 0, 1.18, -0.9, 54], [0.7, 0.25, 1.32, 0.75, -0.05, 1.12, -0.9, 50], [0.745, 0.05, 1.4, 1.5, 0, 1.15, -0.9, 48], [0.8, -2.2, 2.0, 4.0, 0, 0.95, -0.6, 38], [0.85, -3.7, 2.4, 4.7, 0.1, 0.95, -0.8, 36], [1, -3.9, 2.5, 4.9, 0.1, 0.95, -0.8, 36]];
-const Q0 = new THREE.Quaternion(), Q1 = new THREE.Quaternion(), P0 = new V3(), P1 = new V3(), S0 = new V3(), M0 = new THREE.Matrix4(), M1 = new THREE.Matrix4(), ZERO = new THREE.Matrix4().makeScale(0, 0, 0), HOOK = at(0, 0.25, 2.0);
+const Q0 = new THREE.Quaternion(), Q1 = new THREE.Quaternion(), P0 = new V3(), P1 = new V3(), S0 = new V3(), M0 = new THREE.Matrix4(), M1 = new THREE.Matrix4(), M2 = new THREE.Matrix4(), EYE = new THREE.Frustum(), BALL = new THREE.Sphere(), ZERO = new THREE.Matrix4().makeScale(0, 0, 0), HOOK = at(0, 0.25, 2.0);
 let warmed = false;
 export const isWarm = () => { warmed = true; };
 
@@ -238,14 +240,14 @@ export function act(s: Film, cam: THREE.PerspectiveCamera, p: number, time: numb
   come(0, 0, 0, 0, 0); come(1, 0.19, 0, -0.35, 0, 0.05); come(2, 0.225, 0.4, 0, -6); come(3, 0.24, -7, 0, 0.5); come(4, 0.252, 7, 0, 0.3); come(5, 0.27, 0, 3.4, 0, 0.055); come(6, 0.262, -5, 0, 0); come(7, 0.275, -4, 0, 3); come(8, 0.25, -5, 0, -3); come(9, 0.285, 0.6, 0, 5);
 
   /* the antiques */
-  const D = s.places.image.data as Float32Array, fly = (p - 0.185) / 0.13; M1.makeRotationZ(roll); M1.elements[13] = 0.3 * (1 - Math.cos(roll)); if (ship) u.uRoll.value.copy(M1); let lamp = M0;
+  const D = s.places.image.data as Float32Array, near: boolean[] = []; EYE.setFromProjectionMatrix(M2.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); const fly = (p - 0.185) / 0.13; M1.makeRotationZ(roll); M1.elements[13] = 0.3 * (1 - Math.cos(roll)); if (ship) u.uRoll.value.copy(M1); let lamp = M0;
   s.ways.forEach((o, i) => {
     let m = ZERO, own = 0, on = 1;
     if (ship) { if (o.c) { m = M0.copy(o.c); if (i === s.lantern) { P1.copy(HOOK).applyMatrix4(M1); Q0.setFromAxisAngle(S0.set(0, 0, 1), swing * 16 * rad); m.premultiply(ZERO0.makeTranslation(-HOOK.x, -HOOK.y, -HOOK.z)).premultiply(ZERO0.makeRotationFromQuaternion(Q0)).premultiply(ZERO0.makeTranslation(P1.x, P1.y, P1.z)); } else if (!s.loose.has(i)) m.premultiply(M1); } }
     else {
       const e = o.b ? (i === s.lantern ? part(fly, 0, 0.8) : part(fly, o.late, o.late + 0.6)) : 0;
       if (e >= 1) { m = M0.copy(o.b!); own = 1; }
-      else if (o.a && e <= 0) { m = M0.copy(o.a); m.elements[14] -= back; }
+      else if (o.a && e <= 0) { if (o.b || p < 0.29) { m = M0.copy(o.a); m.elements[14] -= back; } }
       else if (o.b) {
         const f = 1 - e, arc = i === s.lantern ? 0.25 : 1; P0.copy(o.pa); if (o.a) P0.z -= back * (1 - part(e, 0, 0.3)) * 0.6; P1.addVectors(P0, o.pb).multiplyScalar(0.5).lerp(o.mid, arc); P0.multiplyScalar(f * f).addScaledVector(P1, 2 * f * e).addScaledVector(o.pb, e * e);
         Q0.slerpQuaternions(o.qa, o.qb, e); Q1.setFromAxisAngle(o.spin, o.turn * f * e * f * 2.2 * (i === s.lantern ? 0.12 : 1)); m = M0.compose(P0, Q0.premultiply(Q1), S0.setScalar(mix(o.ka, o.kb, e))); own = e; on = o.a ? 1 : part(e, 0, 0.5); if (!o.a && e <= 0) m = ZERO;
@@ -253,13 +255,16 @@ export function act(s: Film, cam: THREE.PerspectiveCamera, p: number, time: numb
     }
     const t = m.elements, r = i * 16; D[r] = t[0]; D[r + 1] = t[4]; D[r + 2] = t[8]; D[r + 3] = t[12]; D[r + 4] = t[1]; D[r + 5] = t[5]; D[r + 6] = t[9]; D[r + 7] = t[13]; D[r + 8] = t[2]; D[r + 9] = t[6]; D[r + 10] = t[10]; D[r + 11] = t[14]; D[r + 12] = own; D[r + 13] = on;
     if (i === s.lantern) { lamp = LAMP.copy(m); }
+    near[i] = !warmed || (m !== ZERO && (hall || EYE.intersectsSphere(BALL.copy(s.ball[i]).applyMatrix4(m))));
   });
   s.places.needsUpdate = true;
+  const seen = s.things.geometry; seen.clearGroups(); // only the pieces in sight are drawn
+  for (const [k, from, count] of s.runs) { const g = seen.groups[seen.groups.length - 1]; if (!near[k]) continue; if (g && g.start + g.count === from) g.count += count; else seen.addGroup(from, count, 0); }
 
   /* the flame, and its light on everything that is in the air */
   P1.set(0, 0, 0.137).applyMatrix4(lamp); s.flame.position.copy(P1); s.halo.position.copy(P1); s.pane.matrix.copy(lamp).multiply(M1.copy(turnBack)); s.pane.matrixWorldNeedsUpdate = true; for (const o of [s.flame, s.halo, s.lens, s.beam]) o.u.uTime.value = time;
   const day = ship ? 0.8 : mix(mix(0.5, 1, night), 0.45, fill); s.flame.u.uOn.value = 1; s.halo.u.uOn.value = day * wink * 0.62; s.halo.u.uSize.value.setScalar(mix(0.26, 0.6, ship ? 0.6 : night * (1 - fill))); (s.pane.material as THREE.ShaderMaterial).uniforms.uGlow.value = day * wink; (s.pane.material as THREE.ShaderMaterial).uniforms.uW.value = ship ? 2 : fly > 0.5 ? 1 : 0;
-  const air = ship ? 0 : part(p, 0.17, 0.215) * (1 - part(p, 0.3, 0.345)); u.uLiveAt.value.copy(P1); u.uLive.value.set(1, 0.52, 0.2).multiplyScalar(0.95 * air * wink); u.uSeen.value = 1;
+  const air = ship ? 0 : part(p, 0.17, 0.215) * (1 - part(p, 0.3, 0.345)); u.uLiveAt.value.copy(P1); u.uLive.value.set(1, 0.52, 0.2).multiplyScalar(2.2 * air * wink); u.uSeen.value = 1;
   /* the film lamp */
   const from = ship ? P0.set(3.3, 2.85, -2.75) : P0.set(-3.88, 2.88, -0.93), to = ship ? S0.set(-0.2, 0.75, -0.55) : S0.set(-0.35, 0.75, -0.18), far = from.distanceTo(to) * (ship ? 0.95 : 1.05);
   s.beam.position.copy(from); Q0.setFromUnitVectors(P1.set(0, -1, 0), S0.sub(from).normalize()); s.beam.quaternion.copy(Q0); s.beam.scale.set(far * 0.38, far, far * 0.38); s.beam.u.uOn.value = ship ? 0.75 * part(p, 0.745, 0.79) : clunk * (1 - part(p, 0.43, 0.47)); s.beam.u.uC.value.copy(COLOUR[ship ? 6 : 3]); show(s.beam, s.beam.u.uOn.value > 0.01);
@@ -268,7 +273,7 @@ export function act(s: Film, cam: THREE.PerspectiveCamera, p: number, time: numb
 
   /* the last cut: all of it was on a cinema screen */
   const c = s.cinema; c.uAspect.value = a; c.uZoom.value = part(p, CUT.hall + 0.006, 0.95); c.uCut.value = part(p, 0.915, 0.93); c.uRoll.value = mix(0.12, 0.66, Math.max(0, (p - 0.92) / 0.08)); c.uHall.value = mix(0.09, 0.42, part(p, 0.965, 1));
-  if (hall || !warmed) { const H = Math.min(720, Math.round(h * 0.8)), W = Math.round(H * Math.min(2.2, Math.max(1.2, a))); if (s.film.width !== W || s.film.height !== H) s.film.setSize(W, H); c.uFilm.value = W / H; cam.aspect = W / H; cam.fov = 36; cam.updateProjectionMatrix(); s.gl.setRenderTarget(s.film); s.gl.render(s.scene, cam); s.gl.setRenderTarget(null); }
+  if ((hall && c.uCut.value < 1) || !warmed) { const H = Math.min(720, Math.round(h * 0.8)), W = Math.round(H * Math.min(2.2, Math.max(1.2, a))); if (s.film.width !== W || s.film.height !== H) s.film.setSize(W, H); c.uFilm.value = W / H; cam.aspect = W / H; cam.fov = 36; cam.updateProjectionMatrix(); s.gl.setRenderTarget(s.film); s.gl.render(s.scene, cam); s.gl.setRenderTarget(null); }
   return hall;
 }
 const ZERO0 = new THREE.Matrix4(), LAMP = new THREE.Matrix4(), turnBack = new THREE.Matrix4().set(1, 0, 0, 0, 0, 0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1);
