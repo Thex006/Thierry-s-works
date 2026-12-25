@@ -48,3 +48,6 @@ Every demo must: say it is unofficial, send `X-Robots-Tag: noindex` (see `vercel
 Don't start a new demo with long renders. Use real photos and a light live 3D scene.
 
 Run one: `cd pitches/<folder> && npm install && npm run build && npm start`
+| `brook-farm` | 3045 | Sausage makers in Wood Green. Sausages brown in an iron pan as you scroll, one is cut and its inside changes through five recipes, the string hangs through Leadenhall Market with paper labels, then pours itself into a ring on a hot grill and is turned once. Sausage designer with a slice that changes with the choices. First demo made with `_kit` |
+
+`_kit` is the film kit new demos start from: `_kit/new.sh <folder> <port>` copies it. Things are made and lit in Blender, `lib/reel.ts` draws them, `lib/film.ts` is the only 3D file that differs per demo.
