@@ -10,7 +10,7 @@ type Props = { onReady: () => void; onSlow: () => void };
 /** Which caption belongs to which stretch of the scroll. */
 const SAY = [[0, 0.03], [0.17, 0.33], [0.575, 0.69], [0.775, 0.865], [0.972, 1]];
 
-function Reel({ onReady }: Pick<Props, "onReady">) {
+function Reel({ onReady, onSlow }: Props) {
   const { gl, size } = useThree(), [film, setFilm] = useState<Film | null>(null), v = useRef({ p: 0, px: 0, py: 0, sx: 0, sy: 0 });
   useEffect(() => {
     let live = true;
@@ -22,9 +22,9 @@ function Reel({ onReady }: Pick<Props, "onReady">) {
       // draws every place once, very small, so nothing has to be prepared in the middle of the scroll
       for (const p of [0, 0.2, 0.42, 0.47, 0.6, 0.8, 0.9, 1]) { gl.setRenderTarget(tiny); act(f, gl, p, 0, 32, 32, 0, 0); gl.setRenderTarget(null); await new Promise((r) => setTimeout(r)); }
       tiny.dispose(); if (live) { setFilm(f); onReady(); }
-    });
+    }).catch(() => live && onSlow());
     return () => { live = false; };
-  }, [gl, onReady]);
+  }, [gl, onReady, onSlow]);
   useEffect(() => {
     const move = (e: PointerEvent) => { if (e.pointerType === "mouse") { v.current.px = (e.clientX / innerWidth - 0.5) * 2; v.current.py = (e.clientY / innerHeight - 0.5) * 2; } };
     addEventListener("pointermove", move, { passive: true });
@@ -57,7 +57,7 @@ export default function Scene(p: Props) {
     <div ref={box} className="fill">
       <Canvas frameloop={(there && !warm) || !seen ? "demand" : "always"} dpr={dpr} gl={{ antialias: true, powerPreference: "high-performance" }} camera={{ fov: 36, near: 0.012, far: 70 }}
         onCreated={({ gl }) => { gl.toneMapping = THREE.NoToneMapping; gl.outputColorSpace = THREE.LinearSRGBColorSpace; gl.setClearColor("#120405"); }}>
-        <Reel onReady={has} />
+        <Reel onReady={has} onSlow={p.onSlow} />
         {there && <Warm onReady={done} setDpr={setDpr} />}
         {warm && seen && <Pace onSlow={p.onSlow} dpr={dpr} setDpr={setDpr} />}
       </Canvas>

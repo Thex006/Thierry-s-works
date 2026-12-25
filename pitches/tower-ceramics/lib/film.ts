@@ -5,7 +5,7 @@ import { BASE, GLAZE, HALLG, POOL, FLOORL, HALL } from "./glsl";
 /* One film: a tile is missing from a wall. The visitor flies through the gap into a hall where a floor lays itself,
    dives through a gap in that floor into a pool, follows a mosaic fish through a gap in the pool, and lands in the warehouse,
    where the missing tile comes along and closes the wall. */
-const PICS = ["e_market", "b_market", "e_hall", "l_hall", "e_pool", "e_shed", "floor", "screed", "sea", "caustic", "box"] as const;
+const PICS = ["b_market", "e_hall", "l_hall", "e_pool", "e_shed", "floor", "screed", "sea", "caustic", "box"] as const;
 export async function load() {
   const picture = async (f: string) => createImageBitmap(await (await fetch(`/set/${f}.webp`)).blob(), { colorSpaceConversion: "none" });
   const [bass, ...p] = await Promise.all([fetch("/set/bass.bin").then((r) => r.arrayBuffer()), ...PICS.map(picture)]);
