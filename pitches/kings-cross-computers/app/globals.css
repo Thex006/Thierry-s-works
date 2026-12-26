@@ -1,0 +1,65 @@
+@import "tailwindcss";
+@import "./base.css";
+
+/* A purple circuit board: solder mask, gold pads, white print. */
+@theme { --color-mask: #3a1a69; --color-deep: #1c0b33; --color-gold: #ecbc50; --color-silk: #f7f3fd; --color-ink: #170a28; --color-lilac: #cdb8ee; }
+html { background: var(--color-mask); color: var(--color-ink); font-family: var(--font-text), system-ui, sans-serif;
+  --pad: radial-gradient(circle at 50% 50%, var(--hole, #1c0b33) 0 6px, var(--color-gold) 6.500px 13px, transparent 13.500px);
+  --holes: var(--pad) 14px 14px / 28px 28px no-repeat, var(--pad) calc(100% - 14px) 14px / 28px 28px no-repeat;
+  --fingers: linear-gradient(90deg, transparent 3px, var(--color-gold) 3px 18px, transparent 18px) 0 100% / 21px 16px round no-repeat; }
+:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 4px; }
+::selection { background: var(--color-gold); color: var(--color-ink); }
+
+@layer components {
+  h1, h2, h3, .logo, .price b, .prices dd b, .clock { font-family: var(--font-head), sans-serif; font-weight: 700; line-height: 1.02; letter-spacing: -.015em; }
+  h1 { font-size: clamp(3.2rem, min(7vw, 17svh), 9.4rem); line-height: .94; }
+  h2 { font-size: clamp(2.3rem, min(5.2vw, 12svh), 6.2rem); }
+  h3 { font-size: clamp(1.5rem, 2.1vw, 2.2rem); }
+  .lead { font-size: 1.22rem; line-height: 1.45; font-weight: 500; } .under { text-decoration: underline; text-underline-offset: 5px; font-weight: 600; overflow-wrap: anywhere; display: inline-block; padding-block: 8px; }
+
+  .btn { border-radius: 8px; background: var(--color-gold); color: var(--color-ink); } .btn:hover { background: #ffd987; } .btn.line { background: none; color: inherit; box-shadow: inset 0 0 0 3px currentColor; } .btn.line:hover { background: rgb(160 130 210 / .25); }
+  .tag { padding: 4px 12px; border-radius: 6px; box-shadow: inset 0 0 0 2px currentColor; }
+
+  .bar { background: var(--color-deep); color: var(--color-silk); } .logo { font-size: 1.36rem; font-weight: 600; } .logo b { font-weight: 800; color: var(--color-gold); } .bar nav a:hover { color: var(--color-gold); }
+  .mode-switch, .mode-switch button { border-radius: 8px; } .mode-switch button { border-radius: 6px; } .mode-switch button[aria-pressed="true"] { background: var(--color-silk); color: var(--color-ink); } .mode-note { background: var(--color-silk); color: var(--color-ink); border-radius: 8px; }
+
+  .hero { background: #120b1c; color: #fff; } .words { width: min(50vw, 54rem); text-shadow: 0 2px 30px rgb(10 4 20 / .7); } .words .lead { max-width: 31rem; } .words .btn { text-shadow: none; }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgb(16 7 30 / .84), rgb(16 7 30 / .5) 38%, transparent 66%); opacity: var(--words, 1); }
+  /* A card is a small board: two mounting holes on top, gold fingers at the bottom. */
+  .say, .tale figcaption, .card { background: var(--fingers), var(--holes), url(/traces.svg) 0 0 / 520px, var(--color-mask); color: var(--color-silk); border-radius: 10px; }
+  .say, .tale figcaption { padding: 48px 30px 40px; } .say h2, .tale h2 { font-size: clamp(1.9rem, min(3.1vw, 8.5svh), 3.5rem); }
+
+  .fault { background: url(/traces-light.svg) 0 0 / 640px, var(--color-silk); --color-line: #3a1a69; } .bench { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: 36px 4vw; align-items: start; }
+  .picks { display: grid; gap: 30px; } fieldset { display: flex; flex-wrap: wrap; gap: 10px; } legend { font-weight: 700; font-size: 1.12rem; padding-bottom: 12px; }
+  .pick span { display: flex; align-items: center; min-height: 54px; padding: 8px 20px; border-radius: 8px; background: #fff; font-weight: 600; box-shadow: inset 0 0 0 2px #8f78b5; } .pick:hover span { box-shadow: inset 0 0 0 3px var(--color-mask); } .pick input:checked + span { background: var(--color-mask); color: #fff; box-shadow: inset 0 0 0 3px var(--color-mask), inset 0 -8px 0 var(--color-gold); } .pick input:focus-visible + span { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+  .card { display: grid; gap: 12px; padding: 60px clamp(24px, 3.4vw, 56px) 56px; min-height: 30rem; align-content: start; } .card h3 { color: var(--color-gold); font-size: 1.3rem; } .card .lead + h3 { margin-top: 12px; } .card .lead { font-size: 1.42rem; line-height: 1.34; }
+  .price { display: grid; gap: 4px; margin: 14px 0 10px; } .price b { font-size: clamp(2.6rem, 4.6vw, 5rem); }
+
+  .listen { background: var(--color-deep); color: var(--color-silk); } .listen .top { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px 5vw; align-items: end; }
+  .listen li { display: grid; grid-template-columns: 92px minmax(0, 1.1fr) minmax(0, 1fr); gap: 10px clamp(20px, 3.4vw, 60px); align-items: center; padding: 20px 0; border-top: 2px solid #59389a; } .listen li:last-child { border-bottom: 2px solid #59389a; } .listen li > div { display: grid; gap: 12px; }
+  .play { width: 92px; height: 92px; display: grid; place-items: center; border-radius: 50%; background: var(--color-mask); color: var(--color-gold); box-shadow: inset 0 0 0 7px var(--color-gold); cursor: pointer; transition: background-color .2s, color .2s; } .play:hover, li[data-on] .play { background: var(--color-gold); color: var(--color-ink); }
+  /* What the sound looks like, drawn as a gold trace. */
+  .wave { height: 34px; background: var(--color-lilac); --m: repeating-linear-gradient(90deg, #000 0 100%); -webkit-mask: var(--m); mask: var(--m); opacity: .75; } li[data-on] .wave { background: var(--color-gold); opacity: 1; animation: slide 3.6s linear; }
+  .w0 { --m: repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 9px) 0 50% / 100% 9px no-repeat; }
+  .w1 { --m: linear-gradient(#000 0 0) 0 50% / 100% 3px no-repeat, repeating-linear-gradient(90deg, #000 0 5px, transparent 5px 8px, #000 8px 10px, transparent 10px 70px); }
+  .w2 { --m: linear-gradient(#000 0 0) 0 50% / 100% 3px no-repeat, repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 6px) 0 50% / 22% 26px no-repeat, repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 6px) 45% 50% / 16% 26px no-repeat; }
+  .w3 { --m: repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 5px) 0 50% / 100% 60% no-repeat, repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 11px), repeating-linear-gradient(90deg, #000 0 1px, transparent 1px 7px) 0 50% / 100% 80% no-repeat; }
+  @keyframes slide { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+  /* The price list is an edge connector: every line is one gold finger. */
+  .prices { background: var(--color-gold); } .prices dl { display: grid; gap: 8px; } .prices dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 4px 4vw; align-items: center; padding: 16px clamp(18px, 2.6vw, 44px); border-radius: 6px; background: var(--color-mask); color: var(--color-silk); } .prices dt { font-size: clamp(1.3rem, 2vw, 2rem); font-weight: 600; line-height: 1.15; } .prices dd { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 2vw; align-items: center; } .prices dd b { font-size: clamp(1.7rem, 2.9vw, 3.2rem); color: var(--color-gold); white-space: nowrap; }
+  .also { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 4vw; } .also div { display: grid; gap: 10px; align-content: start; } .also p { font-weight: 500; }
+
+  .visit { background: url(/traces.svg) 0 0 / 640px, var(--color-mask); color: var(--color-silk); grid-template-columns: minmax(0, 1fr) auto; align-items: center; } .door { display: grid; gap: 22px; justify-items: start; } .door p { max-width: 34rem; } .visit .foot { grid-column: 1 / -1; }
+  .sign { display: inline-flex; align-items: center; gap: 12px; padding: 10px 20px; border-radius: 8px; background: var(--color-deep); font-weight: 700; } .sign i { width: 14px; height: 14px; border-radius: 50%; background: #ff6b5e; } .sign[data-open="true"] i { background: #58f08e; box-shadow: 0 0 14px 2px #58f08e; }
+  .clock { display: grid; gap: .05em; padding: .28em .34em .22em; border-radius: 18px; background: #0d0419; color: #58f08e; font-size: clamp(4.4rem, 11.5vw, 13rem); line-height: .96; text-align: right; font-variant-numeric: tabular-nums; text-shadow: 0 0 34px rgb(60 255 130 / .45); } .clock span + span { border-top: 4px solid #1f5c38; padding-top: .08em; }
+  .about { background: var(--color-silk); } .about h1 { font-size: clamp(2.6rem, 6vw, 5rem); }
+
+  @media (max-width: 1240px) { .bar nav a { padding-inline: 9px; } }
+  @media (max-width: 859px) {
+    .logo { font-size: 1.05rem; line-height: 1.12; } .logo b { display: block; } .bar .btn { width: 46px; min-height: 44px; } .bar nav a { font-size: .92rem; } .words { width: auto; } h1 { font-size: 14vw; } .words .lead { font-size: 1.08rem; } .hero::after { background: linear-gradient(180deg, rgb(16 7 30 / .86), rgb(16 7 30 / .6) 46%, transparent 72%); }
+    .say, .say.end { padding: 50px 22px 34px; } .bench, .listen .top, .also, .visit { grid-template-columns: minmax(0, 1fr); } .card { min-height: 0; } .card .lead { font-size: 1.25rem; }
+    .listen li { grid-template-columns: 72px minmax(0, 1fr); } .listen li > p { grid-column: 1 / -1; } .play { width: 72px; height: 72px; }
+    .prices dl > div, .prices dd { grid-template-columns: minmax(0, 1fr); } .clock { justify-self: start; font-size: 22vw; }
+  }
+}

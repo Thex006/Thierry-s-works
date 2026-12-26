@@ -1,0 +1,94 @@
+import * as THREE from "three";
+import { V3, between, lin, mix, over, part, rnd, studio, val, type Film, type Kit } from "./reel";
+
+/* The film: the pieces of a smashed screen fly back and it is whole again, a hard drive opens, the camera flies over the disc to the reading head, scrambled bits put themselves in order and build a lost photo, and the photo is back on the laptop. One unit is a centimetre; the disc lies at height 0 so that it can mirror. */
+export const BACK = "#120b1c";
+export const SAY = [[0, 0.028], [0.115, 0.195], [0.285, 0.36], [0.60, 0.665], [0.735, 0.79], [0.925, 1]];
+export const WARM = [0, 0.06, 0.16, 0.24, 0.31, 0.4, 0.47, 0.52, 0.62, 0.72, 0.8, 0.86, 1];
+const BITS = 0.49, HOME = 0.812;
+export const tell: ((hero: HTMLElement, p: number) => void) | undefined = undefined;
+const M4 = THREE.Matrix4, M = () => new M4(), move = (x: number, y: number, z: number) => M().makeTranslation(x, y, z), turn = (x: number, y: number, z: number) => M().makeRotationFromEuler(new THREE.Euler(x, y, z, "YXZ"));
+const PIVOT = [4.1754, 4.4225], TIP = [-0.712, 0.02, 2.9656], SCREWS = [[-5.946, -3.306], [-3.578, 4.44], [-1.853, 10.082], [3.081, -6.066], [5.449, 1.68], [7.174, 7.322]];
+/* The laptop's lid: the middle of the screen and the way it faces. */
+const MID = [35.38, 10.94, -25.97], N = [-0.1496, 0.2924, 0.9445], off = (d: number, x = 0, y = 0) => [MID[0] + N[0] * d + x, MID[1] + N[1] * d + y, MID[2] + N[2] * d];
+
+export function make(gl: THREE.WebGLRenderer, kit: Kit): Film {
+  const S = studio(gl, kit), { tex } = S, tMain = val(tex("main", "no")), tAlbum = val(tex("album", "no")), tCrack = val(tex("crack", "no")), tNote = val(tex("note", "no"));
+
+  /* ---------- the bench */
+  const A = S.place("shop", { yaw: 150, gain: 0.62, sun: [-0.42, 0.80, 0.42], sunC: [1.15, 1.05, 0.95], fogK: 0 }); A.behind("soft", 0.34); A.u.uAir.value.multiply(new V3(0.93, 1, 1.1));
+  const uGlow = val(0), glow = { uGlow }, COOL = "l *= vec3(0.93, 1.0, 1.1);", LIT = "l = soft(n) * 0.9 + uSunC * max(0.0, dot(n, uSun)) * 0.9;", GLOW = `${COOL} l += vec3(0.50, 0.62, 0.95) * uGlow * smoothstep(34.0, 4.0, distance(vP, vec3(34.0, 3.0, -20.0)));`;
+  A.thing("bench", { uniforms: glow, gain: 0.62, code: { head: "uniform float uGlow;", spot: `a *= vec3(0.70, 0.60, 0.55); ${GLOW}` } });
+  A.thing("mat", { uniforms: glow, gain: 0.8, code: { head: "uniform float uGlow;", spot: `n = normalize(mix(n, g, 0.82)); a = mix(a, vec3(0.017, 0.015, 0.025), 0.85); r = 0.52 + 0.1 * noise(vP.xz * 3.0); vec2 gd = abs(fract(vP.xz / 5.0 + 0.5) - 0.5) * 5.0, fd = fwidth(vP.xz); a = mix(a, vec3(0.20, 0.18, 0.26), 0.4 * max(smoothstep(0.025 + fd.x, 0.01, gd.x), smoothstep(0.025 + fd.y, 0.01, gd.y))); ${GLOW}` } });
+  A.thing("base", { uniforms: glow, gain: 0.82, code: { head: "uniform float uGlow;", spot: `r += (noise(vP.xz * 90.0) - 0.5) * 0.05; ${GLOW}` } }); A.thing("touch", { gain: 0.82 }); A.thing("lid", { gain: 0.8 }); A.thing("bezel"); A.thing("hinge");
+  A.thing("keycaps", { uniforms: glow, gain: 1, code: { head: "uniform float uGlow;", spot: `float ink = smoothstep(0.25, 0.7, a.g); a *= 0.9; ${GLOW} l += vec3(0.8, 0.85, 1.0) * ink * 0.6;` } });
+  for (const n of ["tray", "screws", "ram_b", "ram_c", "ram_g", ...kit.list.things.map((t) => t.name).filter((n) => /^(desk_lamp|screwdrivers|circuit|retro|pliers)/.test(n))]) A.thing(n, { gain: 0.85 });
+
+  /* The screen: broken, then whole, then what it shows. */
+  const uCrack = val(1), uGold = val(0), uNote = val(0), uWall = val(0), uOn = val(1);
+  const screen = { uCrack, uGold, uNote, uWall, uOn, tMain, tAlbum, tCrack, tNote };
+  A.thing("screen", { uniforms: screen, code: { head: `uniform float uCrack, uGold, uNote, uWall, uOn; uniform sampler2D tMain, tAlbum, tCrack, tNote;
+    vec3 wall(vec2 w) { vec2 g_ = 0.5 + (w - 0.5) * mix(1.0 / 3.0, 1.0, uWall), id = clamp(floor(g_ * 3.0), 0.0, 2.0), f_ = g_ * 3.0 - id; vec2 gap = step(vec2(0.018 * smoothstep(0.02, 0.2, uWall)), min(f_, 1.0 - f_)); float in_ = gap.x * gap.y, no = id.y * 3.0 + id.x; if (no > 3.5 && no < 4.5) return texture2D(tMain, vec2(f_.x, 1.0 - f_.y)).rgb * in_; if (no > 4.5) no -= 1.0; vec2 c_ = vec2(mod(no, 4.0), floor(no / 4.0)); return texture2D(tAlbum, (c_ + vec2(f_.x, 1.0 - f_.y)) / vec2(4.0, 2.0)).rgb * in_; }`,
+    spot: "vec2 w_ = vec2(vO.x / 33.0 + 0.5, (vO.y - 1.35) / 20.6);", last: `vec3 pic = wall(w_), cr = texture2D(tCrack, vec2(w_.x, 1.0 - w_.y)).rgb; pic *= pic; float x_ = w_.x * 1920.0, bar_ = step(0.93, hash(vec2(floor(w_.x * 210.0), 3.0))), thin = step(0.972, hash(vec2(floor(w_.x * 640.0), 9.0)));
+      vec3 bad = pic * vec3(0.20, 0.17, 0.30); bad = mix(bad, vec3(0.10, 0.9, 0.55) * (0.35 + 0.65 * hash(vec2(floor(w_.x * 640.0), 1.0))), thin * 0.8); bad = mix(bad, mix(vec3(0.9, 0.08, 0.6), vec3(0.95, 0.95, 1.0), hash(vec2(floor(w_.x * 210.0), 5.0))), bar_ * 0.75); bad *= smoothstep(0.08, 0.16, abs(w_.y - 0.30 + 0.02 * noise(vec2(w_.x * 9.0, 1.0)))) * 0.75 + 0.25; bad *= 1.0 - cr.b * 0.985; bad += vec3(0.5, 0.45, 0.65) * cr.g * 0.35 + vec3(0.8, 0.85, 1.0) * cr.r * 0.55;
+      vec3 note = texture2D(tNote, vec2(w_.x, 1.0 - w_.y)).rgb; note *= note; vec3 good = mix(pic, note, uNote) * uOn;
+      vec3 em = mix(good, bad, uCrack) * mix(1.35, 0.92, uWall) + vec3(1.0, 0.62, 0.16) * (cr.r * 1.6 + cr.g * 0.55) * uGold; c = em + mirror(reflect(-v, n), 0.08) * (0.035 + 0.5 * pow(1.0 - nv, 5.0)) * mix(1.0, 0.4, uCrack);` } });
+  const uOut = val(1), uGlass = val(1);
+  const glass = A.thing("shards", { both: true, uniforms: { uOut, uGlass }, o: { ...over, side: THREE.DoubleSide }, code: {
+    vert: "uniform float uOut; varying float vE; varying float vFar; vec3 spin(vec3 a, vec3 x, float t) { return a * cos(t) + cross(x, a) * sin(t) + x * dot(x, a) * (1.0 - cos(t)); }",
+    bend: `float r_ = aA.a; vec3 cen = vec3((uv.x - 0.5) * 33.0, 1.35 + uv.y * 20.6, 0.0); vec2 to_ = cen.xy - vec2(3.4, 13.2); float far_ = length(to_), wait_ = clamp((uOut - 0.35 * r_ * (1.0 - uOut)) , 0.0, 1.0), much = wait_ * max(0.0, exp(-far_ / 9.0) * 1.25 + 0.25 * r_ - 0.10);
+      vec3 ax = normalize(vec3(fract(r_ * 7.3) - 0.5, fract(r_ * 13.7) - 0.5, fract(r_ * 29.1) - 0.5)); float t_ = much * (2.0 + 3.0 * fract(r_ * 17.0)) + 0.12 * sin(uTime * 0.4 + r_ * 40.0) * much; q = spin(q - cen, ax, t_) + cen; m = spin(m, ax, t_); vec2 d_ = to_ / max(far_, 0.3); q += vec3(d_ * much * (3.0 + 9.0 * fract(r_ * 5.1)), much * (6.0 + 24.0 * fract(r_ * 3.7))) + vec3(0.0, 0.25 * sin(uTime * 0.5 + r_ * 50.0), 0.0) * much; vE = 1.0 - step(0.5, abs(normal.z)); vFar = much;`,
+    head: "uniform float uGlass; varying float vE; varying float vFar;",
+    last: `vec3 rf = mirror(reflect(-v, n), 0.05); float fr = 0.05 + 0.95 * pow(1.0 - nv, 5.0), sp_ = shine(n, v, uSun, 0.10); vec3 co = rf * fr * 2.2 + uSunC * sp_ * 1.4; float al = 0.05 + fr * 0.6 + 0.10 * min(1.0, vFar * 3.0); if (vE > 0.5) { co = vec3(0.38, 0.72, 0.66) * (0.35 + 0.8 * rf) + uSunC * sp_; al = 0.85 * min(1.0, vFar * 6.0 + 0.10); co *= al; } al *= uGlass; gl_FragColor = vec4(show(co).rgb * uGlass, al); return;` } });
+
+  /* ---------- the hard drive */
+  const uSpin = val(0), uHurt = val(1), D = { mirror: 0.95, gain: 0.85 };
+  A.thing("case", { gain: 0.8, code: { spot: "vec2 e_ = vP.xz * 3.0; float gr = noise(vP.xz * 26.0) + noise(vP.xy * 26.0 + 7.0) + noise(vP.zy * 26.0 + 3.0); a *= 0.86 + 0.09 * gr; n = bulge(n, vP, gr * 0.006, 1.0); r += 0.05 * gr;" } });
+  const DISC = { uniforms: { uSpin, uHurt }, gain: 0.9, code: { head: "uniform float uSpin, uHurt;", spot: `float rd = length(vP.xz), an = atan(vP.x, vP.z) - uSpin; vec2 pl = vec2(sin(an), cos(an)) * rd; a *= 0.97 + 0.03 * noise(pl * 2.0); r = 0.05 + 0.05 * smoothstep(0.55, 0.9, fbm(pl * 1.3)); float gr = smoothstep(0.13, 0.0, abs(rd - 3.42 - 0.03 * noise(vec2(an * 2.0, 1.0)))) * uHurt; gr *= 0.55 + 0.45 * noise(vec2(an * 3.0, rd * 60.0)); a = mix(a, vec3(0.20, 0.14, 0.10), gr * 0.8); r = mix(r, 0.55, gr); n = bulge(n, vP, gr * 0.01 * noise(vec2(rd * 140.0, 1.0)), 1.0);
+    float seg = smoothstep(0.02, 0.0, abs(rd - 4.70)); a *= 1.0 - 0.3 * seg;`, last: "float fan_ = pow(abs(cos(atan(vP.x, vP.z) * 1.0 - 0.7)), 26.0); c += uSunC * fan_ * 0.05 * smoothstep(1.4, 4.7, rd);" } };
+  A.thing("disc", DISC); A.thing("disc2", DISC); A.thing("hub", D); A.thing("magnet", { gain: 0.85 }); A.thing("plug"); A.thing("ramp", { gain: 0.8 });
+  A.thing("flex", { both: true, code: { spot: "float ln = smoothstep(0.30, 0.42, abs(fract(vU.y * 9.0) - 0.5)); a = mix(a, vec3(0.75, 0.40, 0.13), ln * 0.7); r = mix(r, 0.25, ln);" } });
+  const arm = ["arm", "susp", "slider", "wires", "coil"].map((n) => { const m = A.thing(n, n === "coil" ? { gain: 0.85, code: { spot: "a *= 0.75 + 0.4 * noise(vec2(vO.z * 60.0, vO.x * 60.0));" } } : D); return { m, home: m.matrix.clone() }; });
+  const lid = ["dlid", "dlabel"].map((n) => { const m = A.thing(n, { gain: 0.8, code: n === "dlid" ? { spot: "r += (noise(vec2(vO.x * 2.0, vO.z * 120.0)) - 0.5) * 0.14;" } : {} }); return { m, home: m.matrix.clone() }; });
+  const screws = A.thing("dscrew", { copies: SCREWS.map(() => M()), code: { spot: LIT } }) as unknown as THREE.InstancedMesh;
+
+  /* ---------- the bits: small magnets on the disc, seen from very near */
+  const C = S.place("shop", { yaw: 60, gain: 0.5, sun: [-0.34, 0.62, 0.70], sunC: [1.5, 1.2, 0.9], fog: [0.066, 0.030, 0.048], fogK: 0.0016 });
+  C.behind("c = mix(vec3(0.066, 0.030, 0.048), vec3(0.008, 0.005, 0.016), 1.0 - exp(-max(d.y, 0.0) * 7.0));");
+  const NX = 128, NZ = 80, uX = val(-400), uRise = val(0), uSharp = val(0), bits = { uX, uRise, uSharp, tMain };
+  const MAG = "float bit(vec2 i, float ok) { float h0 = step(0.5, hash(i * 1.37 + 3.0)), h1 = step(0.5, fract(sin(floor(i.y) * 3.1) * 7.0 + floor(i.x / (1.0 + mod(i.y, 3.0))) * 0.5)); return mix(h0, h1, ok); } vec3 amber(float b, float ok) { return mix(vec3(0.085, 0.030, 0.014), mix(vec3(0.62, 0.30, 0.09), vec3(0.95, 0.60, 0.22), ok), b); }";
+  /* the rest of the disc, as far as the eye goes */
+  C.put(new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000).rotateX(-Math.PI / 2), S.mat("varying vec3 vP; void main() { vP = position; gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.0); }", `varying vec3 vP; uniform float uX; ${MAG} uniform vec3 uFog_; void main() { vec2 w = vec2(vP.x / 3.0 + 64.0, vP.z / 6.0 + 40.0), i = floor(w), f = fract(w), fw = fwidth(w); float far = length(uEye - vP), ok = smoothstep(0.0, -40.0, vP.x - uX), b = bit(i, ok), blur = clamp(max(fw.x, fw.y) * 0.9, 0.0, 1.0); vec2 e = smoothstep(vec2(0.0), 0.10 + fw, f) * smoothstep(vec2(0.0), 0.10 + fw, 1.0 - f); float in_ = step(0.0, w.x) * step(w.x, 128.0) * step(0.0, w.y) * step(w.y, 80.0); vec3 a = mix(amber(b, ok), amber(0.42, ok), blur) * mix(0.35 + 0.65 * e.x * e.y, 0.75, blur); a = mix(a, vec3(0.020, 0.010, 0.014), in_); vec3 c = a * 0.85 + vec3(1.0, 0.7, 0.35) * exp(-abs(vP.x - uX) * 0.03) * 0.05; c = mix(uFog_, c, exp(-far * 0.0016)); gl_FragColor = show(c); }`, { uX, uFog_: C.u.uFog })), 4);
+  const cube = new THREE.InstancedBufferGeometry(), unit = new THREE.BoxGeometry(1, 1, 1); cube.index = unit.index; cube.setAttribute("position", unit.attributes.position); cube.setAttribute("normal", unit.attributes.normal); cube.instanceCount = NX * NZ;
+  C.put(new THREE.Mesh(cube, S.mat(`uniform sampler2D tMain; uniform float uX, uRise, uSharp; varying vec3 vP, vN, vC; varying vec2 vW; varying float vT, vG, vFoot; const float PI = 3.14159265; float hash(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); } ${MAG} vec3 spin(vec3 a, vec3 x, float t) { return a * cos(t) + cross(x, a) * sin(t) + x * dot(x, a) * (1.0 - cos(t)); }
+    void main() { float id = float(gl_InstanceID), i = mod(id, 128.0), j = floor(id / 128.0), rn = hash(vec2(i, j)), gx = (i - 63.5) * 3.0, ok = smoothstep(0.0, -40.0, gx - uX), b = bit(vec2(i, j), ok); vec2 px = vec2((i + 0.5) / 128.0, (j + 0.5) / 80.0);
+      float t = clamp((uRise * 1.55 - 0.35 * (i / 128.0) - 0.20 * rn) / 1.0, 0.0, 1.0); t = t * t * (3.0 - 2.0 * t); float h = mix(0.5, 2.6, b); vec3 low = vec3(gx, h * 0.5, (j - 39.5) * 6.0), sizeLow = vec3(2.55, h, 5.3), high = vec3(gx, (39.5 - j) * 3.0 + 128.0, -150.0), sizeHigh = vec3(mix(2.55, 3.02, uSharp)); sizeHigh.z = 2.6;
+      float a_ = sin(t * PI); vec3 at = mix(low, high, t) + a_ * vec3((rn - 0.5) * 60.0, 34.0 * rn, 46.0 * (hash(vec2(j, i)) - 0.3)); vec3 ax = normalize(vec3(rn - 0.5, hash(vec2(i, 7.0)) - 0.5, 0.31)); vec3 q = spin(position * mix(sizeLow, sizeHigh, t), ax, a_ * 4.0); vN = spin(normal, ax, a_ * 4.0); vFoot = mix(smoothstep(-0.7, 0.5, position.y) * 0.85 + 0.15, 1.0, smoothstep(0.0, 0.3, t)); vP = at + q; vT = t; vG = step(0.5, normal.z);
+      vec3 pic = textureLod(tMain, px, 3.0).rgb; pic *= pic; vC = mix(amber(b, ok), pic, smoothstep(0.12, 0.7, t)); vC += vec3(1.0, 0.62, 0.2) * exp(-abs(gx - uX) * 0.07) * 0.9 * b * (1.0 - t); vW = px + vec2(position.x / 128.0, -position.y / 80.0); gl_Position = projectionMatrix * viewMatrix * vec4(vP, 1.0); }`,
+    `uniform sampler2D tMain; uniform float uSharp; uniform vec3 uSun_, uSunC_, uFog_; varying vec3 vP, vN, vC; varying vec2 vW; varying float vT, vG, vFoot; void main() { vec3 v = uEye - vP; float far = length(v); v /= far; vec3 n = normalize(vN); float d = max(dot(n, uSun_), 0.0); vec3 lit = vec3(0.34, 0.30, 0.36) * (0.6 + 0.4 * n.y) + uSunC_ * d * 0.62, a = vC; float up = vT * vT * vG; vec3 pic = texture2D(tMain, vW).rgb; pic *= pic; a = mix(a, pic, up * uSharp); vec3 rr = reflect(-v, n); float env = smoothstep(-0.1, 0.9, rr.y) * 0.35 + smoothstep(0.55, 0.62, rr.y) * smoothstep(0.86, 0.78, rr.y) * smoothstep(-0.7, -0.2, rr.x) * 1.5 + 0.6 * smoothstep(0.5, 0.95, rr.x) * smoothstep(-0.2, 0.3, rr.y); lit *= vFoot; vec3 c = a * a * 1.6 * env * vFoot * (1.0 - up) + a * mix(lit, vec3(1.35), up * (0.45 + 0.55 * uSharp)) + uSunC_ * shine(n, v, uSun_, 0.35) * 0.5 * (1.0 - up); c = mix(uFog_, c, exp(-far * 0.0016 * (1.0 - up))); gl_FragColor = show(c); }`, { ...bits, uSun_: C.u.uSun, uSunC_: C.u.uSunC, uFog_: C.u.uFog })), 3);
+  const head = ["head", "winding", "pads"].map((n) => C.thing(n, { gain: 1, code: { spot: `l = vec3(0.34, 0.30, 0.36) * (0.6 + 0.4 * n.y) + uSunC * max(0.0, dot(n, uSun)) * 0.8 + vec3(1.0, 0.55, 0.18) * smoothstep(20.0, 3.0, vO.y) * 0.55 * max(0.0, -n.y);`, last: n === "winding" ? "c += vec3(1.0, 0.5, 0.15) * 0.35;" : "" } }));
+  const dust = C.swarm(120, "p = vec3((r.x - 0.5) * 620.0, 12.0 + 230.0 * r.y, (r.z - 0.6) * 460.0) + 6.0 * vec3(sin(s * 0.3 + r.w * 40.0), sin(s * 0.23 + r.x * 40.0), 0.0); z = 0.35 + 0.8 * r.w; b = 0.4 + 0.6 * r.w;", "w = smoothstep(1.0, 0.0, length(q)); w *= w * b * 0.5; c = vec3(1.0, 0.68, 0.32);", { glow: true });
+
+  const CAM_A = [[0, 25, 26, 31, 33, 6.5, -20, 41], [0.028, 25, 26, 31, 33, 6.5, -20, 41], [0.095, ...off(41, -1, 1), ...MID, 40], [0.15, ...off(36), ...MID, 40], [0.2, ...off(37), ...MID, 40], [0.268, 3, 25, 25, 0.8, 0, 2.2, 38], [0.315, -2, 19, 19, 0.8, 0, 2.2, 38], [0.372, -5.4, 8.4, 11.6, 0.4, 0, 1.8, 42], [0.42, -4.7, 1.55, 6.3, -0.2, 0.15, 2.2, 44], [0.455, -2.35, 0.46, 4.05, -0.6, 0.06, 2.9, 46], [0.485, TIP[0] - 0.5, 0.115, TIP[2] + 0.34, TIP[0], 0.03, TIP[2], 46], [0.5, TIP[0] - 0.4, 0.09, TIP[2] + 0.28, TIP[0], 0.03, TIP[2], 46]];
+  const CAM_C = [[0.48, -250, 34, 120, -70, 6, 10, 50], [0.53, -150, 46, 170, 10, 8, 0, 48], [0.585, -20, 92, 265, 40, 20, -30, 46], [0.64, 40, 120, 330, 6, 70, -90, 46], [0.70, 26, 134, 270, 0, 122, -148, 44], [0.755, 0, 128, 150, 0, 128, -150, 42], [0.80, 0, 128, 88, 0, 128, -150, 40], [0.83, 0, 128, 60, 0, 128, -150, 40]];
+  const CAM_E = [[0.80, ...off(17.5), ...MID, 44], [0.82, ...off(18), ...MID, 44], [0.875, ...off(40, -1, 0), ...MID, 41], [0.93, 25, 24, 27, 33.5, 7, -21, 42], [1, 23, 25, 28, 33, 7, -21, 42]];
+  const step_ = (t: number, k: number) => rnd(Math.floor(t), k) + (rnd(Math.floor(t) + 1, k) - rnd(Math.floor(t), k)) * part(t - Math.floor(t), 0, 0.22);
+
+  return {
+    scenes: [A.scene, C.scene], textures: S.all, eye: S.eye,
+    draw(p, time, w, h, mx, my) {
+      gl.clear(); S.cuts([[BITS, 0.012, 0.02, 0.86, 0.56, 0.24], [HOME, 0.010, 0.028, 1, 0.98, 0.95]], p);
+      if (p >= BITS && p < HOME) {
+        S.one.uExpo.value = 1.05; const run = lin(p, 0.492, 0.625); uX.value = mix(-230, 330, run); uRise.value = lin(p, 0.555, 0.735); uSharp.value = part(p, 0.735, 0.785); dust.uGo.value = time;
+        const t = move(uX.value - 92, 9 + 0.6 * Math.sin(time * 2), -6).multiply(M().makeScale(2.9, 2.9, 2.9)); for (const m of head) { m.matrix.copy(t); m.visible = p < 0.66; }
+        S.film(CAM_C, p, w, h, { sx: mx, sy: my, sway: 9 * (1 - part(p, 0.75, 0.8)), time, aside: 0.24 * between(p, 0.605, 0.66, 0.025), drop: -0.24 * between(p, 0.605, 0.66, 0.025), wide: p > 0.7 ? 1.6 : 1.5, near: 2, far: 4000 }); gl.render(C.scene, S.eye); return;
+      }
+      const end = p >= HOME, back = end ? 0 : p; S.one.uExpo.value = mix(1.0, 0.92, part(back, 0.4, 0.46));
+      uOut.value = end ? 0 : 1 - part(p, 0.026, 0.108); uGlass.value = end ? 0 : 1 - part(p, 0.108, 0.135); glass.visible = uGlass.value > 0; uCrack.value = end ? 0 : 1 - part(p, 0.088, 0.128); uGold.value = end ? 0 : between(p, 0.098, 0.112, 0.016); uOn.value = end ? 1 : 1 - between(p, 0.200, 0.203, 0.004); uNote.value = end ? 0 : lin(p, 0.2, 0.204); uWall.value = end ? part(p, 0.845, 0.9) : 0; uGlow.value = end ? 0.55 : mix(0.16, 0.5, part(p, 0.1, 0.13));
+      const lift = end ? 0 : part(p, 0.272, 0.345), t = move(-9 * lift * lift, 30 * lift * lift + 3 * lift, -30 * lift * lift).multiply(turn(-0.9 * lift, 0.25 * lift, 0.35 * lift)); for (const { m, home } of lid) { m.matrix.copy(t).multiply(home); m.visible = lift < 0.999; }
+      SCREWS.forEach(([x, z], i) => { const u = end ? 0 : lin(p, 0.236 + i * 0.004, 0.272 + i * 0.004), up = Math.min(1, u * 3) * 0.7 + 34 * Math.max(0, u - 0.34) ** 2; screws.setMatrixAt(i, move(x, 0.69 + up, z).multiply(turn(0, -u * 34, 0))); }); screws.instanceMatrix.needsUpdate = true; screws.visible = end || p < 0.3;
+      uSpin.value = time * 5 * part(back, 0.33, 0.36); uHurt.value = 1; const seek = (step_(time * 1.7, 3) - 0.5) * 0.24 * between(back, 0.35, 0.43, 0.02), sw = move(PIVOT[0], 0, PIVOT[1]).multiply(turn(0, seek, 0)).multiply(move(-PIVOT[0], 0, -PIVOT[1])); for (const { m, home } of arm) m.matrix.copy(sw).multiply(home);
+      const near = !end && p > 0.36; S.film(end ? CAM_E : CAM_A, p, w, h, { sx: mx, sy: my, sway: end ? 1.6 * part(p, 0.86, 0.92) : near ? 0.5 * (1 - part(p, 0.4, 0.47)) : 1.8, time, aside: end ? 0.42 * part(p, 0.885, 0.935) : 0.42 * (1 - part(p, 0.028, 0.085)) + 0.32 * between(p, 0.115, 0.195, 0.03) + 0.30 * between(p, 0.285, 0.36, 0.03), drop: end ? 0.34 * part(p, 0.885, 0.935) : 0.34 * (1 - part(p, 0.028, 0.085)) - 0.26 * between(p, 0.115, 0.195, 0.03) - 0.26 * between(p, 0.285, 0.36, 0.03), wide: 1.55, near: near ? 0.02 : 0.6, far: 420 }); gl.render(A.scene, S.eye);
+    },
+  };
+}
