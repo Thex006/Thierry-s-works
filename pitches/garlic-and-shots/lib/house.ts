@@ -1,0 +1,11 @@
+export const TEL = "tel:+442077349505", NUM = "020 7734 9505", MAIL = "info@garlicandshots.com", MAP = "https://www.google.com/maps/search/?api=1&query=Garlic+%26+Shots+14+Frith+Street+London+W1D+4RD";
+/** Opening hours, Sunday first. Closing times after midnight belong to the evening before. */
+export const HOURS: [string, string][] = [["Sunday", "5pm to 11.30pm"], ["Monday", "5pm to midnight"], ["Tuesday", "5pm to midnight"], ["Wednesday", "5pm to midnight"], ["Thursday", "5pm to midnight"], ["Friday", "5pm to 1am"], ["Saturday", "5pm to 1am"]];
+/** Dishes from the restaurant's own menu, without prices. The number is how garlicky it is to begin with. */
+export const MENU: { name: string; dishes: [string, string, number][] }[] = [
+  { name: "To start", dishes: [["Marinated garlic cloves", "Exactly what it says.", 5], ["Spicy chili garlic beans", "Sour cream to cool it down.", 3], ["Nacho jalapeños", "With cheese, aioli and salsa dip.", 2], ["Garlic bread", "You saw this one coming.", 3]] },
+  { name: "The big ones", dishes: [["Transylvania Vampire Steak", "With a deep fried holy garlic cross and bloody red greenpepper sauce.", 4], ["XXX-hot Texas chili", "Garlic, chili and beef in a pan. If you dare.", 3], ["Garlic ’n’ honey marinated pork belly", "With apple garlic BBQ sauce and coleslaw.", 3], ["Garlic honey roasted baby back ribs", "With baked garlic and potato skins.", 4], ["Garlic meatballs", "Garlic sauce, lingonberries, garlic pickled cucumber.", 3], ["Five Beans food bowl", "Five kinds of bean, chili and garlic. No meat.", 3]] },
+  { name: "Burgers", dishes: [["Original 50/50 garlic burger", "Bacon, garlic cheese, garlic dressing.", 2], ["Wild at Heart", "Smoky moose heart. Really.", 2], ["Kahuna fat fish burger", "Haddock, garlic cheese, remoulade.", 2], ["Meatless vego garlic burger", "Garlic cheese and all the trimmings.", 2]] },
+  { name: "Yes, pudding too", dishes: [["Roasted garlic honey ice cream", "With coconut, chocolate and chili.", 3], ["Sticky chocolate cake", "With garlic toffee sauce and berries.", 2], ["Apple pie", "With candied garlic cloves.", 4], ["Garlic coffee", "Espresso, garlic vodka, brown sugar, whipped cream.", 3]] },
+];
+export const NO = ["Never less.", "Still never less.", "You can have extra. Never less.", "Wrong restaurant.", "The Count tried that too."];
