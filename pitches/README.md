@@ -55,5 +55,6 @@ Run one: `cd pitches/<folder> && npm install && npm run build && npm start`
 | `oddonos` | 3049 | Italian gelato: over the ice cream like mountains, pistachios colour the milk, a cake you write on; cake order form |
 | `hondakisgep` | 3050 | Hungarian: Honda small machine sales and repairs |
 | `harefield-garage` | 3051 | village garage, MOT and body shop |
+| `koch-danica` | 3052 | family cake shop, Óbuda (Hungarian) |
 
 `_kit` is the film kit new demos start from: `_kit/new.sh <folder> <port>` copies it. Things are made and lit in Blender, `lib/reel.ts` draws them, `lib/film.ts` is the only 3D file that differs per demo.
