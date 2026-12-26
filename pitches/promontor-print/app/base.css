@@ -1,0 +1,58 @@
+/* What every demo needs to work: bar, film, captions, 2D version, small screens. The look itself is in globals.css. */
+html { --bar: 72px; --edge: max(24px, 4vw); --track: 1200svh; font-size: 19px; line-height: 1.5; -webkit-font-smoothing: antialiased; scroll-behavior: smooth; overflow-x: clip; }
+@media (min-width: 1600px) and (min-height: 760px) { html { font-size: 22px; } }
+@media (max-width: 859px) { html { --bar: 112px; font-size: 18px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+@layer base {
+  p, li { text-wrap: pretty; }
+  h1, h2, h3 { text-wrap: balance; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 26px; font-weight: 700; white-space: nowrap; cursor: pointer; transition: background-color .2s, color .2s, transform .2s; }
+  .small { font-size: .9rem; }
+
+  /* Not fully solid: Chrome can cut the bottom off a canvas under a solid bar. */
+  .bar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 30px; height: var(--bar); padding: 0 var(--edge); opacity: .995; }
+  .logo { line-height: 1; white-space: nowrap; }
+  .bar nav { display: flex; gap: 4px; } .bar nav a { padding: 10px 14px; white-space: nowrap; font-weight: 600; }
+  .bar-end { display: flex; align-items: center; gap: 16px; margin-left: auto; position: relative; } .bar .btn { min-height: 48px; padding-inline: 20px; }
+  .mode-switch { display: inline-flex; padding: 3px; box-shadow: inset 0 0 0 2px currentColor; }
+  .mode-switch button { min-width: 44px; height: 40px; font-size: .9rem; font-weight: 700; cursor: pointer; }
+  .mode-note { position: absolute; right: 0; top: calc(100% + 24px); width: 230px; padding: 10px 16px; background: #14161a; color: #fff; font-size: .85rem; opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 5; } .mode-note.is-on { opacity: 1; }
+
+  /* The film: the first screen stays put while the page walks the camera through it. */
+  .hero { position: relative; min-height: max(460px, calc(100svh - var(--bar))); display: grid; align-items: center; padding: 30px var(--edge); overflow: hidden; }
+  html[data-view="3d"] .track { height: var(--track); }
+  html[data-view="3d"] .hero { position: sticky; top: var(--bar); }
+  .fill { position: absolute; inset: 0; } .fill canvas { display: block; }
+  .room { position: absolute; inset: 0; opacity: 0; transition: opacity .8s; } .room[data-ready] { opacity: 1; }
+  .words, .say, .hint { z-index: 2; }
+  .words { position: relative; display: grid; gap: clamp(12px, 3svh, 26px); justify-items: start; width: min(44vw, 46rem); opacity: var(--words, 1); }
+  .hero:not([data-say="0"], :not([data-say])) .words { visibility: hidden; }
+  .demo { font-size: .85rem; font-weight: 600; }
+  .hint { position: absolute; right: var(--edge); bottom: 24px; padding: 9px 18px; font-weight: 700; opacity: var(--words, 1); }
+  .say { position: absolute; left: var(--edge); bottom: 7svh; width: min(28rem, 40vw); display: grid; gap: 8px; opacity: 0; visibility: hidden; transition: opacity .35s, transform .6s cubic-bezier(.22, 1, .36, 1), visibility 0s .35s; transform: translateY(24px); }
+  .say.top { bottom: auto; top: 7svh; } .say.right { left: auto; right: var(--edge); } .say.end { bottom: auto; top: 50%; translate: 0 -50%; }
+  .hero[data-say="1"] [data-at="1"], .hero[data-say="2"] [data-at="2"], .hero[data-say="3"] [data-at="3"], .hero[data-say="4"] [data-at="4"], .hero[data-say="5"] [data-at="5"], .hero[data-say="6"] [data-at="6"] { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+
+  .flat img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 100% 50%; }
+  .tale { display: grid; grid-template-columns: 1fr 1fr; }
+  .tale figure { position: relative; min-height: 78svh; display: grid; align-items: end; overflow: hidden; } .tale figure.wide { grid-column: 1 / -1; min-height: 88svh; }
+  .tale img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .tale figcaption { position: relative; justify-self: start; display: grid; gap: 8px; margin: 26px var(--edge); max-width: 27rem; }
+
+  .part { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(28px, 5svh, 54px); padding: clamp(60px, 12svh, 120px) var(--edge); scroll-margin-top: var(--bar); }
+  .pick { position: relative; } .pick input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 40px; } .foot .small { max-width: 60ch; }
+  .about { min-height: 100svh; display: grid; gap: 20px; align-content: start; justify-items: start; padding: 60px var(--edge) 80px; } .about p { max-width: 66ch; } .about p a:not(.btn), .foot .small a { display: inline; text-decoration: underline; text-underline-offset: 4px; }
+
+  @media (max-width: 1240px) { .bar { gap: 16px; } .bar .btn span { display: none; } .bar .btn { width: 52px; padding: 0; } }
+  @media (max-width: 859px) {
+    .bar { flex-wrap: wrap; gap: 0 12px; align-content: center; } .bar nav { order: 3; width: 100%; justify-content: space-between; margin-inline: -6px; } .bar nav a { padding: 7px 6px; } .bar-end { gap: 10px; }
+    .words .acts { gap: 10px; } .words .btn { padding: 0 20px; }
+    .hero { align-items: start; padding-top: 26px; } .words { width: auto; }
+    .hint { display: none; } .say, .say.right { width: auto; left: var(--edge); right: var(--edge); bottom: 22px; } .say.top { bottom: auto; top: 18px; } .say.end { width: auto; top: 18px; translate: none; }
+    html { --track: 1000svh; }
+    .tale { grid-template-columns: minmax(0, 1fr); } .tale figure, .tale figure.wide { min-height: 66svh; }
+  }
+}
