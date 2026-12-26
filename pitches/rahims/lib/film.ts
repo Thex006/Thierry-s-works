@@ -1,0 +1,123 @@
+import * as THREE from "three";
+import { AIR } from "./glsl";
+import { V3, along, between, lin, mix, over, part, rnd, studio, val, type Film, type Kit } from "./reel";
+
+/* The film: one spoon of lentils, a pot for ten, a table for 400, a tonne on a pallet. A scale in the corner weighs along. One unit is a centimetre. */
+export const BACK = "#1b1712";
+export const SAY = [[0, 0.03], [0.085, 0.215], [0.33, 0.465], [0.555, 0.70], [0.86, 1]];
+export const WARM = [0, 0.1, 0.24, 0.32, 0.42, 0.5, 0.66, 0.76, 0.9, 1];
+const POUR = 0.275, FEAST = 0.485, TONNE = 0.725, SACK = 20, FULL = 50;
+const sacks = (p: number) => 2 + (FULL - 2) * lin(p, 0.755, 0.93), guests = (p: number) => 5 + 395 * Math.pow(part(p, 0.535, 0.665), 2.2);
+export const kilos = (p: number) => p < POUR ? 0.015 : p < FEAST ? mix(0.015, 0.6, lin(p, 0.285, 0.345)) : p < TONNE ? Math.floor(guests(p)) * 0.135 : Math.floor(sacks(p)) * SACK;
+let shown = "";
+export const tell = (hero: HTMLElement, p: number) => { const k = kilos(p), t = k < 100 ? k.toFixed(3) : k.toLocaleString("en-GB", { minimumFractionDigits: k < 1000 ? 1 : 0 }); if (t === shown) return; shown = t; const b = hero.querySelector(".scale b"); if (b) b.textContent = t; };
+const M4 = THREE.Matrix4, M = () => new M4(), move = (x: number, y: number, z: number) => M().makeTranslation(x, y, z), turn = (x: number, y: number, z: number, o: THREE.EulerOrder = "YXZ") => M().makeRotationFromEuler(new THREE.Euler(x, y, z, o)), size = (x: number, y = x, z = x) => M().makeScale(x, y, z);
+
+/* The photo of a hall laid on the inside of a box of its true size, so the camera can walk in it. */
+const ROOM = "uniform vec3 uMid, uHalf, uOff; uniform float uTurn; vec3 hall(vec3 at, vec3 d, float lod) { float c_ = cos(uTurn), s_ = sin(uTurn); vec3 o = at - uMid; o = vec3(c_ * o.x - s_ * o.z, o.y, s_ * o.x + c_ * o.z); vec3 e = vec3(c_ * d.x - s_ * d.z, d.y, s_ * d.x + c_ * d.z); vec3 t_ = (vec3(sign(e.x) * uHalf.x + uOff.x, e.y > 0.0 ? uHalf.y : -160.0, sign(e.z) * uHalf.z + uOff.z) - o) / e; float w_ = min(t_.x, min(t_.y, t_.z)); vec3 h_ = o + e * max(w_, 0.0); if (e.y < 0.0 && w_ == t_.y) lod += uOff.x * 0.033 * smoothstep(380.0, 760.0, length(h_.xz)); h_ = vec3(c_ * h_.x + s_ * h_.z, h_.y, -s_ * h_.x + c_ * h_.z); return air(normalize(h_), lod); }";
+const LENS = `float cell(vec2 p, float t, out vec2 o_) { vec2 i = floor(p), f = fract(p); float b = 9.0; for (int y = -1; y < 2; y++) for (int x = -1; x < 2; x++) { vec2 e = vec2(float(x), float(y)); vec2 q = e + 0.5 + 0.35 * vec2(hash(i + e) - 0.5, hash(i + e + 7.0) - 0.5) - f; float d = length(q); if (d < b) { b = d; o_ = i + e; } } return b; }`;
+
+export function make(gl: THREE.WebGLRenderer, kit: Kit): Film {
+  const S = studio(gl, kit), { mat, tex } = S;
+  /* ---------- the warehouse: open sacks at one end, an empty pallet at the other (x = 2000) */
+  const uMid = val(new V3(0, 160, 0)), rA = { uMid, uHalf: val(new V3(1500, 230, 1100)), uOff: val(new V3()), uTurn: val(0) };
+  const A = S.place("hall", { yaw: 79, gain: 0.75, sun: [-0.44, 0.66, 0.6], sunC: [1.0, 0.94, 0.84], fogK: 0 });
+  const roomA = A.put(new THREE.Mesh(S.quad, mat("varying vec2 vQ; void main() { vQ = position.xy; gl_Position = vec4(position.xy, 0.99999, 1.0); }", `varying vec2 vQ; uniform mat4 uRay; ${AIR} ${ROOM} void main() { vec4 e_ = uRay * vec4(vQ, 1.0, 1.0); vec3 d = normalize(e_.xyz / e_.w - uEye); vec3 c = mix(hall(uEye, d, 1.0), hall(uEye, d, 4.0), 0.28); gl_FragColor = show(c * 0.62); }`, { ...A.u, ...rA, uRay: S.ray }, { depthWrite: false })), 9); void roomA;
+  const FLOOR = { head: ROOM, spot: "a *= vec3(1.16, 1.10, 0.98); n = mix(n, g, 0.8); r = 0.92;", last: "vec3 ph_ = hall(vP + vec3(0.0, 1.0, 0.0), vec3(0.0, -1.0, 0.0), 1.0); c = mix(c, ph_ * 0.62 * clamp(lum * 1.1, 0.0, 1.0), smoothstep(130.0, 320.0, length(vP.xz - uMid.xz)));" };
+  for (const n of ["ground", "groundend"]) A.thing(n, { code: FLOOR, uniforms: rA });
+  for (const n of ["lentil", "rice", "chick", "cumin", "turmeric", "chilli"]) {
+    A.thing(`jute_${n}`, { both: true, code: { spot: "a *= vec3(0.80, 0.62, 0.41); l *= smoothstep(-2.0, 14.0, vO.y) * 0.4 + 0.6;" } });
+    A.thing(`heap_${n}`, { gain: 0.44, code: { spot: n === "turmeric" || n === "chilli" ? "float p1 = fbm(vO.xz * 0.9), p2 = noise(vO.xz * 9.0), p3 = noise(vO.xz * 26.0); a *= 0.80 + 0.35 * p1 + 0.16 * p2; n = bulge(n, vP, p1 * 0.9 + p2 * 0.10 + p3 * 0.045, 1.0); r = 0.95;" : `r = 0.55; a *= (0.86 + 0.3 * fbm(vO.xz * 0.16))${n === "lentil" ? " * vec3(1.05, 0.74, 0.55)" : ""};` } });
+  }
+  const MORE = [[450, 0], [450, -165], [0, -165], [450, 165], [0, 165], [-140, 0]].map(([x, z]) => move(x, 0, z));
+  for (const o of [{}, { copies: MORE }]) A.thing("pallet", o); A.thing("palletend");
+
+  /* what is printed on a full sack: three kinds, side by side on one picture */
+  const pr = document.createElement("canvas"); pr.width = 2048; pr.height = 1024; const px = pr.getContext("2d")!, print = new THREE.CanvasTexture(pr); print.anisotropy = 8; S.all.push(print);
+  const draw = () => {
+    const f = getComputedStyle(document.documentElement).getPropertyValue("--font-head") || "sans-serif"; px.fillStyle = "#f3efe4"; px.fillRect(0, 0, 2048, 1024); px.textAlign = "center"; px.textBaseline = "middle";
+    ([["BASMATI", "RICE", "#0d5a3a"], ["RED", "LENTILS", "#c3261b"], ["LONG GRAIN", "RICE", "#1c3f86"]] as const).forEach(([a, b, c], i) => {
+      const x = i * 682 + 341, line = (t: string, y: number, z: number, up = 1) => { px.save(); px.translate(x, y); px.scale(up, up); px.font = `800 ${z}px ${f}`; const w = px.measureText(t).width; if (w > 520) px.scale(520 / w, 1); px.fillText(t, 0, 0); px.restore(); };
+      px.fillStyle = c; px.fillRect(i * 682, 366, 682, 26); px.fillRect(i * 682, 632, 682, 26); line(a, 440, 74); line(b, 512, 92); line(`${SACK} KG`, 590, 60); line(`${b} ${SACK} KG`, 768, 74); line(`${b} ${SACK} KG`, 256, 74, -1);
+    }); print.needsUpdate = true;
+  };
+  draw(); document.fonts.ready.then(draw).catch(() => {});
+  const BAG = (kind: string) => `vec2 w_ = vU * uTile; w_.y = fract(w_.y); float kd = ${kind}; vec3 pt = texture2D(tPrint, vec2((kd + 0.02 + 0.96 * w_.x) / 3.0025, 1.0 - w_.y)).rgb; a = pt * pt; float we = sin(w_.x * 760.0) * 0.5 + sin(w_.y * 1250.0) * 0.5, ed = min(w_.x, 1.0 - w_.x); a *= 0.90 + 0.05 * we + 0.10 * noise(w_ * vec2(30.0, 60.0)); a *= mix(0.72, 1.0, smoothstep(0.0, 0.05, ed)); a = mix(a, vec3(0.45, 0.10, 0.05), smoothstep(0.004, 0.0, abs(ed - 0.028) - 0.002) * step(0.4, fract(w_.y * 46.0))); r = 0.42; n = bulge(n, vP, fbm(w_ * vec2(9.0, 26.0)) * 0.7 * (1.0 - smoothstep(0.0, 0.3, ed)) + fbm(w_ * vec2(5.0, 9.0)) * 0.5, 1.0);`;
+  const uP = { tPrint: val(print) }, PILE = { head: "uniform sampler2D tPrint;", spot: BAG("mod(floor((vO.y - 14.0) / 13.2), 3.0)") };
+  A.thing("pile", { code: PILE, uniforms: uP, gain: 1.15 }); A.thing("pile", { code: PILE, uniforms: uP, gain: 1.15, copies: MORE });
+  const lie = (k: number) => { const j = k % 5, l = Math.floor(k / 5), s = l % 2 ? -1 : 1, [x, y, w] = [[-40.3, -20.4 * s, 1], [0, -20.4 * s, 1], [40.3, -20.4 * s, 1], [-30.3, 30.6 * s, 0], [30.3, 30.6 * s, 0]][j]; return { x: 2000 + x + (rnd(k, 1) - 0.5) * 2, y: 14.6 + l * 13.2, z: -y + (rnd(k, 2) - 0.5) * 2, w: (w * Math.PI) / 2 + (rnd(k, 3) - 0.5) * 0.07 + (rnd(k, 4) > 0.5 ? Math.PI : 0), kind: l % 3 }; };
+  const heap = Array.from({ length: FULL }, (_, k) => lie(k)), stack = A.thing("bagone", { code: { head: "uniform sampler2D tPrint;", vert: "varying float vK;", bend: "vK = mod(floor(float(gl_InstanceID) / 5.0), 3.0);", spot: `${BAG("floor(vK + 0.5)")} float up_ = clamp(vO.y / 14.0, 0.0, 1.0); l = (soft(n) * 0.85 + uSunC * max(0.0, dot(n, uSun)) * 1.1) * mix(0.34, 1.0, smoothstep(0.0, 0.62, up_)) * mix(1.0, 0.62, uCover * step(vK2 + 1.0, uTopL));`.replace("uniform sampler2D tPrint;", "") }, uniforms: { ...uP, uCover: val(1), uTopL: val(0) }, copies: heap.map(() => size(0)) } as never) as THREE.InstancedMesh & { u: Record<string, THREE.IUniform> };
+  { const m = stack.material as THREE.ShaderMaterial; m.vertexShader = m.vertexShader.replace("varying float vK;", "varying float vK, vK2;").replace("vK = mod(", "vK2 = floor(float(gl_InstanceID) / 5.0); vK = mod("); m.fragmentShader = m.fragmentShader.replace("uniform sampler2D tPrint;", "uniform sampler2D tPrint; uniform float uCover, uTopL; varying float vK, vK2;"); }
+  const under = A.blot(190, 160, 0.55); under.matrix.makeTranslation(2000, 0.4, 0);
+
+  /* the spoon, and the lentils that run off it */
+  const LIT = "l = soft(n) * 0.85 + uSunC * max(0.0, dot(n, uSun)) * 1.5;", spoon = A.thing("wooden_spoon", { code: { spot: `${LIT} a *= vec3(1.15, 0.95, 0.78);` } }), full = A.thing("spoonful", { code: { spot: `${LIT} l *= 0.9; r = 0.55;` } });
+  const drip = A.swarm(60, "float t_ = fract(r.x + s * 0.55), e_ = t_ * 1.0; p = uFrom + vec3((r.y - 0.5) * 2.2, -e_ * e_ * 34.0, (r.z - 0.5) * 2.2); z = 0.20; b = step(r.w, uMuch) * step(p.y, uFrom.y) * smoothstep(0.86, 0.8, t_);", "float d_ = length(q); w = smoothstep(1.0, 0.8, d_); c = mix(vec3(0.62, 0.13, 0.02), vec3(1.0, 0.36, 0.09), smoothstep(-0.6, 0.7, q.y - q.x * 0.5)) * (0.8 + 0.4 * r.w);", { uniforms: { uFrom: val(new V3()), uMuch: val(0) } }); const dripU = (drip.material as THREE.ShaderMaterial).uniforms;
+  const dust = A.swarm(90, "p = vec3((r.x - 0.5) * 420.0, 20.0 + r.y * 160.0 + sin(s * 0.2 + r.w * 9.0) * 6.0, (r.z - 0.5) * 380.0 - 60.0); p.x += sin(s * 0.13 + r.y * 20.0) * 9.0; z = 0.14 + 0.2 * r.w;", "w = smoothstep(1.0, 0.0, length(q)) * 0.22; c = vec3(1.0, 0.92, 0.78);", { glow: true });
+
+  /* ---------- the kitchen: one pot */
+  const B = S.place("kitchen", { yaw: 150, gain: 0.6, sun: [-0.62, 0.66, -0.41], sunC: [1.3, 1.02, 0.70], fogK: 0 }); B.behind("soft", 0.55);
+  B.thing("board", { gain: 0.8 }); for (const n of ["brass_pot_02", "yellow_onion", "onion2", "food_lime_01", "lime2", "bowl_red", "bowl_holdi", "bowl_mirch"]) B.thing(n, n[0] === "b" ? { mirror: 0, code: { spot: "n = mix(n, g, 0.4);" } } : {});
+  B.thing("in_red", { gain: 0.7 }); for (const n of ["in_holdi", "in_mirch"]) B.thing(n, { gain: 0.8, code: { spot: "float p1 = fbm(vO.xz * 1.1), p2 = noise(vO.xz * 13.0); a *= 0.8 + 0.4 * p1 + 0.15 * p2; n = bulge(n, vP, p1 * 0.5 + p2 * 0.07, 1.0); r = 0.95;" } });
+  const uCook = val(0), uTad = val(0), uLift = val(0), pot = { uCook, uTad, uLift, tLen: val(tex("lentil")), tLenN: val(tex("lentil_n")) };
+  B.thing("daal", { uniforms: pot, code: { vert: "uniform float uLift;", bend: "q.y += uLift; q.xz *= 0.965 + 0.035 * smoothstep(-5.0, 0.0, uLift);", head: `uniform float uCook, uTad; uniform sampler2D tLen, tLenN; ${LENS}`, spot: `vec2 w_ = vO.xz; float s = uTime, rd = length(w_); vec2 dr = w_ + uCook * (vec2(fbm(w_ * 0.12 + s * 0.05), fbm(w_ * 0.12 - s * 0.05 + 9.0)) - 0.5) * 3.0; vec3 le = texture2D(tLen, dr / 12.0).rgb; le *= le; vec3 ln = texture2D(tLenN, dr / 12.0).rgb * 2.0 - 1.0;
+    float cl = fbm(w_ * 0.16 + vec2(s * 0.10, -s * 0.06)), gold = smoothstep(0.0, 1.0, uCook * 1.6 + (cl - 0.5) * 1.1 - 0.3); vec3 dl = mix(vec3(0.62, 0.25, 0.012), vec3(0.86, 0.47, 0.055), cl * 1.2 - 0.1); a = mix(le * vec3(0.92, 0.85, 0.8), mix(dl, le * vec3(1.0, 1.05, 0.55), 0.34), gold);
+    float hb = 0.0; vec2 id; float bb = cell(w_ * 0.55, s, id), ph_ = fract(hash(id) + s * (0.5 + 0.4 * hash(id + 3.0))), rb = 0.34 * smoothstep(0.0, 0.7, ph_) * step(0.45, hash(id + 5.0)) * uCook, dome = sqrt(max(0.0, 1.0 - bb * bb / max(rb * rb, 1e-4))) * step(ph_, 0.86); hb += dome * 0.45; hb += (fbm(w_ * 0.5 + s * 0.12) * 0.5 + noise(w_ * 1.4 - s * 0.2) * 0.10) * gold; a *= 1.0 - dome * 0.12;
+    vec2 oi; float oc = cell(w_ * 0.42 + 0.6 * vec2(noise(w_ * 0.5 + s * 0.05), noise(w_ * 0.5 + 8.0)), s, oi), oil = smoothstep(0.03, -0.03, oc - 0.42 * uTad * smoothstep(0.2, 0.9, hash(oi + 2.0) + uTad * 0.5)) * uTad; a = mix(a, vec3(0.60, 0.10, 0.004) * (0.7 + 0.6 * cl), oil * 0.86); hb += oil * 0.03;
+    n = bulge(normalize(vec3(ln.x, 1.6 + gold * 4.0, -ln.y)), vP, hb, 1.0); r = mix(0.5, mix(0.16, 0.05, oil), gold); l *= 0.86 * mix(0.55, 1.0, smoothstep(16.4, 12.0, rd));`, last: "c += vec3(1.0, 0.62, 0.25) * fresnel(nv, 0.02) * 0.2 * uCook;" } });
+  /* lentils falling into the pot */
+  const seed = new THREE.InstancedBufferGeometry(), ball = new THREE.SphereGeometry(1, 9, 6); seed.index = ball.index; seed.setAttribute("position", ball.attributes.position); { const a = new Float32Array(900 * 4); for (let i = 0; i < a.length; i++) a[i] = rnd(i + 3, 11); seed.setAttribute("aR", new THREE.InstancedBufferAttribute(a, 4)); seed.instanceCount = 900; }
+  const uRun = val(new V3()), rain = B.put(new THREE.Mesh(seed, mat("attribute vec4 aR; uniform vec3 uRun; varying vec3 vN, vP; varying float vR; void main() { float t = fract(aR.x + uTime * 0.85), an = aR.z * 6.2832, wd = sqrt(aR.y); vec3 c = vec3(cos(an) * wd * (1.4 + t * 1.6) - 3.0 * (1.0 - t), mix(52.0, uRun.z, t * (0.45 + 0.55 * t)), sin(an) * wd * (1.4 + t * 1.6)); float on = step(uRun.x, 1.0 - t) * step(1.0 - t, uRun.y) * step(aR.w, 0.96); float a = aR.w * 40.0 + uTime * 9.0, b = aR.y * 30.0 + uTime * 7.0; mat3 k = mat3(cos(a), 0.0, sin(a), 0.0, 1.0, 0.0, -sin(a), 0.0, cos(a)) * mat3(1.0, 0.0, 0.0, 0.0, cos(b), -sin(b), 0.0, sin(b), cos(b)); vec3 q = k * (position * vec3(0.33, 0.13, 0.32)); vN = k * normalize(position / vec3(0.33, 0.13, 0.32)); vP = c + q * on; vR = aR.w; gl_Position = projectionMatrix * viewMatrix * vec4(vP, 1.0); if (on < 0.5) gl_Position = vec4(2.0); }", `varying vec3 vN, vP; varying float vR; ${AIR} void main() { vec3 n = normalize(vN), v = normalize(uEye - vP); vec3 a = mix(vec3(0.80, 0.16, 0.03), vec3(0.88, 0.30, 0.08), vR); vec3 l = soft(n) * 0.9 + uSunC * max(0.0, dot(n, uSun)) * 1.6; vec3 c = a * l + mirror(reflect(-v, n), 0.5) * fresnel(max(dot(n, v), 0.0), 0.04) * 0.5; gl_FragColor = show(c); }`, { ...B.u, uRun })), 4);
+  /* what goes in at the end: cumin, chillies, coriander */
+  const FRESH = "l = soft(n) * 0.95 + uSunC * max(0.0, dot(n, uSun)) * 1.5;", spice = (name: string, count: number, key: number, k: number, o: Parameters<typeof B.thing>[1]) => ({ mesh: B.thing(name, { ...o, copies: Array.from({ length: count }, () => size(0)) }) as unknown as THREE.InstancedMesh, key, k, at: Array.from({ length: count }, (_, i) => { const a = rnd(i, key) * 6.283, q = Math.sqrt(rnd(i, key + 1)) * 14; return { x: Math.cos(a) * q, z: Math.sin(a) * q, t: rnd(i, key + 2), a: rnd(i, key + 3) * 6.283, b: rnd(i, key + 4) - 0.5 }; }) });
+  const drop = [spice("chillione", 150, 21, 0.17, { tint: [0.20, 0.085, 0.022], code: { spot: `${FRESH} r = 0.6;` } }), spice("chillione", 11, 41, 1, { code: { spot: `${FRESH} a = mix(a, vec3(0.13, 0.20, 0.03), smoothstep(2.35, 2.55, vO.y)); n = bulge(n, vP, noise(vec2(vO.x * 2.0 + vO.z * 2.0, vO.y * 1.2)) * 0.10, 1.0);` } }), spice("leaf", 30, 61, 1.15, { both: true, code: { spot: `${FRESH} l += vec3(0.5, 0.8, 0.2) * max(0.0, -dot(n, uSun)) * 0.8; a *= 0.75 + 0.5 * noise(vO.xz * 3.0);` } })];
+  const steam = B.swarm(20, "float t_ = fract(r.x + s * 0.075), an = r.y * 6.2832; p = vec3(cos(an) * 8.0 * r.z + sin(s * 0.3 + r.w * 9.0) * 3.0 * t_, 11.0 + t_ * 34.0, sin(an) * 8.0 * r.z); z = 5.0 + 13.0 * t_; b = smoothstep(0.0, 0.2, t_) * smoothstep(1.0, 0.35, t_) * uHot;", "float d_ = length(q); w = smoothstep(1.0, 0.1, d_) * b * 0.30 * (0.3 + noise(q * 2.2 + vec2(r.x * 30.0, -uGo * 0.35 + r.y * 9.0)) * 1.1); c = vec3(0.95, 0.86, 0.72);", { uniforms: { uHot: val(0) } }), steamU = (steam.material as THREE.ShaderMaterial).uniforms;
+
+  /* ---------- the feast */
+  const C = S.place("feast", { yaw: 164, gain: 1, sun: [-0.62, 0.64, -0.38], sunC: [1.0, 0.92, 0.78], fogK: 0 }), rC = { uMid: val(new V3(0, 85, 0)), uHalf: val(new V3(850, 330, 1490)), uOff: val(new V3(160, 0, -140)), uTurn: val(0) };
+  C.put(new THREE.Mesh(S.quad, mat("varying vec2 vQ; void main() { vQ = position.xy; gl_Position = vec4(position.xy, 0.99999, 1.0); }", `varying vec2 vQ; uniform mat4 uRay; uniform float uSoft; ${AIR} ${ROOM} void main() { vec4 e_ = uRay * vec4(vQ, 1.0, 1.0); vec3 d = normalize(e_.xyz / e_.w - uEye); gl_FragColor = show(mix(hall(uEye, d, 0.6), hall(uEye, d, 5.0), uSoft) * 0.55); }`, { ...C.u, ...rC, uRay: S.ray, uSoft: val(1) }, { depthWrite: false })), 9); const softU = (C.scene.children[C.scene.children.length - 1] as THREE.Mesh).material as THREE.ShaderMaterial;
+  C.thing("fl", { code: { head: ROOM, last: "c = hall(vP + vec3(0.0, 1.0, 0.0), vec3(0.0, -1.0, 0.0), 0.5) * 0.55 * clamp(lum * 1.25, 0.12, 1.0);" }, uniforms: rC });
+  const TX = [-460, -230, 0, 230, 460], every = TX.map((x) => move(x, 0, 0)), seats: { d: number; m: THREE.Matrix4 }[] = [];
+  for (const x of TX) for (let i = 0; i < 40; i++) for (const s of [1, -1]) { const z = (i - 19.5) * 46 + 23; if (!x && s > 0 && Math.abs(z) < 1) continue; seats.push({ d: Math.hypot(x * 1.5 + (s < 0 ? 26 : 0), z), m: move(x, 0, z).multiply(turn(0, s > 0 ? 0 : Math.PI, 0)) }); }
+  seats.sort((a, b) => a.d - b.d); const uN = val(5), NEW = { vert: "uniform float uN;", bend: "{ float on_ = clamp((uN - 2.0 - float(gl_InstanceID)) / (1.0 + uN * 0.06), 0.0, 1.0); on_ = on_ * on_ * (3.0 - 2.0 * on_); vec3 mi_ = vec3(-26.0, 0.0, -1200.0); q = mi_ + (q - mi_) * on_; q.y += (1.0 - on_) * 26.0 * step(0.001, on_); }" }, far = seats.map((s) => s.m.clone().multiply(move(0, 0, 1200)));
+  C.thing("cloth", { copies: every, gain: 0.95, code: { spot: "a = mix(a, vec3(0.80, 0.77, 0.70), 0.72); r = 1.0;" } });
+  C.thing("garland", { copies: every, code: { vert: "varying float vG;", bend: "vG = aA.a;", head: "varying float vG;", spot: "a = mix(vec3(0.86, 0.22, 0.004), vec3(0.92, 0.48, 0.02), step(0.6, vG)); a *= 0.85 + 0.3 * fract(vG * 7.0); float pe = noise(vec2(vO.x * 3.0 + vO.y * 2.0, vO.z * 3.0)) * 0.6 + noise(vec2(vO.x * 7.0, vO.z * 7.0 + vO.y * 5.0)) * 0.4; a *= 0.45 + 0.9 * pe; n = bulge(n, vP, pe * 0.7, 1.0);" } });
+  C.thing("chair", { copies: [...seats.map((s) => s.m), move(0, 0, 0)], gain: 1.1, code: { spot: "a = mix(vec3(0.74, 0.72, 0.68), a, 0.18);" } });
+  const GOLD = "vec2 w_ = vO.xz; float cl = fbm(w_ * 0.8); a = mix(vec3(0.62, 0.25, 0.012), vec3(0.88, 0.50, 0.07), cl * 1.2); float oil = smoothstep(0.60, 0.64, fbm(w_ * 0.9 + 7.0)); a = mix(a, vec3(0.55, 0.09, 0.004), oil * 0.8); float he = smoothstep(0.66, 0.70, noise(w_ * 2.6 + 3.0)); a = mix(a, vec3(0.08, 0.20, 0.02), he); n = bulge(n, vP, noise(w_ * 3.5) * 0.10 + he * 0.08, 1.0); r = 0.14;";
+  const ROTI = "vec2 w_ = vU * uTile; float br = smoothstep(0.55, 0.78, noise(w_ * 14.0) * 0.6 + noise(w_ * 31.0) * 0.4); a = mix(vec3(0.80, 0.58, 0.33) * (0.85 + 0.3 * fbm(w_ * 9.0)), vec3(0.26, 0.10, 0.03), br * 0.85); n = bulge(n, vP, fbm(w_ * 11.0) * 0.35, 1.0); l = max(l, vec3(0.16));";
+  const LIME = "float cut = smoothstep(0.66, 0.70, vU.y), an = abs(fract(vU.x * 9.0) - 0.5) * 2.0, rr = 1.0 - (vU.y - 0.68) / 0.32; a = mix(vec3(0.20, 0.36, 0.03) * (0.8 + 0.4 * noise(vU * vec2(60.0, 40.0))), mix(vec3(0.62, 0.74, 0.25), vec3(0.88, 0.90, 0.66), max(smoothstep(0.86, 0.96, an), smoothstep(0.88, 0.95, rr))), cut);";
+  const RICE = "a = mix(a, vec3(0.90, 0.86, 0.74), 0.25); r = 0.6; float sp = smoothstep(0.68, 0.72, noise(vO.xz * 1.7 + 4.0)); a = mix(a, a * vec3(1.0, 0.72, 0.18), sp * 0.75);";
+  for (const [k, g] of [["h", 1.9], ["p", 1.0]] as const) for (const [n, spot, both] of [["plate", ""], ["rice", RICE], ["bowl", ""], ["daal", GOLD], ["roti", ROTI, true], ["lime", LIME], ["chilli", "n = bulge(n, vP, noise(vO.xz * 2.0) * 0.12, 1.0); a *= 0.8 + 0.4 * noise(vO.xz * 1.2);"], ["cup", "a *= 0.72; r = 0.34;"]] as [string, string, boolean?][]) C.thing(k + n, { gain: g, both, code: k === "p" ? { ...NEW, spot } : { spot }, uniforms: { uN }, copies: k === "p" ? far : undefined });
+
+  const P_ = { x: -26, z: 0 };
+  const CAM_A = [[0, -6, 104, 176, 24, 50, 0, 34], [0.03, -6, 104, 176, 24, 50, 0, 34], [0.09, -98, 74, 86, -52, 32, 0, 38], [0.15, 30, 78, 96, 76, 38, -4, 38], [0.205, 84, 74, 62, 40, 48, 0, 38], [0.245, 52, 66, 30, 32, 50, 4, 36], [0.28, 37, 56, 9, 33, 49, 2, 36]];
+  const CAM_B = [[0.27, -30, 58, 62, 0, 14, 0, 34], [0.33, -16, 50, 52, 0, 11, 0, 36], [0.40, 10, 44, 34, 0, 8, 0, 36], [0.49, 22, 30, 24, 2, 7, 0, 36]];
+  const CAM_C = [[0.48, -52, 24, 17, -28, 1, 0, 34], [0.525, -62, 34, 26, -26, 0, -2, 38], [0.60, -150, 120, 210, 0, -10, -60, 44], [0.68, -400, 262, 860, 80, -70, -160, 46], [0.73, -430, 276, 930, 95, -60, -160, 46]];
+  const CAM_D = [[0.72, 1850, 40, 250, 2000, 40, 0, 40], [0.80, 1800, 96, 300, 2000, 60, 0, 40], [0.90, 1816, 150, 330, 2000, 84, 0, 40], [1, 1846, 132, 372, 2000, 86, 0, 40]];
+  const SPOON = [[0, 34, 66, 12, 0, 0.10], [0.03, 34, 66, 12, 0, 0.10], [0.10, 34, 74, 12, 0, 0], [0.19, 34, 74, 12, 0, 0], [0.225, 33, 50.5, 9, 0.55, 0], [0.245, 33, 49, 5, 0.35, 0], [0.262, 33, 56, 4, 0, 0], [0.28, 33, 62, 4, 0, 0]];
+  const no = size(0), t4 = M();
+
+  return {
+    scenes: [A.scene, B.scene, C.scene], textures: S.all, eye: S.eye,
+    draw(p, time, w, h, mx, my) {
+      gl.clear(); S.cuts([[POUR, 0.012, 0.016, 0.20, 0.035, 0.008], [FEAST, 0.012, 0.014, 0.55, 0.26, 0.03], [TONNE, 0.012, 0.014, 0.9, 0.86, 0.78]], p); const aside = 0.40 * (1 - part(p, 0.03, 0.08)) + 0.30 * between(p, 0.09, 0.21, 0.03);
+      if (p < POUR) {
+        uMid.value.set(0, 160, 0); S.one.uExpo.value = 0.86; S.film(CAM_A, p, w, h, { sx: mx, sy: my, sway: mix(5, 2, part(p, 0.03, 0.2)), time, aside, drop: 0.34 * (1 - part(p, 0.03, 0.08)) - 0.26 * between(p, 0.09, 0.21, 0.03), wide: 1.55, near: 1, far: 3000 });
+        const at = (c: number) => along(SPOON, p, c), m = move(at(1), at(2) + Math.sin(time * 0.8) * 0.5 * (1 - part(p, 0.18, 0.2)), at(3)).multiply(turn(-at(4) + 0.10, -0.75, 0)).multiply(turn(0.16, 0, 0)).multiply(move(0, 0, -6.2)); spoon.matrix.copy(m); full.matrix.copy(m); full.visible = p < 0.205 || p > 0.236;
+        const tip = new V3(-1.6, 1.1, 10.6).applyMatrix4(m); dripU.uFrom.value.copy(tip); dripU.uMuch.value = p < 0.2 ? 0.5 : p > 0.25 ? 1 : 0; drip.uGo.value = time; dust.uGo.value = time; stack.visible = false; gl.render(A.scene, S.eye);
+      } else if (p < FEAST) {
+        S.one.uExpo.value = 0.84; const fill = part(p, 0.285, 0.35), cook = part(p, 0.345, 0.405), tad = part(p, 0.425, 0.465); S.film(CAM_B, p, w, h, { sx: mx, sy: my, sway: 2, time, aside: 0.30 * part(p, 0.31, 0.34), drop: -0.3 * part(p, 0.31, 0.34), wide: 1.5, near: 1, far: 900 });
+        uLift.value = mix(-5.6, 0.6, fill); uCook.value = cook; uTad.value = tad; uRun.value.set(1 - lin(p, 0.268, 0.29), 1 - lin(p, 0.335, 0.352), 6.8 + uLift.value); rain.visible = p < 0.353; steam.uGo.value = time; steamU.uHot.value = cook;
+        const top = 6.8 + uLift.value; for (const { mesh, key, k, at } of drop) { const from = key < 30 ? 0.412 : key < 50 ? 0.424 : 0.438; at.forEach((o, i) => { const f = lin(p, from + o.t * 0.022, from + 0.02 + o.t * 0.022); if (f <= 0) { mesh.setMatrixAt(i, no); return; } const y = top + 34 * (1 - f * f) + (key < 30 ? 0.05 : key < 50 ? 0.12 : 0.22) + Math.sin(time * 1.4 + i) * 0.05; t4.copy(move(o.x, y, o.z)).multiply(turn(0, o.a + (1 - f) * 5, 0)).multiply(key > 50 ? turn(o.b * 0.3 + (1 - f) * 3, 0, 0) : turn(0, 0, Math.PI / 2 + o.b * 0.2 + (1 - f) * 4)).multiply(size(k * (0.8 + 0.4 * o.t))); mesh.setMatrixAt(i, t4); }); mesh.instanceMatrix.needsUpdate = true; }
+        gl.render(B.scene, S.eye);
+      } else if (p < TONNE) {
+        const go = part(p, 0.525, 0.68); S.one.uExpo.value = mix(0.86, 0.92, go); uN.value = guests(p); softU.uniforms.uSoft.value = 1 - part(p, 0.53, 0.62);
+        S.film(CAM_C, p, w, h, { sx: mx, sy: my, sway: mix(2, 20, go), time, aside: 0.26 * between(p, 0.565, 0.70, 0.03), drop: -0.2 * between(p, 0.565, 0.70, 0.03), wide: 1.5, near: mix(1, 6, go), far: 3600 }); gl.render(C.scene, S.eye);
+      } else {
+        uMid.value.set(2000, 160, 60); S.one.uExpo.value = 0.9; S.film(CAM_D, p, w, h, { sx: mx, sy: my, sway: 10, time, aside: 0.12 + 0.24 * part(p, 0.84, 0.88), drop: 0.1 + 0.3 * part(p, 0.84, 0.88), wide: 1.5, near: 4, far: 3000 });
+        const s = sacks(p); stack.visible = true; stack.u.uTopL.value = Math.floor((s - 1) / 5); heap.forEach((b, i) => { const f = lin(s, i, i + 2.2); if (f <= 0) { stack.setMatrixAt(i, no); return; } const e = Math.min(1, f * 1.25), hit = f > 0.8 ? Math.sin(((f - 0.8) / 0.2) * Math.PI) : 0; t4.copy(move(b.x, b.y + 150 * (1 - e * e), b.z)).multiply(turn((1 - e) * (rnd(i, 8) - 0.5) * 0.5, b.w + (1 - e) * (rnd(i, 9) - 0.5), (1 - e) * (rnd(i, 7) - 0.5) * 0.5)).multiply(size(1 + hit * 0.03, 1 - hit * 0.12, 1 + hit * 0.03)); stack.setMatrixAt(i, t4); }); stack.instanceMatrix.needsUpdate = true; dust.uGo.value = time; gl.render(A.scene, S.eye);
+      }
+      void P_; void over;
+    },
+  };
+}
