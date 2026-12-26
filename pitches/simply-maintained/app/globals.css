@@ -1,0 +1,58 @@
+@import "tailwindcss";
+@import "./base.css";
+
+/* Simply Maintained: a board of key tags. White, plaster pink and night, with the four colours tags come in. Buttons are tags too, with a real hole punched through. */
+@theme { --color-night: #10161b; --color-plaster: #edd3c5; --color-red: #cf1f2b; --color-blue: #1c4c9c; --color-yellow: #f3b300; --color-green: #146f51; }
+html { background: #fff; color: var(--color-night); font-family: var(--font-text), system-ui, sans-serif; --cut: 16px;
+  --tag: polygon(var(--cut) 0, 100% 0, 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)); }
+:focus-visible { outline: 3px solid var(--color-night); outline-offset: 4px; }
+::selection { background: var(--color-yellow); color: var(--color-night); }
+
+@layer components {
+  h1, h2, h3, .logo, .warm, .lines a { font-weight: 800; line-height: 1; letter-spacing: -.045em; }
+  h1 { font-size: clamp(3.4rem, min(7.4vw, 13.4svh), 10.4rem); line-height: .86; letter-spacing: -.06em; } h1 span { display: block; } h2 { font-size: clamp(2.5rem, min(6vw, 13svh), 7.4rem); line-height: .92; letter-spacing: -.055em; } h3 { font-size: clamp(1.7rem, 2.5vw, 3rem); }
+  .lead { font-size: 1.26rem; line-height: 1.4; font-weight: 500; }
+
+  .btn { clip-path: var(--tag); mask: radial-gradient(circle at 21px 50%, transparent 6.5px, #000 7.2px); background: var(--color-red); color: #fff; padding: 0 26px 0 42px; } .btn:hover { background: #a8141f; } .btn.dark { background: var(--color-night); } .btn.dark:hover { background: #35424c; } .btn.white { background: #fff; color: var(--color-night); } .btn.white:hover { background: var(--color-plaster); }
+  .btn:focus-visible { outline-color: currentColor; outline-offset: -7px; }
+
+  .bar { background: #fff; } .logo { font-size: 1.5rem; } .bar nav a { border-radius: 4px; } .bar nav a:hover { background: var(--color-plaster); }
+  .mode-switch { border-radius: 6px; } .mode-switch button { border-radius: 4px; } .mode-switch button[aria-pressed="true"] { background: var(--color-night); color: #fff; } .mode-note { background: var(--color-night); color: #fff; }
+
+  .hero { background: var(--color-night); color: #fff; } .hero :focus-visible { outline-color: #fff; } .hero { padding-block: 18px; } .words { width: min(48vw, 58rem); } .words .lead { max-width: 30rem; }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgb(10 16 21 / .86), rgb(10 16 21 / .60) 34%, transparent 62%); opacity: var(--words, 1); } .demo { padding: 4px 12px; background: rgb(10 16 21 / .8); }
+  .say { width: min(31rem, 42vw); gap: 12px; padding: 28px 32px 32px; background: var(--color-night); } .say h2, .tale h2 { font-size: clamp(2.3rem, min(4.4vw, 11svh), 5.2rem); } .say p:not(.acts, .warm), .tale figcaption p { font-size: 1.14rem; line-height: 1.4; font-weight: 500; } .say.end { width: min(35rem, 46vw); gap: 18px; } .say.end h2 { font-size: clamp(3rem, min(7vw, 16svh), 8.6rem); }
+  .warm { font-size: 1.5rem; letter-spacing: -.02em; justify-self: start; padding: 8px 14px 9px; background: linear-gradient(90deg, #3a0a7c, #b8186c 45%, #f26a1a 80%, #ffd23a); font-variant-numeric: tabular-nums; } .warm b { font-size: 2.3rem; }
+  .tale { background: var(--color-night); color: #fff; } .tale figcaption { background: var(--color-night); padding: 26px 30px 30px; gap: 10px; }
+
+  /* The board: six tags hang on it, and the one you take comes forward. */
+  .job { background: var(--color-plaster); } .top { display: grid; grid-template-columns: minmax(0, 1.5fr) auto; gap: 24px 5vw; align-items: end; } .top > div { display: grid; gap: 18px; } .top .lead { max-width: 34rem; }
+  .langs { display: flex; flex-wrap: wrap; gap: 6px; } .langs span, .chips .pick span { display: flex; align-items: center; min-height: 48px; padding: 8px 18px; background: #fff; border-radius: 6px; font-weight: 600; line-height: 1.25; } .pick:hover span { background: #fff6f1; } .langs input:checked + span, .chips input:checked + span { background: var(--color-night); color: #fff; } .pick:has(:focus-visible) { outline: 3px solid var(--color-night); outline-offset: 4px; border-radius: 6px; }
+  .blue { --c: var(--color-blue); --on: #fff; } .red { --c: var(--color-red); --on: #fff; } .yellow { --c: var(--color-yellow); --on: var(--color-night); } .green { --c: var(--color-green); --on: #fff; }
+  .hooks { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; padding-top: 34px; border-top: 10px solid var(--color-night); margin-top: 8px; }
+  .hooks .tag { position: relative; display: block; } .hooks .tag::before { content: ""; position: absolute; left: 50%; top: -44px; width: 34px; height: 66px; margin-left: -17px; border: 4px solid #59646c; border-radius: 17px; z-index: 1; clip-path: inset(0 0 14px 0); }
+  .hooks .tag span { display: grid; align-items: end; aspect-ratio: 4 / 5; padding: 0 12px 12px; background: var(--c); color: var(--on); clip-path: polygon(26% 0, 74% 0, 100% 17%, 100% 100%, 0 100%, 0 17%); mask: radial-gradient(circle at 50% 17px, transparent 9px, #000 9.8px); transform-origin: 50% 17px; transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); }
+  .hooks i { display: grid; place-items: center; height: 68%; min-height: 84px; padding: 8px; background: #fff; color: var(--color-night); font: 700 clamp(1.02rem, 1.65vw, 1.9rem)/1.12 var(--font-pen), cursive; text-align: center; letter-spacing: 0; border-radius: 3px; overflow-wrap: anywhere; }
+  .hooks .pick:hover span { background: var(--c); transform: rotate(3deg); } .hooks input:checked + span { transform: translateY(14px) rotate(-5deg) scale(1.07); } .hooks .pick:has(:focus-visible) { outline-offset: 10px; }
+  .desk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); gap: 34px 5vw; align-items: start; padding-top: 14px; } .set { display: grid; gap: 28px; } legend { font-weight: 800; font-size: 1.18rem; letter-spacing: -.02em; padding-bottom: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .chips.tallc { display: grid; } .code { display: flex; align-items: center; gap: 12px; margin-left: 8px; } .code input { width: 7.2rem; height: 48px; padding: 0 14px; background: #fff; border-radius: 6px; font-weight: 700; text-transform: uppercase; } .code input::placeholder { color: #6d6461; opacity: 1; font-weight: 500; }
+  .ticket { display: grid; gap: 16px; padding: 30px 34px 34px; background: #fff; border-radius: 6px; border-top: 14px solid var(--c); } .ticket .to { font-weight: 600; } .ticket h3 { font-size: clamp(1.4rem, 2vw, 2.3rem); line-height: 1.08; letter-spacing: -.03em; } .ticket .note { white-space: pre-line; font: 700 1.16rem/1.5 var(--font-pen), cursive; color: var(--color-blue); } .ticket .btn { white-space: normal; }
+
+  .work { overflow: hidden; } .work ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
+  .work .tag { background: var(--c); color: var(--on); padding: 150px 30px 34px; clip-path: polygon(24% 0, 76% 0, 100% 90px, 100% 100%, 0 100%, 0 90px); mask: radial-gradient(circle at 50% 52px, transparent 23px, #000 24px); } .work .tag > div { display: grid; gap: 14px; min-height: 250px; align-content: start; } .work .tag p { font-size: 1.16rem; line-height: 1.4; font-weight: 500; } .work .tag:nth-child(2) { margin-top: 64px; } .work .tag:nth-child(3) { margin-top: 24px; } .work .tag h3 { font-size: clamp(1.8rem, 3.1vw, 4rem); }
+
+  .rent { background: var(--color-night) url(/flat/rent.webp) 50% 60% / cover; color: #fff; scroll-margin-top: var(--bar); } .rent .part { min-height: 100svh; align-content: space-between; background: linear-gradient(180deg, rgb(10 16 21 / .80), rgb(10 16 21 / .35) 45%, rgb(10 16 21 / .86)); } .rent h2 { max-width: 13ch; font-size: clamp(2.8rem, min(8vw, 17svh), 10rem); } .rent :focus-visible { outline-color: #fff; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 30px 6vw; } .rent .lead { max-width: 24rem; } .rent dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; } .rent dt { font-weight: 800; font-size: 1.3rem; letter-spacing: -.03em; } .rent dd { font-weight: 500; }
+
+  .talk h2 span { display: block; } .talk h2 span:nth-child(2) { color: var(--color-red); } .talk h2 span:nth-child(3) { color: var(--color-blue); } .talk h2 span:nth-child(4) { color: var(--color-green); }
+  .lines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 4vw; } .lines p { display: grid; gap: 2px; } .lines span { font-weight: 600; } .lines a { font-size: clamp(2rem, 4.4vw, 5.4rem); padding-block: 6px; white-space: nowrap; } .lines a.mail { font-size: clamp(1.2rem, 1.9vw, 2.3rem); letter-spacing: -.03em; white-space: normal; overflow-wrap: anywhere; } .lines a.mail svg { display: inline; } .lines a:hover { color: var(--color-red); }
+  .about h1 { font-size: clamp(2.6rem, 6vw, 5rem); }
+
+  @media (max-width: 1240px) { .bar nav a { padding-inline: 9px; } .bar .btn { width: 66px; padding: 0 0 0 26px; } }
+  @media (max-width: 859px) {
+    h1 { font-size: 17.5vw; } .logo { font-size: 1.12rem; letter-spacing: -.05em; } .bar .btn { min-height: 44px; width: 62px; } .bar nav a { font-size: .85rem; padding-inline: 6px; } .words { width: auto; } .words .lead { font-size: 1.1rem; max-width: 21rem; } .hero::after { background: linear-gradient(180deg, rgb(10 16 21 / .84), rgb(10 16 21 / .55) 46%, transparent 72%); }
+    .btn { padding: 0 18px 0 38px; } .say, .say.end { width: auto; padding: 20px 22px 24px; gap: 10px; } .warm { font-size: 1.1rem; } .warm b { font-size: 1.7rem; } .tale figcaption { padding: 20px 22px 24px; }
+    .top, .desk, .two { grid-template-columns: minmax(0, 1fr); } .hooks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 16px; } .hooks .tag span { aspect-ratio: 1 / .8; padding: 0 9px 9px; } .hooks i { font-size: 1.2rem; height: 62%; min-height: 72px; padding: 4px; } .code { margin-left: 0; } .ticket { padding: 24px 22px 26px; }
+    .work ul { grid-template-columns: minmax(0, 1fr); } .work .tag:nth-child(n) { margin-top: 0; padding-bottom: 28px; } .work .tag > div { min-height: 0; } .rent dl, .lines { grid-template-columns: minmax(0, 1fr); } .rent .part { gap: 44px; } .lines a { font-size: 10.5vw; } .talk h2 { font-size: 9.2vw; white-space: nowrap; } .tale figure, .tale figure.wide { min-height: 0; } .tale img { position: relative; height: 56svh; object-position: 74% 50%; } .tale figcaption { margin: 0; max-width: none; padding: 20px var(--edge) 34px; }
+  }
+}
