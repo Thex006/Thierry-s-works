@@ -48,7 +48,7 @@ html { --bar: 72px; --edge: max(24px, 4vw); --track: 1200svh; font-size: 19px; l
 
   @media (max-width: 1240px) { .bar { gap: 16px; } .bar .btn span { display: none; } .bar .btn { width: 52px; padding: 0; } }
   @media (max-width: 859px) {
-    .bar { flex-wrap: wrap; gap: 0 12px; align-content: center; } .bar nav { order: 3; width: 100%; justify-content: space-between; margin-inline: -6px; } .bar nav a { padding: 7px 6px; } .bar-end { gap: 10px; }
+    .bar { flex-wrap: wrap; gap: 0 12px; align-content: center; } .bar nav { order: 3; width: 100%; justify-content: space-between; margin-inline: -6px; overflow-x: auto; scrollbar-width: none; } .bar nav a { padding: 7px 6px; } .bar-end { gap: 10px; }
     .words .acts { gap: 10px; } .words .btn { padding: 0 20px; }
     .hero { align-items: start; padding-top: 26px; } .words { width: auto; }
     .hint { display: none; } .say, .say.right { width: auto; left: var(--edge); right: var(--edge); bottom: 22px; } .say.top { bottom: auto; top: 18px; } .say.end { width: auto; top: 18px; translate: none; }
