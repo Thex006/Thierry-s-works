@@ -52,5 +52,6 @@ Run one: `cd pitches/<folder> && npm install && npm run build && npm start`
 | `lee-clutch` | 3046 | Clutch and gearbox workshop in Catford, as green road signs. A clutch closes round its shaft, slips until it glows, bites, gears turn in oil, the car leaves through a railway arch and stops at the street name plate. Gear lever that asks what's wrong and writes the booking |
 | `thimble-tailoring` | 3047 | Tailor in Kensington, charcoal herringbone with bright pink silk. A torn jacket shows its lining, a needle closes the tear in eleven stitches, a brass zip is ridden like a railway, shears cut a trouser leg along the chalk, the woven label gives the address. Chalk drawings on cloth to pin what needs doing |
 | `promontor-print` | 3048 | Hungarian print shop: into the ink dots, through a four colour press, onto metal; the visitor's name on everything |
+| `oddonos` | 3049 | Italian gelato: over the ice cream like mountains, pistachios colour the milk, a cake you write on; cake order form |
 
 `_kit` is the film kit new demos start from: `_kit/new.sh <folder> <port>` copies it. Things are made and lit in Blender, `lib/reel.ts` draws them, `lib/film.ts` is the only 3D file that differs per demo.
