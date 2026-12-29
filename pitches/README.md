@@ -65,5 +65,6 @@ Run one: `cd pitches/<folder> && npm install && npm run build && npm start`
 | `simply-maintained` | 3059 | property maintenance, Fulham |
 | `garlic-and-shots` | 3060 | Garlic restaurant with 101 shots, Soho |
 | `ve-tree` | 3061 | V&E Tree Service, Orange, California (USA): storm, 54 tree rings, a jacaranda that grows and blooms |
+| `cosmos-roofing` | 3062 | Cosmos Roofing, roofers in Mountain View, California: real stars, a roof that floats apart, 22,000 lights round the Bay |
 
 `_kit` is the film kit new demos start from: `_kit/new.sh <folder> <port>` copies it. Things are made and lit in Blender, `lib/reel.ts` draws them, `lib/film.ts` is the only 3D file that differs per demo.
