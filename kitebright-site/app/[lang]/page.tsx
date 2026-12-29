@@ -48,7 +48,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             <div className="lg:col-span-6">
               <h2 className="heading-2">{copy.close.h2}</h2>
               <p className="lead mt-6 max-w-[540px]">{copy.close.text}</p>
-              <a className="link title-2 mt-2 py-2" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+              <div className="mt-2 flex flex-col items-start">
+                {SITE.emails.map((email) => <a key={email} className="link title-2 py-2" href={`mailto:${email}`}>{email}</a>)}
+              </div>
             </div>
             <div className="relative lg:col-span-5 lg:col-start-8"><LeadForm copy={copy.form} lang={lang} /></div>
           </div>
