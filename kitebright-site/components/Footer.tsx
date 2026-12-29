@@ -12,7 +12,7 @@ export function Footer({ copy, lang }: { copy: Copy; lang: Lang }) {
           <a href={SITE.parentUrl} target="_blank" rel="noopener" className="link body-3 mt-2 py-2 text-mist">{copy.footer.parent}</a>
         </div>
         <div className="body-3 flex flex-col gap-2 lg:items-end">
-          <a className="link py-2" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          {SITE.emails.map((email) => <a key={email} className="link py-2" href={`mailto:${email}`}>{email}</a>)}
           <a className="link py-2" href={`/${lang}/privacy`}>{copy.footer.privacy}</a>
           <p className="body-6 text-mist">{copy.footer.credit}</p>
         </div>
