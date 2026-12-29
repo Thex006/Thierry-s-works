@@ -3,18 +3,24 @@ import type { Lang } from "@/lib/lang";
 import { SITE } from "@/lib/site";
 import { Wordmark } from "./Logo";
 
+const quiet = "inline-flex min-h-11 items-center underline-offset-4 hover:underline focus-visible:underline";
+
 export function Footer({ copy, lang }: { copy: Copy; lang: Lang }) {
   return (
-    <footer className="bg-night pb-24 lg:pb-0">
-      <div className="wrap flex flex-col gap-6 py-12 lg:flex-row lg:items-center lg:justify-between">
-        <div>
+    <footer className="bg-night">
+      <div className="wrap pb-6 pt-10 lg:pt-12">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <Wordmark />
-          <a href={SITE.parentUrl} target="_blank" rel="noopener" className="link body-3 mt-2 py-2 text-mist">{copy.footer.parent}</a>
+          <div className="body-3 flex flex-col items-start lg:flex-row lg:gap-8">
+            {SITE.emails.map((email) => <a key={email} className={quiet} href={`mailto:${email}`}>{email}</a>)}
+          </div>
         </div>
-        <div className="body-3 flex flex-col gap-2 lg:items-end">
-          {SITE.emails.map((email) => <a key={email} className="link py-2" href={`mailto:${email}`}>{email}</a>)}
-          <a className="link py-2" href={`/${lang}/privacy`}>{copy.footer.privacy}</a>
-          <p className="body-6 text-mist">{copy.footer.credit}</p>
+        <div className="body-6 mt-6 flex flex-col border-t border-white/15 pt-4 text-mist lg:flex-row lg:items-center lg:justify-between">
+          <p>{copy.footer.credit}</p>
+          <div className="flex flex-wrap gap-x-6">
+            <a className={quiet} href={`/${lang}/privacy`}>{copy.footer.privacy}</a>
+            <a className={quiet} href={SITE.parentUrl} target="_blank" rel="noopener">{copy.footer.parent}</a>
+          </div>
         </div>
       </div>
     </footer>
