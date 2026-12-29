@@ -1,44 +1,61 @@
-export const FRAMES = 61;
+export const FRAMES = 241;
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export { clamp };
 
-/** Plays rendered camera frames from scroll. Files are kept compressed, and only the ones near the current frame are unpacked. */
+const LOADS = 6, UNPACKS = 4, AHEAD = 12, KEEP = 26;
+
+/** Plays rendered camera frames from scroll. Files are kept compressed, and only the ones the camera is about to reach are unpacked. */
 export class Film {
   private files: (Blob | undefined)[] = Array(FRAMES);
+  private todo = new Set(Array.from({ length: FRAMES }, (_, i) => i));
   private maps = new Map<number, ImageBitmap>();
   private busy = new Set<number>();
   private stop = new AbortController();
-  private last = -1;
+  private last = "";
+  private step = 1;
   at = 0;
 
-  constructor(private onFrame: () => void) { void this.load(); }
+  constructor(private onFrame: () => void) { for (let i = 0; i < LOADS; i++) void this.load(); }
 
+  /** Every 8th frame first, so the whole flight plays early, then the gaps nearest to the visitor. */
   private async load() {
-    const all = Array.from({ length: FRAMES }, (_, i) => i);
-    const order = [...all.filter((i) => i % 10 === 0), ...all.filter((i) => i % 5 === 0 && i % 10), ...all.filter((i) => i % 5)];
-    const next = async (): Promise<void> => {
-      const i = order.shift();
-      if (i === undefined || this.stop.signal.aborted) return;
+    while (this.todo.size && !this.stop.signal.aborted) {
+      let i = -1, best = Infinity;
+      for (const k of this.todo) {
+        const cost = Math.abs(k - this.at) + (k % 8 ? FRAMES : 0);
+        if (cost < best) { best = cost; i = k; }
+      }
+      // Gaps far from the visitor wait until they get closer, so a short visit stays a small download.
+      if (i % 8 && Math.abs(i - this.at) > 70) { await new Promise((r) => setTimeout(r, 250)); continue; }
+      this.todo.delete(i);
       try {
-        const r = await fetch(`/film/${String(i).padStart(3, "0")}.webp`, { signal: this.stop.signal });
+        const r = await fetch(`/flight/${String(i).padStart(3, "0")}.webp`, { signal: this.stop.signal });
         if (r.ok) { this.files[i] = await r.blob(); this.unpack(); }
       } catch { /* a missing frame just means the nearest one is shown */ }
-      return next();
-    };
-    await Promise.all([next(), next(), next(), next()]);
+    }
   }
 
-  /** Unpacks the frames closest to where the visitor is. */
+  /** Unpacks the frames the camera reaches next. A fast scroll skips some, so unpacking never falls behind. */
   private unpack() {
-    for (const k of this.maps.keys()) if (Math.abs(k - this.at) > 12) { this.maps.get(k)!.close(); this.maps.delete(k); }
-    const near = this.files.map((_, i) => i).filter((i) => this.files[i] && !this.maps.has(i) && !this.busy.has(i) && Math.abs(i - this.at) <= 9).sort((a, b) => Math.abs(a - this.at) - Math.abs(b - this.at));
-    for (const i of near.slice(0, Math.max(0, 3 - this.busy.size))) {
+    const want: number[] = [];
+    for (let n = 0; n <= AHEAD; n++) want.push(this.at + n * this.step);
+    for (let n = 1; n <= 4; n++) want.push(this.at - n * Math.sign(this.step));
+    for (const i of want) {
+      if (this.busy.size >= UNPACKS) return;
+      const file = this.files[i];
+      if (!file || this.maps.has(i) || this.busy.has(i)) continue;
       this.busy.add(i);
-      createImageBitmap(this.files[i]!).then((m) => {
+      createImageBitmap(file).then((m) => {
         this.busy.delete(i);
         if (this.stop.signal.aborted) return m.close();
         this.maps.set(i, m);
-        this.last = -1;
+        while (this.maps.size > KEEP) {
+          // Frames still ahead of the camera count as close, however fast it moves.
+          const off = (k: number) => (want.includes(k) ? 0 : Math.abs(k - this.at));
+          let far = i;
+          for (const k of this.maps.keys()) if (off(k) > off(far)) far = k;
+          this.maps.get(far)!.close(); this.maps.delete(far);
+        }
         this.onFrame();
         this.unpack();
       }).catch(() => { this.busy.delete(i); this.files[i] = undefined; });
@@ -47,12 +64,13 @@ export class Film {
 
   /** Draws a frame. Position 0 is the start of the flight and 1 is the end. Returns true once something is on the canvas. */
   draw(c: HTMLCanvasElement, p: number, focus: number) {
-    const f = Math.round(clamp(p) * (FRAMES - 1));
-    if (f !== this.at) { this.at = f; this.unpack(); }
+    const f = Math.round(clamp(p) * (FRAMES - 1)), move = f - this.at;
+    if (move) { this.at = f; this.step = Math.sign(move) * Math.min(8, Math.abs(move)); }
+    this.unpack();
     let best = -1;
     for (const k of this.maps.keys()) if (best < 0 || Math.abs(k - f) < Math.abs(best - f)) best = k;
     if (best < 0) return false;
-    const m = this.maps.get(best)!, key = best * 1e6 + c.width + c.height / 1e4;
+    const m = this.maps.get(best)!, key = `${best} ${c.width} ${c.height} ${focus.toFixed(4)}`;
     if (key === this.last) return true;
     this.last = key;
     const s = Math.max(c.width / m.width, c.height / m.height), w = c.width / s, h = c.height / s;

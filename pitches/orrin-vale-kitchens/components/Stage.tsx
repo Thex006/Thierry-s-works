@@ -62,13 +62,17 @@ function Deep() {
     const ro = new ResizeObserver(size);
     ro.observe(c); size();
     const pace = watchPace(fallback);
-    let was = -1;
+    let was = -1, at = -1, before = 0;
     let raf = requestAnimationFrame(function tick(now) {
       raf = requestAnimationFrame(tick);
       const r = el.getBoundingClientRect();
+      const dt = Math.min(0.1, (now - before) / 1000); before = now;
       if (r.bottom < -100) return;
       pace(now);
-      const raw = clamp(-r.top / Math.max(1, r.height - innerHeight)) * (LAST + 0.25);
+      const goal = clamp(-r.top / Math.max(1, r.height - innerHeight)) * (LAST + 0.25);
+      // The camera glides to where the page is, so uneven scroll steps never show as jumps.
+      at = at < 0 || Math.abs(goal - at) < 1e-3 ? goal : at + (goal - at) * (1 - Math.exp(-dt * 14));
+      const raw = at;
       const t = ease(Math.min(LAST, raw));
       if (Math.abs(raw - was) < 1e-4 && !dirty) return;
       was = raw;
