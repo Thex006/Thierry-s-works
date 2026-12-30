@@ -41,6 +41,12 @@ function open(b: ArrayBuffer) {
   g.setIndex(new THREE.BufferAttribute(new Uint32Array(b, o, t), 1)); return g;
 }
 
+/** Random numbers for the shaders, 256 by 256. */
+function grain() {
+  const a = new Uint16Array(65536); for (let i = 0; i < a.length; i++) a[i] = THREE.DataUtils.toHalfFloat(rnd(i % 256, i >> 8));
+  const t = new THREE.DataTexture(a, 256, 256, THREE.RedFormat, THREE.HalfFloatType); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t;
+}
+
 export const PASS = "varying vec2 vQ; void main() { vQ = position.xy; gl_Position = vec4(position.xy, 0.99999, 1.0); }";
 export const PLAIN = "varying vec3 vP, vN; varying vec2 vU; void main() { vP = (modelMatrix * vec4(position, 1.0)).xyz; vN = mat3(modelMatrix) * normal; vU = uv; gl_Position = projectionMatrix * viewMatrix * vec4(vP, 1.0); }";
 /** Bits of shader a demo can put into the usual one. `vert` and `head` declare things for the two halves, `bend` changes q (place) and m (direction). `spot`: vO is the place on the thing itself, vP in the room; change a (colour), n, r (roughness), l (light), or discard. `last`: change c. */
@@ -49,12 +55,12 @@ export type Look = { code?: Code; uniforms?: Record<string, THREE.IUniform>; bot
 export const over: Partial<THREE.ShaderMaterialParameters> = { transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor };
 
 export function studio(gl: THREE.WebGLRenderer, kit: Kit) {
-  const sharp = gl.capabilities.getMaxAnisotropy(), all: THREE.Texture[] = [], had = new Map<string, THREE.Texture>();
+  const sharp = Math.min(4, gl.capabilities.getMaxAnisotropy()), all: THREE.Texture[] = [], had = new Map<string, THREE.Texture>();
   const tex = (f: string, wrap: "tile" | "round" | "no" = "tile") => {
-    const old = had.get(f + wrap); if (old) return old; const t = new THREE.Texture(kit.pic.get(f)); t.flipY = false; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = Math.min(8, sharp);
+    const old = had.get(f + wrap); if (old) return old; const t = new THREE.Texture(kit.pic.get(f)); t.flipY = false; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = sharp;
     if (wrap === "tile") t.wrapS = t.wrapT = THREE.RepeatWrapping; if (wrap === "round") t.wrapS = THREE.RepeatWrapping; t.needsUpdate = true; all.push(t); had.set(f + wrap, t); return t;
   };
-  const eye = new THREE.PerspectiveCamera(30, 1, 0.02, 400), ray = val(new THREE.Matrix4()), one = { uEye: val(new V3()), uFade: val(0), uVeil: val(new V3(1, 1, 1)), uTime: val(0), uExpo: val(1) };
+  const eye = new THREE.PerspectiveCamera(30, 1, 0.02, 400), ray = val(new THREE.Matrix4()), one = { uEye: val(new V3()), uFade: val(0), uVeil: val(new V3(1, 1, 1)), uTime: val(0), uExpo: val(1), tNoise: val(grain()) };
   const mat = (vertexShader: string, fragmentShader: string, uniforms: Record<string, THREE.IUniform> = {}, o: Partial<THREE.ShaderMaterialParameters> = {}) => new THREE.ShaderMaterial({ vertexShader: "uniform vec3 uEye; uniform float uTime;\n" + vertexShader, fragmentShader: BASE + fragmentShader, uniforms: { ...one, ...uniforms }, ...o });
   const quad = new THREE.PlaneGeometry(2, 2), still = <M extends THREE.Mesh>(m: M) => { m.frustumCulled = false; m.matrixAutoUpdate = false; return m; };
 

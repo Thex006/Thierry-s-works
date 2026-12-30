@@ -1,6 +1,6 @@
 /** The colours a visitor can have the car painted in. css for the page, rgb (linear) for the car. */
 export const PAINTS = [
-  { id: "tangerine", name: "Tangerine", css: "#e4571b", rgb: [0.76, 0.088, 0.008] },
+  { id: "tangerine", name: "Tangerine", css: "#e4571b", rgb: [0.78, 0.118, 0.004] },
   { id: "red", name: "Pillar box", css: "#b3121a", rgb: [0.46, 0.006, 0.009] },
   { id: "mustard", name: "Mustard", css: "#e0a21a", rgb: [0.72, 0.34, 0.008] },
   { id: "green", name: "Dark green", css: "#12442c", rgb: [0.006, 0.058, 0.024] },
