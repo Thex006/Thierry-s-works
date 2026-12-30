@@ -60,8 +60,10 @@ export default function Wipe({ hide }: { hide?: React.RefObject<number> }) {
   // While the 3D page scrolls away from the first view, the drawing slides out for good.
   useEffect(() => {
     if (!hide) return;
+    let was = "";
     let raf = requestAnimationFrame(function tick() {
-      box.current?.style.setProperty("--w", `${val.current * (1 - hide.current)}%`);
+      const w = `${(val.current * (1 - hide.current)).toFixed(2)}%`;
+      if (w !== was) { was = w; box.current?.style.setProperty("--w", w); }
       raf = requestAnimationFrame(tick);
     });
     return () => cancelAnimationFrame(raf);

@@ -59,19 +59,22 @@ function Deep() {
       const w = Math.min(1360, Math.round(c.clientWidth * Math.min(devicePixelRatio, 1.5)));
       c.width = w; c.height = Math.round((w * c.clientHeight) / Math.max(1, c.clientWidth)); dirty = true;
     };
-    const ro = new ResizeObserver(size);
-    ro.observe(c); size();
+    // Measured when the size changes, never while scrolling.
+    let top = 0, tall = 1;
+    const look = () => { top = el.getBoundingClientRect().top + scrollY; tall = el.offsetHeight; size(); };
+    const ro = new ResizeObserver(look);
+    ro.observe(c); ro.observe(el); look();
     const pace = watchPace(fallback);
     let was = -1, at = -1, before = 0;
     let raf = requestAnimationFrame(function tick(now) {
       raf = requestAnimationFrame(tick);
-      const r = el.getBoundingClientRect();
       const dt = Math.min(0.1, (now - before) / 1000); before = now;
-      if (r.bottom < -100) return;
+      const y = scrollY - top;
+      if (y > tall + 100) return;
       pace(now);
-      const goal = clamp(-r.top / Math.max(1, r.height - innerHeight)) * (LAST + 0.25);
+      const goal = clamp(y / Math.max(1, tall - innerHeight)) * (LAST + 0.25);
       // The camera glides to where the page is, so uneven scroll steps never show as jumps.
-      at = at < 0 || Math.abs(goal - at) < 1e-3 ? goal : at + (goal - at) * (1 - Math.exp(-dt * 14));
+      at = at < 0 || Math.abs(goal - at) < 1e-3 ? goal : at + (goal - at) * (1 - Math.exp(-dt * 22));
       const raw = at;
       const t = ease(Math.min(LAST, raw));
       if (Math.abs(raw - was) < 1e-4 && !dirty) return;

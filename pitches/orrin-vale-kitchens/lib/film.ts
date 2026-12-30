@@ -2,7 +2,7 @@ export const FRAMES = 241;
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export { clamp };
 
-const LOADS = 6, UNPACKS = 4, AHEAD = 12, KEEP = 26;
+const LOADS = 6, UNPACKS = 4, AHEAD = 14, KEEP = 32;
 
 /** Plays rendered camera frames from scroll. Files are kept compressed, and only the ones the camera is about to reach are unpacked. */
 export class Film {
@@ -13,6 +13,7 @@ export class Film {
   private stop = new AbortController();
   private last = "";
   private step = 1;
+  private pen?: CanvasRenderingContext2D;
   at = 0;
 
   constructor(private onFrame: () => void) { for (let i = 0; i < LOADS; i++) void this.load(); }
@@ -25,8 +26,9 @@ export class Film {
         const cost = Math.abs(k - this.at) + (k % 8 ? FRAMES : 0);
         if (cost < best) { best = cost; i = k; }
       }
-      // Gaps far from the visitor wait until they get closer, so a short visit stays a small download.
-      if (i % 8 && Math.abs(i - this.at) > 70) { await new Promise((r) => setTimeout(r, 250)); continue; }
+      // The gaps wait until the visitor starts to scroll, so a short visit stays a small download. Then all of them load,
+      // because a fast scroll that outruns the files would show as jumps.
+      if (i % 8 && !this.at && i > 40) { await new Promise((r) => setTimeout(r, 150)); continue; }
       this.todo.delete(i);
       try {
         const r = await fetch(`/flight/${String(i).padStart(3, "0")}.webp`, { signal: this.stop.signal });
@@ -74,7 +76,7 @@ export class Film {
     if (key === this.last) return true;
     this.last = key;
     const s = Math.max(c.width / m.width, c.height / m.height), w = c.width / s, h = c.height / s;
-    c.getContext("2d", { alpha: false })!.drawImage(m, clamp(focus * m.width - w / 2, 0, m.width - w), (m.height - h) / 2, w, h, 0, 0, c.width, c.height);
+    (this.pen ??= c.getContext("2d", { alpha: false })!).drawImage(m, clamp(focus * m.width - w / 2, 0, m.width - w), (m.height - h) / 2, w, h, 0, 0, c.width, c.height);
     return true;
   }
 
