@@ -20,7 +20,7 @@ export function make(gl: THREE.WebGLRenderer, kit: Kit): Film {
 
   /* ---------- the room, the trees, the furniture */
   const LIFT = "l = pow(l, vec3(0.70)) * 1.02;";
-  for (const n of ["wallb", "walll", "wallr", "wallf"]) A.thing(n, { gain: 1.0, code: { spot: "a *= 0.96 + 0.08 * fbm(vP.xy * 0.05 + vP.zz * 0.05); r = 1.0; l = pow(l, vec3(0.70)) * 1.02;" } });
+  for (const n of ["wallb", "walll", "wallr", "wallf"]) A.thing(n, { gain: 1.0, code: { spot: "a *= 0.96 + 0.08 * noise(vP.xy * 0.05 + vP.zz * 0.05); r = 1.0; l = pow(l, vec3(0.70)) * 1.02;" } });
   A.thing("ceil", { code: { spot: LIFT } }); A.thing("trim", { code: { spot: LIFT + "l *= smoothstep(-1.0, 5.0, vP.y) * 0.35 + 0.65;" } }); A.thing("knob", { code: { spot: LIFT } });
   const trees = [0, 1, 2, 3, 4].flatMap((i) => ["trunk" + i, "bough" + i]).filter((n) => kit.list.things.some((t) => t.name === n)).map((n) => ({ i: Number(n.slice(5)), m: A.thing(n, { gain: 1.05, code: { spot: n[0] === "t" ? LIFT + "l *= smoothstep(0.0, 14.0, vO.y) * 0.45 + 0.55; a *= mix(vec3(0.62, 0.60, 0.50), vec3(1.0), smoothstep(-4.0, 26.0, vO.y + 9.0 * noise(vO.xz * 0.3)));" : LIFT } }) }));
   const goods = kit.list.things.filter((t) => /^(sofa|modern|mid_|potted)/.test(t.name)).map((t) => ({ name: t.name, home: new M4().fromArray(t.home!), m: A.thing(t.name, { both: /potted/.test(t.name), gain: /sofa/.test(t.name) ? 1.4 : 1.05, code: { spot: LIFT } }) }));

@@ -18,7 +18,7 @@ export function Warm({ setDpr }: { setDpr: (d: number) => void }) {
   const { gl } = useThree();
   useEffect(() => {
     const low = isIntegrated(gl), c = gl.domElement, area = Math.max(1, c.clientWidth * c.clientHeight);
-    setDpr(Math.max(0.8, Math.min(devicePixelRatio, low ? 1.25 : 1.75, Math.sqrt((low ? 1.1e6 : 3.2e6) / area))));
+    setDpr(Math.max(0.8, Math.min(devicePixelRatio, low ? 1.25 : 1.75, Math.sqrt((low ? 0.9e6 : 3.2e6) / area))));
   }, [gl, setDpr]);
   return null;
 }
