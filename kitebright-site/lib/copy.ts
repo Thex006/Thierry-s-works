@@ -9,7 +9,7 @@ export type Copy = {
   description: string;
   skip: string;
   nav: { work: string; how: string; faq: string; cta: string; other: string; otherLabel: string; home: string };
-  hero: { h1: string[]; sub: string; fact: string };
+  hero: { h1: string[]; sub: string; offer?: string; fact: string };
   form: {
     title: string;
     method: string;
@@ -56,6 +56,7 @@ const hu: Copy = {
   hero: {
     h1: ["Weboldal, amit", "büszkén mutatsz", "az ügyfeleidnek"],
     sub: "Egyedi weboldalakat tervezünk és építünk helyi vállalkozásoknak. Add meg az elérhetőséged, és úgy keresünk, ahogy neked kényelmes.",
+    offer: "50 000 Ft oldalanként. 3 ingyenes mintaterv, nincs előleg, az első évi tárhely az árban.",
     fact: "Az első beszélgetés ingyenes, és nem kötelez semmire.",
   },
   form: {
@@ -121,7 +122,7 @@ const hu: Copy = {
   faq: {
     h2: "Gyakori kérdések",
     items: [
-      { q: "Mennyibe kerül egy weboldal?", a: "Attól függ, hány oldalra van szükséged, és 2D vagy 3D megoldást szeretnél. Az árat még a munka kezdete előtt megmondjuk." },
+      { q: "Mennyibe kerül egy weboldal?", a: "Oldalanként 50 000 Ft. Előleget nem kérünk: csak akkor fizetsz, ha elkészült az oldal, és elégedett vagy vele. A pontos árat még a munka kezdete előtt megmondjuk." },
       { q: "Mi történik, miután elküldtem az űrlapot?", a: "Az adataid emailben érkeznek meg hozzánk. Utána azon a módon keresünk, amelyiket választottad." },
       { q: "Már van weboldalam. Azzal is tudtok valamit kezdeni?", a: "Igen. Írd be a címét az űrlapba, és a beszélgetésre úgy készülünk, hogy már megnéztük." },
       { q: "Mit kell adnom hozzá?", a: "Logót, fotókat és a szolgáltatásaid listáját, ha megvannak. Ha valami hiányzik, a beszélgetésen átvesszük, hogyan pótoljuk." },
