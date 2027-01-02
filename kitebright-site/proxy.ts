@@ -1,15 +1,16 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { LANGS } from "@/lib/lang";
+import { redirectFor } from "@/lib/lang";
 
-/** Sends addresses without a language to Hungarian or English. Ad parameters stay on the URL. */
+/** Opens the site in the visitor's language. Ad parameters stay on the URL. */
 export function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl;
-  if (LANGS.some((lang) => pathname === `/${lang}` || pathname.startsWith(`/${lang}/`))) return NextResponse.next();
-
-  const wantsHungarian = /^\s*hu\b/i.test(request.headers.get("accept-language") ?? "");
-  const url = request.nextUrl.clone();
-  url.pathname = `/${wantsHungarian ? "hu" : "en"}${pathname === "/" ? "" : pathname}`;
-  return NextResponse.redirect(url);
+  const { headers } = request;
+  // The public host, so a link on this site is recognised as ours.
+  const address = new URL(request.nextUrl.pathname + request.nextUrl.search, `https://${headers.get("host")}`);
+  const to = redirectFor(address.href, headers.get("x-vercel-ip-country"), headers.get("accept-language"), headers.get("referer"));
+  if (!to) return NextResponse.next();
+  const response = NextResponse.redirect(new URL(to, request.url));
+  response.headers.set("Cache-Control", "no-store");
+  return response;
 }
 
 export const config = { matcher: ["/((?!api|_next|.*\\..*).*)"] };

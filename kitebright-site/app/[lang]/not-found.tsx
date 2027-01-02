@@ -3,9 +3,10 @@
 import { usePathname } from "next/navigation";
 import { KiteMark } from "@/components/Logo";
 import { COPY } from "@/lib/copy";
+import { langOf } from "@/lib/lang";
 
 export default function NotFound() {
-  const lang = usePathname().startsWith("/hu") ? "hu" : "en";
+  const lang = langOf(usePathname());
   const copy = COPY[lang].missing;
   return (
     <main id="main" className="wrap flex min-h-svh flex-col items-start justify-center py-24">

@@ -27,6 +27,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </h1>
         <p className="lead mt-6 max-w-[540px] font-medium">{copy.hero.sub}</p>
         {copy.hero.offer && <p className="lead mt-4 max-w-[540px] font-bold">{copy.hero.offer}</p>}
+        {copy.hero.offerMore && <p className="lead mt-1 max-w-[540px]">{copy.hero.offerMore}</p>}
         <p data-fact className="lead mt-4 max-w-[540px]">{copy.hero.fact}</p>
       </div>
       <div className="enter relative lg:col-span-5" style={{ "--i": 3 } as React.CSSProperties}>

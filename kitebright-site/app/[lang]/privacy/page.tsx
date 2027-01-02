@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { COPY } from "@/lib/copy";
-import { isLang } from "@/lib/lang";
+import { alternates, isLang } from "@/lib/lang";
 import { PRIVACY } from "@/lib/privacy";
 import { SITE } from "@/lib/site";
 
@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${PRIVACY[lang].title} | ${SITE.name}`,
     robots: { index: false },
-    alternates: { canonical: `/${lang}/privacy`, languages: { hu: "/hu/privacy", en: "/en/privacy" } },
+    alternates: { canonical: `/${lang}/privacy`, languages: alternates("/privacy") },
   };
 }
 

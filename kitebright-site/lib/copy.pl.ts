@@ -1,0 +1,88 @@
+import type { Copy } from "./copy";
+import { LINKS } from "./links";
+
+export const pl: Copy = {
+  title: "Kitebright Studio | Strony internetowe na zamówienie dla lokalnych firm",
+  description: "Projektujemy i budujemy strony internetowe na zamówienie dla lokalnych firm. Zostaw swoje dane, a odezwiemy się tak, jak Ci wygodnie.",
+  skip: "Przejdź do treści",
+  nav: { work: "Projekty", how: "Jak pracujemy", faq: "Pytania", cta: "Porozmawiajmy", language: "Język", home: "Kitebright Studio, strona główna" },
+  hero: {
+    h1: ["Strona, którą", "z dumą pokażesz", "swoim klientom"],
+    sub: "Projektujemy i budujemy strony internetowe na zamówienie dla lokalnych firm. Zostaw swoje dane, a odezwiemy się tak, jak Ci wygodnie.",
+    offer: "550 zł za podstronę, od 1 marca 1100 zł.",
+    offerMore: "3 bezpłatne projekty na próbę, bez zaliczki, hosting na pierwszy rok w cenie.",
+    fact: "Pierwsza rozmowa jest bezpłatna i do niczego nie zobowiązuje.",
+  },
+  form: {
+    title: "Porozmawiajmy o Twojej stronie",
+    method: "Jak mamy się z Tobą skontaktować?",
+    methods: { phone: "Telefon", email: "E-mail", video: "Wideorozmowa" },
+    time: "Kiedy możemy zadzwonić?",
+    times: { any: "Dowolnie", morning: "Rano", afternoon: "Po południu", evening: "Wieczorem" },
+    callNote: "Rozmowy telefoniczne i wideo prowadzimy po angielsku. Jeśli wybierzesz e-mail, możesz pisać po polsku.",
+    labels: { name: "Imię i nazwisko", email: "E-mail, najlepiej firmowy", phone: "Numer telefonu", company: "Firma lub strona" },
+    optional: "opcjonalnie",
+    consentBefore: "Znam treść ",
+    consentLink: "informacji o danych osobowych",
+    consentAfter: " i proszę, aby Kitebright skontaktował się ze mną pod podanymi danymi w sprawie mojego zapytania.",
+    send: { phone: "Proszę o telefon", email: "Proszę o e-mail", video: "Proszę o wideorozmowę" },
+    sending: "Wysyłanie",
+    errors: {
+      name: "Wpisz imię i nazwisko.",
+      email: "Wpisz działający adres e-mail, na przykład imie@firma.pl.",
+      phone: "Wpisz numer telefonu, na przykład +48 601 234 567.",
+      consent: "Zaznacz to pole, aby wysłać formularz.",
+    },
+    failed: "Nie udało się wysłać formularza. Spróbuj ponownie lub napisz do nas bezpośrednio.",
+    rate: "Otrzymaliśmy stąd zbyt wiele prób. Odczekaj dziesięć minut lub napisz do nas bezpośrednio.",
+    writeUs: "Napisz e-mail",
+    doneTitle: "Mamy Twoje dane, dziękujemy",
+    done: { phone: "Zadzwonimy pod numer:", email: "Napiszemy na adres:", video: "Link do wideorozmowy wyślemy na adres:" },
+    again: "Wyślij inne dane",
+  },
+  tagline: "Robisz dobrą robotę. Ale nowy klient najpierw widzi Twoją stronę, a dopiero potem Ciebie. Budujemy taką, która dorównuje Twojej pracy.",
+  work: {
+    h2: "Projekty, które możesz wypróbować na żywo",
+    text: "To nasze własne koncepcje, a nie strony klientów. Powstały po to, żeby pokazać, co potrafimy.",
+    open: "Otwórz stronę",
+    items: [
+      { id: "orrin-vale", title: "Orrin Vale Kitchens", kind: "Kuchnie, koncepcja 2D i 3D", text: "Strona wymyślonego producenta kuchni. Rysunek ołówkiem zmienia się w gotową kuchnię, a odwiedzający sami wybierają fronty, kamień i podłogę.", url: LINKS.orrin, alt: "Pierwszy ekran koncepcji Orrin Vale Kitchens, w połowie rysunek ołówkiem, w połowie gotowa kuchnia" },
+      { id: "alte-bistro", title: "Alte Bistro", kind: "Restauracja, koncepcja 2D", text: "Ciemna, nastrojowa strona wymyślonego bistro w Budapeszcie. Przy przewijaniu menu pojawia się talerz po talerzu.", url: LINKS.alte, alt: "Pierwszy ekran koncepcji Alte Bistro z szefem kuchni układającym danie" },
+      { id: "ledgerline", title: "Ledgerline", kind: "Oprogramowanie, koncepcja 2D", text: "Strona wymyślonego programu księgowego z kalkulatorem oszczędności i rezerwacją prezentacji.", url: LINKS.ledgerline, alt: "Pierwszy ekran koncepcji Ledgerline z tabelą uzgodnień" },
+    ],
+  },
+  modes: {
+    h2: "2D, 3D albo jedno i drugie",
+    text: "Sprawdź różnicę na latawcu.",
+    label: "Wygląd",
+    items: [
+      { id: "2d", name: "2D", title: "Przejrzyście i lekko", text: "Zdjęcia, rysunki i delikatny ruch na płaskiej powierzchni. Dobry wybór, gdy najważniejsze są ceny, godziny otwarcia i kontakt." },
+      { id: "3d", name: "3D", title: "Twój produkt w przestrzeni", text: "Przewijając stronę, odwiedzający oglądają z każdej strony to, co sprzedajesz lub czym pracujesz. Najlepiej wygląda na komputerze." },
+      { id: "both", name: "Oba", title: "Decyduje jeden przełącznik", text: "Odwiedzający zmieniają wersję jednym kliknięciem, więc także na wolniejszym komputerze dostają pełną stronę." },
+    ],
+    flip: "Przełącz między 2D i 3D",
+  },
+  steps: {
+    h2: "Trzy kroki do nowej strony",
+    items: [
+      { title: "Zostawiasz dane", text: "Imię i nazwisko, e-mail, telefon. Mówisz też, jak i kiedy mamy się odezwać." },
+      { title: "Rozmawiamy", text: "Opowiadasz, czym się zajmujesz i do czego potrzebujesz strony. My mówimy, co proponujemy i ile to kosztuje." },
+      { title: "Budujemy", text: "Dostajesz link i oglądasz stronę przed wszystkimi innymi. Mówisz, co zmienić, a potem ją publikujemy." },
+    ],
+  },
+  faq: {
+    h2: "Częste pytania",
+    items: [
+      { q: "Ile kosztuje strona internetowa?", a: "550 zł za podstronę, a od 1 marca 1100 zł. Nie bierzemy zaliczki: płacisz dopiero wtedy, gdy strona jest gotowa i Ci odpowiada. Dokładną cenę podajemy przed rozpoczęciem pracy." },
+      { q: "Co się dzieje po wysłaniu formularza?", a: "Twoje dane trafiają do nas e-mailem. Potem kontaktujemy się w sposób, który wybierzesz." },
+      { q: "W jakim języku rozmawiamy?", a: "Przez telefon i wideo rozmawiamy po angielsku. E-maile możesz pisać po polsku i po polsku odpowiemy." },
+      { q: "Mam już stronę. Czy możecie nad nią popracować?", a: "Tak. Wpisz jej adres w formularzu, a obejrzymy ją przed rozmową." },
+      { q: "Czego ode mnie potrzebujecie?", a: "Logo, zdjęć i listy usług, jeśli je masz. Jeśli czegoś brakuje, wspólnie ustalimy, jak to uzupełnić." },
+      { q: "Czy strona może być po polsku i po angielsku?", a: "Tak, w jednym języku lub w obu. Ta strona też działa w kilku językach." },
+      { q: "Kto stoi za Kitebright?", a: "Kitebright Studio to studio internetowe Punctum, młodej firmy, której własny produkt zamienia długie filmy w krótkie klipy." },
+    ],
+  },
+  close: { h2: "Powiedz nam, jakiej strony potrzebujesz", text: "Podaj, jak możemy się z Tobą skontaktować. Jeśli wolisz najpierw napisać, oto adres:", email: "Napisz do Kitebright" },
+  footer: { parent: "a Punctum company", privacy: "Dane osobowe", credit: "Pokazane strony to nasze własne koncepcje." },
+  missing: { h1: "Ta strona odleciała", text: "Adres jest błędny albo strona już nie istnieje.", back: "Wróć na stronę główną" },
+};

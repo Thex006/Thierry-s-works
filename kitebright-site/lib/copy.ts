@@ -1,5 +1,8 @@
 import type { Lang } from "./lang";
 import type { Field, Method, Time } from "./lead";
+import { LINKS } from "./links";
+import { pl } from "./copy.pl";
+import { ro } from "./copy.ro";
 
 type Work = { id: string; title: string; kind: string; text: string; url: string; alt: string };
 type Mode = { id: "2d" | "3d" | "both"; name: string; title: string; text: string };
@@ -8,14 +11,15 @@ export type Copy = {
   title: string;
   description: string;
   skip: string;
-  nav: { work: string; how: string; faq: string; cta: string; other: string; otherLabel: string; home: string };
-  hero: { h1: string[]; sub: string; offer?: string; fact: string };
+  nav: { work: string; how: string; faq: string; cta: string; language: string; home: string };
+  hero: { h1: string[]; sub: string; offer?: string; offerMore?: string; fact: string };
   form: {
     title: string;
     method: string;
     methods: Record<Method, string>;
     time: string;
     times: Record<Time, string>;
+    callNote?: string;
     labels: Record<"name" | "email" | "phone" | "company", string>;
     optional: string;
     consentBefore: string;
@@ -41,18 +45,12 @@ export type Copy = {
   missing: { h1: string; text: string; back: string };
 };
 
-const LINKS = {
-  orrin: "https://orrin-vale-kitchens.vercel.app",
-  alte: "https://alte-bistro-punctum.vercel.app",
-  ledgerline: "https://ledgerline-demo-punctum.vercel.app",
-};
-
 const hu: Copy = {
   title: "Kitebright Studio | Egyedi weboldal helyi vállalkozásoknak",
   description:
     "Egyedi weboldalakat tervezünk és építünk helyi vállalkozásoknak. Add meg az elérhetőséged, és úgy keresünk, ahogy neked kényelmes.",
   skip: "Ugrás a tartalomra",
-  nav: { work: "Munkák", how: "Így dolgozunk", faq: "Kérdések", cta: "Beszéljünk", other: "EN", otherLabel: "Read in English", home: "Kitebright Studio, főoldal" },
+  nav: { work: "Munkák", how: "Így dolgozunk", faq: "Kérdések", cta: "Beszéljünk", language: "Nyelv", home: "Kitebright Studio, főoldal" },
   hero: {
     h1: ["Weboldal, amit", "büszkén mutatsz", "az ügyfeleidnek"],
     sub: "Egyedi weboldalakat tervezünk és építünk helyi vállalkozásoknak. Add meg az elérhetőséged, és úgy keresünk, ahogy neked kényelmes.",
@@ -139,7 +137,7 @@ const en: Copy = {
   title: "Kitebright Studio | Custom websites for local businesses",
   description: "We design and build custom websites for local businesses. Leave your details and we will contact you the way you prefer.",
   skip: "Skip to content",
-  nav: { work: "Work", how: "How it works", faq: "Questions", cta: "Let's talk", other: "HU", otherLabel: "Magyar változat", home: "Kitebright Studio, home" },
+  nav: { work: "Work", how: "How it works", faq: "Questions", cta: "Let's talk", language: "Language", home: "Kitebright Studio, home" },
   hero: {
     h1: ["A website you are", "proud to show", "your customers"],
     sub: "We design and build custom websites for local businesses. Leave your details and we will contact you the way you prefer.",
@@ -208,7 +206,7 @@ const en: Copy = {
       { q: "What happens after I send the form?", a: "Your details reach us by email. Then we contact you the way you chose." },
       { q: "I already have a website. Can you work with it?", a: "Yes. Put its address in the form and we will have looked at it before we talk." },
       { q: "What do you need from me?", a: "Your logo, photos and a list of your services, if you have them. If something is missing, we work out how to fill the gap when we talk." },
-      { q: "Can the site be in Hungarian and English?", a: "Yes, in one language or both. This site works the same way." },
+      { q: "Can the site be in more than one language?", a: "Yes. This site, for example, comes in English, Hungarian, Romanian and Polish." },
       { q: "Who is behind Kitebright?", a: "Kitebright Studio is the web studio of Punctum, a young company whose own product turns long videos into short clips." },
     ],
   },
@@ -217,4 +215,4 @@ const en: Copy = {
   missing: { h1: "This page flew away", text: "The address is wrong, or the page no longer exists.", back: "Back to the home page" },
 };
 
-export const COPY: Record<Lang, Copy> = { hu, en };
+export const COPY: Record<Lang, Copy> = { hu, ro, pl, en };

@@ -35,7 +35,7 @@ export function Steps({ copy }: { copy: Copy["steps"] }) {
   }, []);
 
   return (
-    <section ref={root} id="how" className="relative bg-straw text-night">
+    <section ref={root} id="how" className="relative overflow-x-clip bg-straw text-night">
       <div className="wrap flex flex-col justify-center py-24 lg:min-h-svh">
         <h2 className="heading-2 max-w-[680px]">{copy.h2}</h2>
         <div className="relative mt-12 lg:mt-24">
