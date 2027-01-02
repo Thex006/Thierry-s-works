@@ -1,7 +1,12 @@
 import type { Lang } from "./lang";
 import type { Field, Method, Time } from "./lead";
 import { LINKS } from "./links";
+import { de } from "./copy.de";
+import { es } from "./copy.es";
+import { fr } from "./copy.fr";
+import { it } from "./copy.it";
 import { pl } from "./copy.pl";
+import { pt } from "./copy.pt";
 import { ro } from "./copy.ro";
 
 type Work = { id: string; title: string; kind: string; text: string; url: string; alt: string };
@@ -206,7 +211,7 @@ const en: Copy = {
       { q: "What happens after I send the form?", a: "Your details reach us by email. Then we contact you the way you chose." },
       { q: "I already have a website. Can you work with it?", a: "Yes. Put its address in the form and we will have looked at it before we talk." },
       { q: "What do you need from me?", a: "Your logo, photos and a list of your services, if you have them. If something is missing, we work out how to fill the gap when we talk." },
-      { q: "Can the site be in more than one language?", a: "Yes. This site, for example, comes in English, Hungarian, Romanian and Polish." },
+      { q: "Can the site be in more than one language?", a: "Yes. This site, for example, comes in nine languages." },
       { q: "Who is behind Kitebright?", a: "Kitebright Studio is the web studio of Punctum, a young company whose own product turns long videos into short clips." },
     ],
   },
@@ -215,4 +220,4 @@ const en: Copy = {
   missing: { h1: "This page flew away", text: "The address is wrong, or the page no longer exists.", back: "Back to the home page" },
 };
 
-export const COPY: Record<Lang, Copy> = { hu, ro, pl, en };
+export const COPY: Record<Lang, Copy> = { en, hu, ro, pl, de, fr, es, it, pt };

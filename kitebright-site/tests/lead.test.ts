@@ -60,6 +60,9 @@ test("opens the site in the language of the visitor's country", () => {
   assert.equal(redirectFor(`${SITE}/privacy`, "HU", null, null), "/hu/privacy");
   assert.equal(redirectFor(`${SITE}/`, "GB", "hu-HU,hu;q=0.9,en;q=0.8", null), "/hu");
   assert.equal(redirectFor(`${SITE}/`, "SE", "sv,en;q=0.8", null), "/en");
+  assert.equal(redirectFor(`${SITE}/`, "MX", "en", null), "/es");
+  assert.equal(redirectFor(`${SITE}/`, "BE", "fr-BE,nl;q=0.8", null), "/fr");
+  assert.equal(redirectFor(`${SITE}/en`, "AT", "en", null), "/de");
   assert.equal(redirectFor(`${SITE}/`, null, null, null), "/en");
 });
 

@@ -1,0 +1,86 @@
+import type { Copy } from "./copy";
+import { LINKS } from "./links";
+
+export const de: Copy = {
+  title: "Kitebright Studio | Individuelle Websites für lokale Unternehmen",
+  description: "Wir gestalten und bauen individuelle Websites für lokale Unternehmen. Hinterlassen Sie Ihre Kontaktdaten, und wir melden uns so, wie es Ihnen passt.",
+  skip: "Zum Inhalt springen",
+  nav: { work: "Projekte", how: "So arbeiten wir", faq: "Fragen", cta: "Sprechen wir", language: "Sprache", home: "Kitebright Studio, Startseite" },
+  hero: {
+    h1: ["Eine Website, die", "Sie Ihren Kunden", "mit Stolz zeigen"],
+    sub: "Wir gestalten und bauen individuelle Websites für lokale Unternehmen. Hinterlassen Sie Ihre Kontaktdaten, und wir melden uns so, wie es Ihnen passt.",
+    fact: "Das erste Gespräch ist kostenlos und verpflichtet Sie zu nichts.",
+  },
+  form: {
+    title: "Sprechen wir über Ihre Website",
+    method: "Wie sollen wir uns melden?",
+    methods: { phone: "Telefon", email: "E⁠-⁠Mail", video: "Videoanruf" },
+    time: "Wann sollen wir anrufen?",
+    times: { any: "Jederzeit", morning: "Vormittag", afternoon: "Nachmittag", evening: "Abend" },
+    callNote: "Telefon- und Videogespräche führen wir auf Englisch. Per E⁠-⁠Mail können Sie uns auf Deutsch schreiben.",
+    labels: { name: "Ihr Name", email: "E⁠-⁠Mail, gern geschäftlich", phone: "Telefonnummer", company: "Firma oder Website" },
+    optional: "optional",
+    consentBefore: "Ich habe die ",
+    consentLink: "Datenschutzhinweise",
+    consentAfter: " gelesen und bitte Kitebright, mich zu meiner Anfrage unter diesen Kontaktdaten zu kontaktieren.",
+    send: { phone: "Rückruf anfordern", email: "E⁠-⁠Mail anfordern", video: "Videoanruf anfordern" },
+    sending: "Wird gesendet",
+    errors: {
+      name: "Geben Sie Ihren Namen ein.",
+      email: "Geben Sie eine gültige E⁠-⁠Mail-Adresse ein, zum Beispiel name@firma.de.",
+      phone: "Geben Sie eine Telefonnummer ein, zum Beispiel +49 30 1234567.",
+      consent: "Setzen Sie hier ein Häkchen, um das Formular zu senden.",
+    },
+    failed: "Das Formular wurde nicht gesendet. Versuchen Sie es noch einmal oder schreiben Sie uns direkt.",
+    rate: "Von hier kamen zu viele Versuche. Warten Sie zehn Minuten oder schreiben Sie uns direkt.",
+    writeUs: "E⁠-⁠Mail schreiben",
+    doneTitle: "Ihre Daten sind da, vielen Dank",
+    done: { phone: "Wir rufen Sie an unter:", email: "Wir schreiben an:", video: "Den Link zum Videoanruf senden wir an:" },
+    again: "Andere Daten senden",
+  },
+  tagline: "Sie leisten gute Arbeit. Aber neue Kunden sehen zuerst Ihre Website und erst danach Sie. Wir bauen eine, die Ihrer Arbeit gerecht wird.",
+  work: {
+    h2: "Projekte, die Sie live ausprobieren können",
+    text: "Das sind eigene Konzepte, keine Kundenseiten. Sie zeigen, was wir können.",
+    open: "Website öffnen",
+    items: [
+      { id: "orrin-vale", title: "Orrin Vale Kitchens", kind: "Küchen, 2D- und 3D-Konzept", text: "Die Website eines erfundenen Küchenbauers. Aus einer Bleistiftzeichnung wird die fertige Küche, und Besucher wählen Fronten, Stein und Boden selbst.", url: LINKS.orrin, alt: "Startbild des Konzepts Orrin Vale Kitchens, halb Bleistiftzeichnung, halb fertige Küche" },
+      { id: "alte-bistro", title: "Alte Bistro", kind: "Restaurant, 2D-Konzept", text: "Eine dunkle, stimmungsvolle Website für ein erfundenes Bistro in Budapest. Beim Scrollen kommt die Karte Teller für Teller.", url: LINKS.alte, alt: "Startbild des Konzepts Alte Bistro mit einem Koch beim Anrichten" },
+      { id: "ledgerline", title: "Ledgerline", kind: "Software, 2D-Konzept", text: "Die Website eines erfundenen Buchhaltungsprogramms mit Sparrechner und Terminbuchung für eine Vorführung.", url: LINKS.ledgerline, alt: "Startbild des Konzepts Ledgerline mit einer Abgleichstabelle" },
+    ],
+  },
+  modes: {
+    h2: "2D, 3D oder beides",
+    text: "Probieren Sie den Unterschied am Drachen aus.",
+    label: "Darstellung",
+    items: [
+      { id: "2d", name: "2D", title: "Klar und leicht", text: "Fotos, Zeichnungen und sanfte Bewegung auf einer Fläche. Eine gute Wahl, wenn Preise, Öffnungszeiten und Kontakt am wichtigsten sind." },
+      { id: "3d", name: "3D", title: "Ihr Produkt im Raum", text: "Besucher scrollen um das herum, was Sie verkaufen oder womit Sie arbeiten. Am Computer sieht das am besten aus." },
+      { id: "both", name: "Beides", title: "Ein Schalter entscheidet", text: "Besucher wechseln mit einem Klick zwischen beiden Versionen. So bekommt auch ein langsamer Computer die ganze Website." },
+    ],
+    flip: "Zwischen 2D und 3D wechseln",
+  },
+  steps: {
+    h2: "Drei Schritte zu Ihrer neuen Website",
+    items: [
+      { title: "Kontakt hinterlassen", text: "Name, E⁠-⁠Mail, Telefon. Sie sagen uns auch, wie und wann wir uns melden sollen." },
+      { title: "Wir sprechen", text: "Sie erzählen, was Sie machen und wofür die Website da ist. Wir sagen, was wir empfehlen und was es kostet." },
+      { title: "Wir bauen sie", text: "Sie bekommen einen Link und sehen die Website vor allen anderen. Sie sagen, was wir ändern sollen, dann geht sie online." },
+    ],
+  },
+  faq: {
+    h2: "Häufige Fragen",
+    items: [
+      { q: "Was kostet eine Website?", a: "Das hängt davon ab, wie viele Seiten Sie brauchen und ob Sie 2D oder 3D möchten. Den Preis nennen wir Ihnen, bevor die Arbeit beginnt." },
+      { q: "Was passiert nach dem Absenden?", a: "Ihre Daten erreichen uns per E⁠-⁠Mail. Danach melden wir uns auf dem Weg, den Sie gewählt haben." },
+      { q: "In welcher Sprache sprechen wir?", a: "Am Telefon und im Videoanruf sprechen wir Englisch. Per E⁠-⁠Mail können Sie uns auf Deutsch schreiben, und wir antworten auf Deutsch." },
+      { q: "Ich habe schon eine Website. Können Sie damit arbeiten?", a: "Ja. Tragen Sie die Adresse in das Formular ein, und wir sehen sie uns vor dem Gespräch an." },
+      { q: "Was brauchen Sie von mir?", a: "Ihr Logo, Fotos und eine Liste Ihrer Leistungen, falls vorhanden. Wenn etwas fehlt, klären wir im Gespräch, wie wir die Lücke füllen." },
+      { q: "Kann die Website mehrere Sprachen haben?", a: "Ja. Diese Website gibt es zum Beispiel in neun Sprachen." },
+      { q: "Wer steht hinter Kitebright?", a: "Kitebright Studio ist das Webstudio von Punctum, einem jungen Unternehmen, dessen eigenes Produkt lange Videos in kurze Clips verwandelt." },
+    ],
+  },
+  close: { h2: "Erzählen Sie uns, welche Website Sie brauchen", text: "Sagen Sie uns, wie wir Sie erreichen. Wenn Sie lieber zuerst schreiben, nutzen Sie diese Adresse:", email: "E⁠-⁠Mail an Kitebright" },
+  footer: { parent: "a Punctum company", privacy: "Datenschutz", credit: "Die gezeigten Websites sind eigene Konzepte." },
+  missing: { h1: "Diese Seite ist davongeflogen", text: "Die Adresse ist falsch, oder die Seite gibt es nicht mehr.", back: "Zurück zur Startseite" },
+};
