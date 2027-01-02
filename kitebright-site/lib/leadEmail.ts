@@ -1,5 +1,6 @@
 import type { Lead } from "./lead.ts";
 
+const LANGUAGE = { hu: "Hungarian", ro: "Romanian", pl: "Polish", en: "English" };
 const METHOD = { phone: "Phone call", email: "Email", video: "Video call" };
 const TIME = { any: "Any time", morning: "Morning", afternoon: "Afternoon", evening: "Evening" };
 
@@ -12,7 +13,7 @@ export function leadEmail(lead: Lead) {
     ["Phone", lead.phone || "Not given"],
     ["Email", lead.email],
     ["Company or website", lead.company || "Not given"],
-    ["Language", lead.lang === "hu" ? "Hungarian" : "English"],
+    ["Language", LANGUAGE[lead.lang]],
     ...Object.entries(lead.campaign),
   ];
   return {

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import "../globals.css";
 import { COPY } from "@/lib/copy";
-import { isLang, LANGS } from "@/lib/lang";
+import { alternates, isLang, LANGS, LOCALES } from "@/lib/lang";
 import { SITE } from "@/lib/site";
 
 type Props = { children: ReactNode; params: Promise<{ lang: string }> };
@@ -19,13 +19,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     metadataBase: new URL(SITE.url),
     title: copy.title,
     description: copy.description,
-    alternates: { canonical: `/${lang}`, languages: { hu: "/hu", en: "/en", "x-default": "/en" } },
+    alternates: { canonical: `/${lang}`, languages: alternates() },
     openGraph: {
       title: copy.title,
       description: copy.description,
       url: `/${lang}`,
       siteName: SITE.name,
-      locale: lang === "hu" ? "hu_HU" : "en_GB",
+      locale: LOCALES[lang],
       type: "website",
       images: [{ url: `/share-${lang}.png`, width: 1200, height: 630 }],
     },

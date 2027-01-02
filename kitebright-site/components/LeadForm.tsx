@@ -169,6 +169,7 @@ export function LeadForm({ copy, lang }: { copy: Copy["form"]; lang: Lang }) {
               </label>
             ))}
           </div>
+          {copy.callNote && <p className="body-6 mt-2 text-mist">{copy.callNote}</p>}
         </fieldset>
       )}
 

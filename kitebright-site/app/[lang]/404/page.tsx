@@ -6,7 +6,7 @@ import { isLang } from "@/lib/lang";
 
 export const metadata: Metadata = { robots: { index: false } };
 
-/** Exported as hu/404.html and en/404.html, which the host serves for unknown addresses in each language. */
+/** Exported as <language>/404.html, which the host serves for unknown addresses in each language. */
 export default async function Missing({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
