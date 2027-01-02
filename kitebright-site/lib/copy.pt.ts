@@ -1,0 +1,86 @@
+import type { Copy } from "./copy";
+import { LINKS } from "./links";
+
+export const pt: Copy = {
+  title: "Kitebright Studio | Sites à medida para negócios locais",
+  description: "Desenhamos e criamos sites à medida para negócios locais. Deixe os seus contactos e falaremos consigo da forma que preferir.",
+  skip: "Ir para o conteúdo",
+  nav: { work: "Trabalhos", how: "Como trabalhamos", faq: "Perguntas", cta: "Vamos falar", language: "Idioma", home: "Kitebright Studio, página inicial" },
+  hero: {
+    h1: ["Um site que dá", "orgulho mostrar", "aos seus clientes"],
+    sub: "Desenhamos e criamos sites à medida para negócios locais. Deixe os seus contactos e falaremos consigo da forma que preferir.",
+    fact: "A primeira conversa é gratuita e sem compromisso.",
+  },
+  form: {
+    title: "Vamos falar sobre o seu site",
+    method: "Como devemos contactar?",
+    methods: { phone: "Telefone", email: "Email", video: "Videochamada" },
+    time: "Quando podemos ligar?",
+    times: { any: "Flexível", morning: "Manhã", afternoon: "Tarde", evening: "Noite" },
+    callNote: "As chamadas e videochamadas são em inglês. Por email, pode escrever-nos em português.",
+    labels: { name: "O seu nome", email: "Email, de empresa se possível", phone: "Telefone", company: "Empresa ou site" },
+    optional: "opcional",
+    consentBefore: "Li o ",
+    consentLink: "aviso de privacidade",
+    consentAfter: " e peço à Kitebright que me contacte através destes dados sobre o meu pedido.",
+    send: { phone: "Quero que me liguem", email: "Quero receber um email", video: "Pedir uma videochamada" },
+    sending: "A enviar",
+    errors: {
+      name: "Escreva o seu nome.",
+      email: "Escreva um email válido, por exemplo nome@empresa.pt.",
+      phone: "Escreva um número de telefone, por exemplo +351 912 345 678.",
+      consent: "Assinale esta caixa para enviar o formulário.",
+    },
+    failed: "O formulário não foi enviado. Tente novamente ou escreva-nos diretamente.",
+    rate: "Recebemos demasiadas tentativas daqui. Espere dez minutos ou escreva-nos diretamente.",
+    writeUs: "Escrever um email",
+    doneTitle: "Recebemos os seus dados, obrigado",
+    done: { phone: "Vamos ligar para:", email: "Vamos escrever para:", video: "Vamos enviar o link da videochamada para:" },
+    again: "Enviar outros dados",
+  },
+  tagline: "O seu trabalho é bom. Mas um novo cliente vê primeiro o seu site e só depois o conhece. Criamos um site à altura do seu trabalho.",
+  work: {
+    h2: "Trabalhos que pode experimentar ao vivo",
+    text: "São conceitos nossos, não sites de clientes. Foram criados para mostrar o que sabemos fazer.",
+    open: "Abrir o site",
+    items: [
+      { id: "orrin-vale", title: "Orrin Vale Kitchens", kind: "Cozinhas, conceito 2D e 3D", text: "O site de um fabricante de cozinhas inventado. Um desenho a lápis transforma-se na cozinha pronta, e cada visitante escolhe as portas, a pedra e o chão.", url: LINKS.orrin, alt: "Ecrã inicial do conceito Orrin Vale Kitchens, metade desenho a lápis e metade cozinha pronta" },
+      { id: "alte-bistro", title: "Alte Bistro", kind: "Restaurante, conceito 2D", text: "Um site escuro e cheio de ambiente para um bistrô inventado de Budapeste. Ao deslizar, a ementa chega prato a prato.", url: LINKS.alte, alt: "Ecrã inicial do conceito Alte Bistro com um chef a empratar" },
+      { id: "ledgerline", title: "Ledgerline", kind: "Software, conceito 2D", text: "O site de um programa de contabilidade inventado, com calculadora de poupança e marcação de uma demonstração.", url: LINKS.ledgerline, alt: "Ecrã inicial do conceito Ledgerline com uma tabela de reconciliação" },
+    ],
+  },
+  modes: {
+    h2: "2D, 3D ou ambos",
+    text: "Experimente a diferença no papagaio de papel.",
+    label: "Aspeto",
+    items: [
+      { id: "2d", name: "2D", title: "Limpo e leve", text: "Fotografias, desenhos e movimento suave numa superfície plana. Uma boa escolha quando os preços, o horário e os contactos são o mais importante." },
+      { id: "3d", name: "3D", title: "O seu produto no espaço", text: "Ao deslizar, os visitantes andam à volta daquilo que vende ou usa no trabalho. Fica melhor num computador." },
+      { id: "both", name: "Ambos", title: "Um botão decide", text: "Os visitantes mudam de versão com um clique, por isso um computador lento também recebe o site completo." },
+    ],
+    flip: "Mudar entre 2D e 3D",
+  },
+  steps: {
+    h2: "Três passos até ao seu novo site",
+    items: [
+      { title: "Deixe os seus contactos", text: "Nome, email, telefone. Diz-nos também como e quando devemos contactar." },
+      { title: "Falamos", text: "Conta-nos o que faz e para que serve o site. Dizemos-lhe o que sugerimos e quanto custa." },
+      { title: "Criamos o site", text: "Recebe um link para ver o site antes de toda a gente. Diz-nos o que mudar e depois publicamos." },
+    ],
+  },
+  faq: {
+    h2: "Perguntas frequentes",
+    items: [
+      { q: "Quanto custa um site?", a: "Depende do número de páginas e de querer 2D ou 3D. Dizemos-lhe o preço antes de começar o trabalho." },
+      { q: "O que acontece depois de enviar o formulário?", a: "Os seus dados chegam-nos por email. Depois entramos em contacto da forma que escolheu." },
+      { q: "Em que língua falamos?", a: "Por telefone e videochamada falamos em inglês. Por email, pode escrever-nos em português e respondemos em português." },
+      { q: "Já tenho um site. Podem trabalhar com ele?", a: "Sim. Escreva o endereço no formulário e vamos vê-lo antes de falarmos." },
+      { q: "De que precisam?", a: "Do seu logótipo, de fotografias e de uma lista dos seus serviços, se os tiver. Se faltar alguma coisa, vemos em conjunto como completar." },
+      { q: "O site pode ter várias línguas?", a: "Sim. Este site, por exemplo, está em nove línguas." },
+      { q: "Quem está por trás da Kitebright?", a: "O Kitebright Studio é o estúdio web da Punctum, uma empresa jovem cujo produto transforma vídeos longos em clipes curtos." },
+    ],
+  },
+  close: { h2: "Diga-nos de que site precisa", text: "Diga-nos como entrar em contacto. Se preferir escrever primeiro, use este endereço:", email: "Escrever à Kitebright" },
+  footer: { parent: "a Punctum company", privacy: "Privacidade", credit: "Os sites apresentados são conceitos nossos." },
+  missing: { h1: "Esta página voou", text: "O endereço está errado ou a página já não existe.", back: "Voltar à página inicial" },
+};
