@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PlusIcon } from "@phosphor-icons/react/dist/ssr";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -30,12 +31,19 @@ export default async function Privacy({ params }: Props) {
         <main id="main" className="wrap pb-24 pt-32">
           <h1 className="heading-2">{notice.title}</h1>
           <p className="body-3 mt-3">{notice.updated}</p>
-          {notice.sections.map((section) => (
-            <section key={section.h2} className="mt-12 max-w-[680px]">
-              <h2 className="heading-6">{section.h2}</h2>
-              {section.body.map((text) => <p key={text} className="body-3 mt-3">{text}</p>)}
-            </section>
-          ))}
+          <div className="mt-10 max-w-[680px] border-t-2 border-night">
+            {notice.sections.map((section) => (
+              <details key={section.h2} className="border-b-2 border-night">
+                <summary className="flex min-h-14 items-center justify-between gap-6 py-3 font-semibold">
+                  <h2>{section.h2}</h2>
+                  <PlusIcon size={20} weight="bold" className="plus shrink-0" aria-hidden="true" />
+                </summary>
+                <div className="pb-5">
+                  {section.body.map((text) => <p key={text} className="body-3 mb-3">{text}</p>)}
+                </div>
+              </details>
+            ))}
+          </div>
           <a href={`/${lang}`} className="btn btn-night button-md mt-12">{notice.back}</a>
         </main>
       </div>
